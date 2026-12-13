@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 
 const read = file => readFileSync(file, 'utf8')
+const base = process.env.COURSE_BASE || '/'
 const navigation = read('slides/navigation.html')
 const courses = readdirSync('slides').filter(name => /^lesson-\d+\.md$/.test(name)).sort()
 const entries = [...navigation.matchAll(/href="\.\/(lesson-\d+)\/">([^<]+)<\/a><small>(\d+) 页<\/small>/g)]
@@ -14,7 +15,12 @@ for (const [, id, title, count] of entries) {
   const source = read('slides/' + id + '.md')
   const output = 'dist/' + id
   const pages = source.split(/\n(?=---\nlayout:)/)
-  assert.ok(read(output + '/index.html').includes('/' + id + '/assets/'), id + ' base path')
+  const html = read(output + '/index.html')
+  const prefix = base + id + '/'
+  assert.ok(html.includes('src="' + prefix + 'assets/'), id + ' entry script')
+  for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+)"/g)) {
+    assert.ok(path.startsWith(prefix), id + ' unexpected asset path: ' + path)
+  }
   assert.equal(pages.length, Number(count), id + ' page count')
   assert.ok(pages[0].includes('# ' + title + '\n'), id + ' title')
   for (const [index, page] of pages.entries()) {
