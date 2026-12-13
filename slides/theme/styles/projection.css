@@ -1,0 +1,170 @@
+/* The slide coordinate system is 1440 × 810, including the footer. */
+.slidev-layout.course-slide {
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #d1d5db;
+  --accent: #2563eb;
+  --violet: #9333ea;
+}
+.slidev-layout.course-slide:is(.lesson-page,.integrated-slide) {
+  padding: 32px 54px 22px;
+  gap: 17px;
+}
+.course-slide .course-topic { color: var(--accent); }
+.course-slide .course-header h1 { text-wrap: balance; }
+.course-slide .course-footer { padding-top: 9px; }
+.course-slide .explain-content:has(.atlas) { height:100%; min-height:0; padding:0; border:0; }
+.course-slide .atlas {
+  height:100%;
+  min-height:0;
+  display:grid;
+  grid-template-columns: minmax(0,1.94fr) minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  gap:38px;
+  align-items:center;
+}
+.course-slide .atlas figure {
+  display:grid;
+  height:100%;
+  min-height:0;
+  min-width:0;
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:10px;
+  margin:0;
+}
+.course-slide a.projection {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  min-height:0;
+  border:0;
+  cursor:zoom-in;
+}
+.course-slide a.projection img {
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:contain;
+  display:block;
+}
+.course-slide .atlas figcaption { font-size:18px; color:#4b5563; line-height:1.36; }
+.course-slide .atlas figcaption a { text-decoration:underline; text-underline-offset:4px; color:inherit; }
+.course-slide .atlas aside { padding-left:25px; border-left:3px solid #d1d5db; }
+.course-slide .atlas aside p { font-size:28px; line-height:1.52; color:var(--ink); opacity:1; margin:0; text-wrap:pretty; }
+.course-slide .atlas aside b { font-size:22px; font-weight:600; color:var(--accent); display:block; margin:0 0 6px; }
+.course-slide .atlas aside :is(p+p,div+div) { margin-top:22px; }
+.course-slide .atlas aside :is(p+p,div+div) b { color:#7e22ce; }
+.course-slide .atlas.tall { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); }
+.course-slide .atlas.wide {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:14px;
+}
+.course-slide .atlas.wide aside { padding:14px 0 0; border:0; border-top:1px solid var(--line); display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:38px; }
+.course-slide .atlas.wide aside p { font-size:26px; line-height:1.44; }
+.course-slide .atlas.wide aside :is(p+p,div+div) { margin:0; }
+.course-slide .atlas.wide aside b { display:inline; margin-right:12px; }
+
+/* A compact reading column frees the full slide height for dense originals. */
+.slidev-layout.course-slide.folio {
+  grid-template-columns: 287px minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  padding:36px 36px 22px 42px;
+  gap:22px 24px;
+}
+.folio :is(.course-body,.explain-layout,.explain-content,.full-figure-layout,.atlas) { display:contents !important; }
+.folio .course-header { grid-area:1/1; align-self:start; }
+.folio .course-topic { line-height:1.55; margin:0 0 20px; }
+.slidev-layout.course-slide.folio .course-header h1 { font-size:42px; line-height:1.24; letter-spacing:0; }
+.folio .atlas figure { grid-area:1/2/3/3; align-self:center; align-content:center; grid-template-rows:minmax(0,1fr) auto; }
+.folio .atlas figure .projection img { object-position:center bottom; }
+.folio .atlas aside { grid-area:2/1; align-self:start; border:0; padding:14px 8px 0 0; border-top:2px solid var(--line); }
+.folio .atlas aside p { font-size:25px; line-height:1.5; }
+.folio .course-footer { grid-area:3/1/4/3; }
+
+/* Only remove measured empty margins. Each image links to its unmodified file. */
+.projection img[src$="anthropic-augmented-llm.webp"] { object-view-box: inset(17% 24% 16% 24%); }
+.projection img[src$="anthropic-autonomous-agent-loop.webp"] { object-view-box: inset(21% 19% 13% 19%); }
+.projection img[src$="anthropic-evaluator-loop.webp"] { object-view-box: inset(21% 11% 16% 11%); }
+.projection img[src$="anthropic-prompt-chaining.webp"] { object-view-box: inset(29% 3% 29% 3%); }
+.projection img[src$="anthropic-orchestrator-workers.webp"] { object-view-box: inset(24% 5% 24% 5%); }
+.atlas .recall { display:block; margin:24px 0; background:#eff6ff; color:#111827; padding:15px 0; text-align:center; font-weight:600; }
+.atlas .recall span { color:#2563eb; }
+.course-slide .atlas:has(img[src$="prompt-chaining.webp"]) { align-content:center; grid-template-rows:330px auto; }
+.course-slide .atlas:has(img[src$="context-compaction.svg"]) { align-content:center; grid-template-rows:335px auto; }
+.course-slide .atlas:not(.wide):not(.reductions) figure { height:auto; max-height:100%; align-content:center; }
+.course-slide .atlas:not(.wide):not(.reductions) figure a.projection { height: auto; max-height:100%; }
+.course-slide .atlas:not(.wide):not(.reductions) figure a.projection img { max-height:525px; }
+.course-slide.folio .atlas figure {height:100% !important;}
+.course-slide.folio .atlas figure a.projection {height:100% !important;}
+.course-slide.folio .atlas figure a.projection img {max-height:none !important;}
+.course-slide .atlas.wide aside > div:only-child :is(b,p) {display:inline;}
+.course-slide .atlas.wide aside > div:only-child b {font-size:24px;}
+.course-slide .atlas.wide aside > div:only-child p {font-size:26px;}
+.course-slide .atlas.wide aside > div:only-child {text-wrap:pretty;}
+.slidev-layout.course-slide.folio .course-topic {text-wrap:balance;}
+
+/* The chapter header, the index and the two closing tables use the same ink. */
+.slidev-layout.course-slide.course-section {
+  --paper:#111827;
+  --ink:#fff;
+  --muted:#d1d5db;
+  --line:#475569;
+}
+.course-slide.course-section .course-topic { color:#93c5fd; }
+.course-slide.course-section .chapter-sketch { border-radius:18px; }
+.course-slide.course-section .course-header {grid-template-columns:1.25fr 1fr; gap:0 52px;}
+.course-slide.course-section .course-lead {color:#e5e7eb; text-wrap:balance;}
+.course-slide.course-cover .cover-copy {border-color:#2563eb;}
+.course-slide.course-cover .cover-copy p {color:#111827;}
+.course-slide.course-cover .cover-copy p + p {color:#4b5563;}
+.course-slide.course-cover .course-topic {color:#2563eb;}
+.course-slide.course-cover .course-body>.full-figure-layout,
+.course-slide.course-cover .explain-content { grid-template-columns:1.08fr 1fr; }
+.course-slide .explain-content:has(.course-contents) {border-top:0;}
+.course-slide .course-contents a {padding-block:25px;}
+.course-slide .course-contents li {--accent:#2563eb;}
+.course-slide .course-contents li:nth-child(4n+2) {--accent:#9333ea;}
+.course-slide .course-contents li:nth-child(4n+3) {--accent:#0e7490;}
+.course-slide .course-contents li:nth-child(4n) {--accent:#c2410c;}
+.course-slide .course-contents-number {color:var(--accent);font-weight:600;}
+.course-slide .course-page-range {color:#4b5563;}
+.course-slide .delivery-table.three {table-layout:fixed;}
+.course-slide .delivery-table.three th {color:#2563eb;border-color:#2563eb;}
+.course-slide .delivery-table.three th:first-child {width:22%;}
+.course-slide .delivery-table.three th:not(:first-child) {width:39%;}
+.course-slide .delivery-table.three tbody tr {height:117px;}
+.course-slide .delivery-table.three td {vertical-align:middle;border-color:#d1d5db;}
+.course-slide .delivery-page:has(.delivery-patterns) {gap:8px;}
+.course-slide .delivery-patterns {grid-template-rows:138px minmax(0,1fr); gap:15px;}
+.course-slide .delivery-patterns figure {grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:minmax(0,1fr); gap:26px;}
+.course-slide .delivery-patterns figure+figure {grid-template-columns:635px 373px; justify-content:center; border-top:1px solid #d1d5db; padding-top:10px;}
+.course-slide .delivery-patterns figcaption {border-color:#2563eb;font-size:26px;color:#111827;text-wrap:pretty;}
+.course-slide .delivery-patterns b {color:#2563eb;font-size:27px;}
+.course-slide .delivery-patterns figure+figure figcaption {border-color:#9333ea;}
+.course-slide .delivery-patterns figure+figure b {color:#9333ea;}
+.course-slide .delivery-patterns figure img {object-position:right center;}
+.course-slide .delivery-credit {color:#4b5563;}
+.course-slide .atlas:has(img[src$="delegation-handoff.svg"]) figure {gap:0;}
+.course-slide .atlas:has(.projection svg) figure, .course-slide .atlas:has(.projection svg) figure a.projection {height:100% !important;}
+.course-slide .atlas:has(svg image[href$="anthropic-agent-memory.webp"]) {grid-template-columns:2.4fr 1fr; gap:24px;}
+.course-slide .atlas:has(svg image[href$="anthropic-agent-memory.webp"]) aside p {font-size:25px;}
+.course-slide .atlas:has(svg image[href$="anthropic-agent-memory.webp"]) figure {grid-template-rows:422px auto;}
+.course-slide.course-section .course-header:has(img:is([src$="/5-13.svg"],[src$="/3-27.svg"])) {grid-template-columns:762px 1fr; gap:0 42px;}
+.course-slide .course-contents:has(li:nth-child(4):last-child) a>span:nth-child(2) {font-size:33px;}
+.course-slide .course-contents:has(li:nth-child(4):last-child) .page-map {height:10px;}
+.course-slide .atlas.wide:has(img:is([src$="work-item-lifecycle.svg"],[src$="delivery-evidence-milestones.svg"],[src$="orchestration-modes.svg"],[src$="run-dimensions.svg"],[src$="decision-authorization-gates.svg"],[src$="16-delivery-control.svg"])) figure {height:420px;align-self:center;}
+.course-slide .course-contents:has(li:nth-child(4):last-child) {grid-template-columns:1fr;margin:0 54px;}
+.course-slide .course-contents:has(li:nth-child(4):last-child) a {padding-block:21px;row-gap:12px;}
+
+/* Give portrait originals the full projection height and a wider reading column. */
+.slidev-layout.course-slide.folio.vertical { grid-template-columns: 540px minmax(0,1fr); gap:28px 40px; padding-inline:60px; }
+.course-slide.folio.vertical .atlas aside p {font-size:28px;}
+.slidev-layout.course-slide.folio.process {grid-template-columns:420px minmax(0,1fr);gap:24px 50px;padding-inline:60px;}
+.course-slide.folio.process .atlas aside p {font-size:28px;}
+.course-slide.folio.process .atlas figure a.projection img {object-position:center;}
+.course-slide.folio.vertical .atlas figure {justify-items:center;}
+.course-slide.folio.vertical .atlas figure a.projection img {object-position:center;}
+.course-slide.folio .atlas:has(img[src$="aws-application-pipeline.svg"]) figure a.projection { color-scheme: light; }

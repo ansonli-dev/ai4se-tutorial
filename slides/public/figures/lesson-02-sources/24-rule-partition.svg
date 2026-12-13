@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 500" width="870" height="500" role="img" aria-labelledby="name">
+<title id="name">开发规范关联检查入口</title>
+<defs></defs>
+<rect width="870" height="500" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="32" y="31" font-size="25" font-weight="550" text-anchor="start" fill="#6b7280">适用范围、版本与例外</text>
+<rect x="71.0" y="162.0" width="118" height="118" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(83.98 174.98) scale(0.359531)" color="#2563eb"><g fill="currentColor"><path d="M208 32v160H72a24 24 0 0 0-24 24V56a24 24 0 0 1 24-24Z" opacity=".2"/><path d="M208 24H72a32 32 0 0 0-32 32v168a8 8 0 0 0 8 8h144a8 8 0 0 0 0-16H56a16 16 0 0 1 16-16h136a8 8 0 0 0 8-8V32a8 8 0 0 0-8-8m-8 160H72a31.8 31.8 0 0 0-16 4.29V56a16 16 0 0 1 16-16h128Z"/></g></g>
+<text x="130" y="320.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">现行规范</text>
+<rect x="441.0" y="69.0" width="86" height="86" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(450.46 78.46) scale(0.262031)" color="#9333ea"><g fill="currentColor"><path d="M224 56v144a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8V56a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8" opacity=".2"/><path d="M128 128a8 8 0 0 1-3 6.25l-40 32a8 8 0 1 1-10-12.5L107.19 128L75 102.25a8 8 0 1 1 10-12.5l40 32a8 8 0 0 1 3 6.25m48 24h-40a8 8 0 0 0 0 16h40a8 8 0 0 0 0-16m56-96v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-16 144V56H40v144z"/></g></g>
+<text x="544.0" y="106" font-size="27" font-weight="600" text-anchor="start" fill="#111827">可执行的规则</text>
+<text x="544.0" y="139" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">检查入口与报告</text>
+<path d="M189 195.0C284 195.0 315 112 441 112" stroke="#6b7280" fill="none" stroke-width="3"/>
+<rect x="441.0" y="359.0" width="86" height="86" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(450.46 368.46) scale(0.262031)" color="#0e7490"><g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60a60 60 0 0 1 60 60" opacity=".2"/><path d="M144 157.68a68 68 0 1 0-71.9 0c-20.65 6.76-39.23 19.39-54.17 37.17a8 8 0 0 0 12.25 10.3C50.25 181.19 77.91 168 108 168s57.75 13.19 77.87 37.15a8 8 0 0 0 12.25-10.3c-14.94-17.78-33.52-30.41-54.12-37.17M56 100a52 52 0 1 1 52 52a52.06 52.06 0 0 1-52-52m197.66 33.66l-32 32a8 8 0 0 1-11.32 0l-16-16a8 8 0 0 1 11.32-11.32L216 148.69l26.34-26.35a8 8 0 0 1 11.32 11.32"/></g></g>
+<text x="544.0" y="396" font-size="27" font-weight="600" text-anchor="start" fill="#111827">需判断的约定</text>
+<text x="544.0" y="429" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">评审依据与批准人</text>
+<path d="M189 247.0C284 247.0 315 402 441 402" stroke="#6b7280" fill="none" stroke-width="3"/>
+</g>
+</svg>

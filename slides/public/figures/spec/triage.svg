@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-labelledby="name">
+<title id="name">目标、规格、实现、环境和检查偏差各有对应的复核环节，可同时修复与补查。</title>
+<defs></defs>
+<rect width="900" height="480" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="30.0" y="19.0" width="68" height="68" rx="13.6" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(37.48 26.48) scale(0.207187)" color="#2563eb"><g fill="currentColor"><path d="M176 128a48 48 0 1 1-48-48a48 48 0 0 1 48 48" opacity=".2"/><path d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></g></g>
+<text x="115.0" y="62" font-size="27" font-weight="600" text-anchor="start" fill="#111827">目标未达</text>
+<path d="M269 53H403" stroke="#2563eb" fill="none" stroke-width="3"/>
+<circle cx="403" cy="53" r="6" stroke="#2563eb" stroke-width="3" fill="#2563eb"/>
+<text x="458" y="62" font-size="26" font-weight="550" text-anchor="start" fill="#111827">回查意图与成功口径</text>
+<rect x="30.0" y="112.0" width="68" height="68" rx="13.6" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(37.48 119.48) scale(0.207187)" color="#9333ea"><g fill="currentColor"><path d="M232 64v136H48a24 24 0 0 1 0-48h16V64Z" opacity=".2"/><path d="M232 56H72V40a8 8 0 0 0-8-8H48a32 32 0 0 0-32 32v112a32 32 0 0 0 32 32h184a8 8 0 0 0 8-8V64a8 8 0 0 0-8-8M32 64a16 16 0 0 1 16-16h8v96h-8a31.8 31.8 0 0 0-16 4.29Zm192 128H48a16 16 0 0 1 0-32h16a8 8 0 0 0 8-8V72h152Zm-120-56a8 8 0 0 0 0 16h16v8a8 8 0 0 0 16 0v-8h24v8a8 8 0 0 0 16 0v-8h16a8 8 0 0 0 0-16h-16v-16h16a8 8 0 0 0 0-16h-16v-8a8 8 0 0 0-16 0v8h-24v-8a8 8 0 0 0-16 0v8h-16a8 8 0 0 0 0 16h16v16Zm32-16h24v16h-24Z"/></g></g>
+<text x="115.0" y="155" font-size="27" font-weight="600" text-anchor="start" fill="#111827">规格有误</text>
+<path d="M269 146H403" stroke="#9333ea" fill="none" stroke-width="3"/>
+<circle cx="403" cy="146" r="6" stroke="#9333ea" stroke-width="3" fill="#9333ea"/>
+<text x="458" y="155" font-size="26" font-weight="550" text-anchor="start" fill="#111827">由设计责任人确认规则</text>
+<rect x="30.0" y="205.0" width="68" height="68" rx="13.6" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(37.48 212.48) scale(0.207187)" color="#0e7490"><g fill="currentColor"><path d="m240 128l-48 40H64l-48-40l48-40h128Z" opacity=".2"/><path d="M69.12 94.15L28.5 128l40.62 33.85a8 8 0 1 1-10.24 12.29l-48-40a8 8 0 0 1 0-12.29l48-40a8 8 0 0 1 10.24 12.3m176 27.7l-48-40a8 8 0 1 0-10.24 12.3L227.5 128l-40.62 33.85a8 8 0 1 0 10.24 12.29l48-40a8 8 0 0 0 0-12.29m-82.39-89.37a8 8 0 0 0-10.25 4.79l-64 176a8 8 0 0 0 4.79 10.26A8.1 8.1 0 0 0 96 224a8 8 0 0 0 7.52-5.27l64-176a8 8 0 0 0-4.79-10.25"/></g></g>
+<text x="115.0" y="248" font-size="27" font-weight="600" text-anchor="start" fill="#111827">实现偏离</text>
+<path d="M269 239H403" stroke="#0e7490" fill="none" stroke-width="3"/>
+<circle cx="403" cy="239" r="6" stroke="#0e7490" stroke-width="3" fill="#0e7490"/>
+<text x="458" y="248" font-size="26" font-weight="550" text-anchor="start" fill="#111827">按有效规格修订候选</text>
+<rect x="30.0" y="298.0" width="68" height="68" rx="13.6" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+<g transform="translate(37.48 305.48) scale(0.207187)" color="#c2410c"><g fill="currentColor"><path d="M80 136a24 24 0 1 1-24-24a24 24 0 0 1 24 24m48-72a24 24 0 1 0 24 24a24 24 0 0 0-24-24m72 80a24 24 0 1 0 24 24a24 24 0 0 0-24-24" opacity=".2"/><path d="M64 105V40a8 8 0 0 0-16 0v65a32 32 0 0 0 0 62v49a8 8 0 0 0 16 0v-49a32 32 0 0 0 0-62m-8 47a16 16 0 1 1 16-16a16 16 0 0 1-16 16m80-95V40a8 8 0 0 0-16 0v17a32 32 0 0 0 0 62v97a8 8 0 0 0 16 0v-97a32 32 0 0 0 0-62m-8 47a16 16 0 1 1 16-16a16 16 0 0 1-16 16m104 64a32.06 32.06 0 0 0-24-31V40a8 8 0 0 0-16 0v97a32 32 0 0 0 0 62v17a8 8 0 0 0 16 0v-17a32.06 32.06 0 0 0 24-31m-32 16a16 16 0 1 1 16-16a16 16 0 0 1-16 16"/></g></g>
+<text x="115.0" y="341" font-size="27" font-weight="600" text-anchor="start" fill="#111827">环境偏差</text>
+<path d="M269 332H403" stroke="#c2410c" fill="none" stroke-width="3"/>
+<circle cx="403" cy="332" r="6" stroke="#c2410c" stroke-width="3" fill="#c2410c"/>
+<text x="458" y="341" font-size="26" font-weight="550" text-anchor="start" fill="#111827">校正环境与依赖</text>
+<rect x="30.0" y="391.0" width="68" height="68" rx="13.6" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(37.48 398.48) scale(0.207187)" color="#2563eb"><g fill="currentColor"><path d="M216 64v128h-88V64Z" opacity=".2"/><path d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.69L45.66 58.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></g></g>
+<text x="115.0" y="434" font-size="27" font-weight="600" text-anchor="start" fill="#111827">检查漏检</text>
+<path d="M269 425H403" stroke="#2563eb" fill="none" stroke-width="3"/>
+<circle cx="403" cy="425" r="6" stroke="#2563eb" stroke-width="3" fill="#2563eb"/>
+<text x="458" y="434" font-size="26" font-weight="550" text-anchor="start" fill="#111827">补充检查并复验</text>
+</g>
+</svg>

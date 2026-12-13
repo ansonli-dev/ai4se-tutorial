@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 399" width="1200" height="399" role="img" aria-labelledby="name">
+<title id="name">依赖前置产物时按序开工。可独立修改时并行推进，再对组合候选做集成核验。</title>
+<defs><marker id="tip2563eb" viewBox="0 0 18 14" refX="18" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path fill="#2563eb" d="M0 0 L18 7 L0 14 Z"/></marker></defs>
+<rect width="1200" height="399" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="31" y="89" font-size="27" font-weight="550" text-anchor="start" fill="#2563eb">顺序依赖</text>
+<rect x="261" y="35" width="338" height="85" rx="8" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<text x="430" y="89" font-size="26" font-weight="550" text-anchor="middle" fill="#111827">前置产物已验证</text>
+<rect x="781" y="35" width="338" height="85" rx="8" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<text x="950" y="89" font-size="26" font-weight="550" text-anchor="middle" fill="#111827">后继批次开工</text>
+<path d="M599 78H781" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<path d="M25 157H1175" stroke="#d1d5db" fill="none" stroke-width="2"/>
+<text x="31" y="280" font-size="27" font-weight="550" text-anchor="start" fill="#9333ea">并行推进</text>
+<rect x="261" y="178" width="408" height="78" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="465" y="227" font-size="25" font-weight="550" text-anchor="middle" fill="#111827">独立修改范围</text>
+<path d="M669 217C797 217 823 251 926 251" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<rect x="261" y="297" width="408" height="78" rx="8" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<text x="465" y="346" font-size="25" font-weight="550" text-anchor="middle" fill="#111827">另一独立范围</text>
+<path d="M669 336C797 336 823 301 926 301" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<rect x="926.0" y="221.0" width="110" height="110" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(938.1 233.1) scale(0.335156)" color="#0e7490"><g fill="currentColor"><path d="M104 56a24 24 0 1 1-24-24a24 24 0 0 1 24 24" opacity=".2"/><path d="M208 112a32.05 32.05 0 0 0-30.69 23l-42.21-6a8 8 0 0 1-4.95-2.71L94.43 84.55A32 32 0 1 0 72 87v82a32 32 0 1 0 16 0v-67.37l30 35a24 24 0 0 0 14.83 8.14l44 6.28A32 32 0 1 0 208 112M64 56a16 16 0 1 1 16 16a16 16 0 0 1-16-16m32 144a16 16 0 1 1-16-16a16 16 0 0 1 16 16m112-40a16 16 0 1 1 16-16a16 16 0 0 1-16 16"/></g></g>
+<text x="981" y="371.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">组合候选核验</text>
+</g>
+</svg>

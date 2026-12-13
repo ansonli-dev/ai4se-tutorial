@@ -1,0 +1,148 @@
+
+<svg class = 'nodearc' id = '' version = '1.1' viewBox = '0 0 349 170' xmlns = 'http://www.w3.org/2000/svg'>
+<style>
+
+
+svg.nodearc {
+  width: 600px; }
+  svg.nodearc rect, svg.nodearc path.picture-node {
+    display: block;
+    fill: #F7F8FE;
+    stroke: #0f1872;
+    stroke-width: 2; }
+  svg.nodearc rect.surround {
+    fill: none;
+    stroke: grey;
+    stroke-width: 1.5; }
+  svg.nodearc .na-node .label-center p {
+    padding: 2pt 4pt;
+    display: table;
+    height: 100%;
+    width: 100%; }
+    svg.nodearc .na-node .label-center p span {
+      display: table-cell;
+      vertical-align: middle; }
+  svg.nodearc foreignObject {
+    overflow: visible; }
+  svg.nodearc p {
+    margin: 0;
+    font-family: Open Sans, sans-serif;
+    font-size: 8pt;
+    line-height: 1.1; }
+  svg.nodearc .legend {
+    font-style: italic;
+    color: #ef5ba1;
+    overflow-y: visible; }
+  svg.nodearc circle {
+    stroke: #0f1872; }
+  svg.nodearc circle.lollipop {
+    fill: white; }
+  svg.nodearc path.lollipop, svg.nodearc path.impl-link, svg.nodearc circle.lollipop {
+    stroke-width: 1; }
+  svg.nodearc text {
+    font-family: Open Sans, sans-serif; }
+  svg.nodearc path {
+    stroke: #0f1872;
+    fill: none;
+    stroke-width: 1.5; }
+  svg.nodearc path.depends.line {
+    stroke-dasharray: 3,3; }
+  svg.nodearc rect.stub {
+    stroke-dasharray: 2,2; }
+  svg.nodearc .hidden {
+    display: none; }
+  svg.nodearc path.highlight {
+    stroke: #ef5ba1; }
+  svg.nodearc text.highlight {
+    fill: #ef5ba1; }
+
+.diagram {
+  padding: 2em 0; }
+</style>
+
+<g class = 'arc'>
+<path class = 'arc line' d = 'M 60.0 27.0 L 80.0 27.0'></path>
+
+<path class = 'arc end-marker' d = 'M 0 0 l -12 -5 m 12 5 l -12 5' transform = 'rotate(0.0, 80.0, 27.0)translate(80.0 27.0)'></path>
+</g>
+
+<g class = 'arc'>
+<path class = 'arc line' d = 'M 130.0 27.0 L 150.0 27.0'></path>
+
+<path class = 'arc end-marker' d = 'M 0 0 l -12 -5 m 12 5 l -12 5' transform = 'rotate(0.0, 150.0, 27.0)translate(150.0 27.0)'></path>
+</g>
+
+<g class = 'arc'>
+<path class = 'arc line' d = 'M 200.0 27.0 L 220.0 27.0'></path>
+
+<path class = 'arc end-marker' d = 'M 0 0 l -12 -5 m 12 5 l -12 5' transform = 'rotate(0.0, 220.0, 27.0)translate(220.0 27.0)'></path>
+</g>
+
+<g class = 'arc'>
+<path class = 'arc line' d = 'M 270.0 27.0 L 290.0 27.0'></path>
+
+<path class = 'arc end-marker' d = 'M 0 0 l -12 -5 m 12 5 l -12 5' transform = 'rotate(0.0, 290.0, 27.0)translate(290.0 27.0)'></path>
+</g>
+
+<g class = 'arc'>
+<path class = 'arc line' d = 'M 20 89.5 L 20 129.5 L 330 129.5 L 330 89.5'></path>
+
+<path class = 'arc end-marker' d = 'M 0 0 l -12 -5 m 12 5 l -12 5' transform = 'rotate(-90.0, 330, 89.5)translate(330 89.5)'></path>
+
+<path class = 'arc start-marker' d = 'M 0 0 l -12 -5 m 12 5 l -12 5' transform = 'rotate(-90.0, 20, 89.5)translate(20 89.5)'></path>
+</g>
+
+<g class = 'na-node'>
+<rect class = '' height = '50' width = '30' x = '20' y = '2'></rect>
+
+<foreignObject class = 'label-center' height = '50' width = '30' x = '20' y = '2'>
+<p xmlns = 'http://www.w3.org/1999/xhtml'>
+<span></span>
+</p>
+</foreignObject>
+</g>
+
+<g class = 'na-node'>
+<rect class = '' height = '50' width = '30' x = '90' y = '2'></rect>
+
+<foreignObject class = 'label-center' height = '50' width = '30' x = '90' y = '2'>
+<p xmlns = 'http://www.w3.org/1999/xhtml'>
+<span></span>
+</p>
+</foreignObject>
+</g>
+
+<g class = 'na-node'>
+<rect class = '' height = '50' width = '30' x = '160' y = '2'></rect>
+
+<foreignObject class = 'label-center' height = '50' width = '30' x = '160' y = '2'>
+<p xmlns = 'http://www.w3.org/1999/xhtml'>
+<span></span>
+</p>
+</foreignObject>
+</g>
+
+<g class = 'na-node'>
+<rect class = '' height = '50' width = '30' x = '230' y = '2'></rect>
+
+<foreignObject class = 'label-center' height = '50' width = '30' x = '230' y = '2'>
+<p xmlns = 'http://www.w3.org/1999/xhtml'>
+<span></span>
+</p>
+</foreignObject>
+</g>
+
+<g class = 'na-node'>
+<rect class = '' height = '50' width = '30' x = '300' y = '2'></rect>
+
+<foreignObject class = 'label-center' height = '50' width = '30' x = '300' y = '2'>
+<p xmlns = 'http://www.w3.org/1999/xhtml'>
+<span></span>
+</p>
+</foreignObject>
+</g>
+
+<foreignObject class = 'legend' height = '50' width = '300' x = '50' y = '147.0'>
+<div xmlns = 'http://www.w3.org/1999/xhtml'><p>time for a feature to pass through stages of development</p></div>
+</foreignObject>
+</svg>

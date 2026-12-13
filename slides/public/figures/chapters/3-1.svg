@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-labelledby="name">
+<title id="name">用 Agent 做规格驱动开发</title>
+<defs></defs>
+<rect width="640" height="420" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="230" y="169" width="180" height="82" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="320" y="220" font-size="31" font-weight="550" text-anchor="middle" fill="#2563eb">有效规格</text>
+<rect x="53.0" y="29.0" width="108" height="108" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(64.88 40.88) scale(0.329063)" color="#2563eb"><g fill="currentColor"><path d="M176 128a48 48 0 1 1-48-48a48 48 0 0 1 48 48" opacity=".2"/><path d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></g></g>
+<text x="107" y="177.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">受理意图</text>
+<path d="M161 83Q191 83 230 182" stroke="#6b7280" fill="none" stroke-width="3"/>
+<rect x="479.0" y="29.0" width="108" height="108" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(490.88 40.88) scale(0.329063)" color="#9333ea"><g fill="currentColor"><path d="M232 64v136H48a24 24 0 0 1 0-48h16V64Z" opacity=".2"/><path d="M232 56H72V40a8 8 0 0 0-8-8H48a32 32 0 0 0-32 32v112a32 32 0 0 0 32 32h184a8 8 0 0 0 8-8V64a8 8 0 0 0-8-8M32 64a16 16 0 0 1 16-16h8v96h-8a31.8 31.8 0 0 0-16 4.29Zm192 128H48a16 16 0 0 1 0-32h16a8 8 0 0 0 8-8V72h152Zm-120-56a8 8 0 0 0 0 16h16v8a8 8 0 0 0 16 0v-8h24v8a8 8 0 0 0 16 0v-8h16a8 8 0 0 0 0-16h-16v-16h16a8 8 0 0 0 0-16h-16v-8a8 8 0 0 0-16 0v8h-24v-8a8 8 0 0 0-16 0v8h-16a8 8 0 0 0 0 16h16v16Zm32-16h24v16h-24Z"/></g></g>
+<text x="533" y="177.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">设计决定</text>
+<path d="M479 83Q449 83 410 182" stroke="#6b7280" fill="none" stroke-width="3"/>
+<rect x="53.0" y="237.0" width="108" height="108" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(64.88 248.88) scale(0.329063)" color="#0e7490"><g fill="currentColor"><path d="M128 129.09V232a8 8 0 0 1-3.84-1l-88-48.18a8 8 0 0 1-4.16-7V80.18a8 8 0 0 1 .7-3.25Z" opacity=".2"/><path d="m223.68 66.15l-88-48.15a15.88 15.88 0 0 0-15.36 0l-88 48.17a16 16 0 0 0-8.32 14v95.64a16 16 0 0 0 8.32 14l88 48.17a15.88 15.88 0 0 0 15.36 0l88-48.17a16 16 0 0 0 8.32-14V80.18a16 16 0 0 0-8.32-14.03M128 32l80.34 44l-29.77 16.3l-80.35-44Zm0 88L47.66 76l33.9-18.56l80.34 44ZM40 90l80 43.78v85.79l-80-43.75Zm176 85.78l-80 43.79v-85.75l32-17.51V152a8 8 0 0 0 16 0v-44.45L216 90v85.77Z"/></g></g>
+<text x="107" y="385.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">候选版本</text>
+<path d="M161 291Q191 291 230 238" stroke="#6b7280" fill="none" stroke-width="3"/>
+<rect x="479.0" y="237.0" width="108" height="108" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+<g transform="translate(490.88 248.88) scale(0.329063)" color="#c2410c"><g fill="currentColor"><path d="M216 64v128h-88V64Z" opacity=".2"/><path d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.69L45.66 58.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></g></g>
+<text x="533" y="385.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">验收证据</text>
+<path d="M479 291Q449 291 410 238" stroke="#6b7280" fill="none" stroke-width="3"/>
+</g>
+</svg>

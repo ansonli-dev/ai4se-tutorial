@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="name">
+<title id="name">第一层复验：断言能否抓住缺陷</title>
+<defs></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="16" width="420" height="355" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(154 48) scale(0.554688)" color="#2563eb"><g fill="currentColor"><path d="M208 128v16a80 80 0 0 1-160 0v-16Z" opacity=".2"/><path d="M144 92a12 12 0 1 1 12 12a12 12 0 0 1-12-12m-44-12a12 12 0 1 0 12 12a12 12 0 0 0-12-12m116 64a87.8 87.8 0 0 1-3 23l22.24 9.72A8 8 0 0 1 232 192a7.9 7.9 0 0 1-3.2-.67L207.38 182a88 88 0 0 1-158.76 0l-21.42 9.33a7.9 7.9 0 0 1-3.2.67a8 8 0 0 1-3.2-15.33L43 167a87.8 87.8 0 0 1-3-23v-8H16a8 8 0 0 1 0-16h24v-8a87.8 87.8 0 0 1 3-23l-22.2-9.67a8 8 0 1 1 6.4-14.66L48.62 74a88 88 0 0 1 158.76 0l21.42-9.36a8 8 0 0 1 6.4 14.66L213 89.05a87.8 87.8 0 0 1 3 23v8h24a8 8 0 0 1 0 16h-24ZM56 120h144v-8a72 72 0 0 0-144 0Zm64 95.54V136H56v8a72.08 72.08 0 0 0 64 71.54M200 144v-8h-64v79.54A72.08 72.08 0 0 0 200 144"/></g></g>
+<text x="225" y="227" font-size="31" font-weight="600" text-anchor="middle" fill="#111827">已知缺陷版</text>
+<text x="225" y="283" font-size="25" font-weight="550" text-anchor="middle" fill="#111827">目标断言失败</text>
+<text x="225" y="335" font-size="23" font-weight="550" text-anchor="middle" fill="#2563eb">确认能识别缺陷</text>
+<rect x="465" y="16" width="420" height="355" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(604 48) scale(0.554688)" color="#9333ea"><g fill="currentColor"><path d="M224 96a64 64 0 0 1-94.94 56L73 217a24 24 0 0 1-34-34l65-56.06a64 64 0 0 1 80-90.29L144 80l5.66 26.34L176 112l43.35-40A63.8 63.8 0 0 1 224 96" opacity=".2"/><path d="M226.76 69a8 8 0 0 0-12.84-2.88l-40.3 37.19l-17.23-3.7l-3.7-17.23l37.19-40.3A8 8 0 0 0 187 29.24A72 72 0 0 0 88 96a72.3 72.3 0 0 0 6 28.94L33.79 177c-.15.12-.29.26-.43.39a32 32 0 0 0 45.26 45.26c.13-.13.27-.28.39-.42L131.06 162A72 72 0 0 0 232 96a71.6 71.6 0 0 0-5.24-27M160 152a56.14 56.14 0 0 1-27.07-7a8 8 0 0 0-9.92 1.77l-55.9 64.74a16 16 0 0 1-22.62-22.62L109.18 133a8 8 0 0 0 1.77-9.93a56 56 0 0 1 58.36-82.31l-31.2 33.81a8 8 0 0 0-1.94 7.1l5.66 26.33a8 8 0 0 0 6.14 6.14l26.35 5.66a8 8 0 0 0 7.1-1.94l33.81-31.2A56.06 56.06 0 0 1 160 152"/></g></g>
+<text x="675" y="227" font-size="31" font-weight="600" text-anchor="middle" fill="#111827">修复候选版</text>
+<text x="675" y="283" font-size="25" font-weight="550" text-anchor="middle" fill="#111827">同一断言通过</text>
+<text x="675" y="335" font-size="23" font-weight="550" text-anchor="middle" fill="#9333ea">核对修复效果</text>
+<text x="450" y="440" font-size="26" font-weight="550" text-anchor="middle" fill="#111827">同时复查正常行为，排除回归</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 493" width="920" height="493" role="img" aria-labelledby="name">
+<title id="name">根据本步检查结果选择推进、等待、返工或升级。</title>
+<defs><marker id="tip2563eb" viewBox="0 0 18 14" refX="18" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path fill="#2563eb" d="M0 0 L18 7 L0 14 Z"/></marker></defs>
+<rect width="920" height="493" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="79.0" y="179.0" width="128" height="128" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(93.08 193.08) scale(0.39)" color="#2563eb"><g fill="currentColor"><path d="M216 64v128h-88V64Z" opacity=".2"/><path d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.69L45.66 58.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></g></g>
+<text x="143" y="354" font-size="29" font-weight="550" text-anchor="middle" fill="#111827">本步检查</text>
+<rect x="426.0" y="22.0" width="88" height="88" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(435.68 31.68) scale(0.268125)" color="#2563eb"><g fill="currentColor"><path d="M128 32a96 96 0 1 0 96 96a96 96 0 0 0-96-96m-20 136V88l64 40Z" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m48.24-94.78l-64-40A8 8 0 0 0 100 88v80a8 8 0 0 0 12.24 6.78l64-40a8 8 0 0 0 0-13.56M116 153.57v-51.14L156.91 128Z"/></g></g>
+<text x="531.0" y="60" font-size="27" font-weight="600" text-anchor="start" fill="#111827">通过</text>
+<text x="531.0" y="93" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">核对后继条件</text>
+<path d="M207 198C330 198 293 66 426 66" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<rect x="426.0" y="142.0" width="88" height="88" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(435.68 151.68) scale(0.268125)" color="#9333ea"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></g></g>
+<text x="531.0" y="180" font-size="27" font-weight="600" text-anchor="start" fill="#111827">等待</text>
+<text x="531.0" y="213" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">登记依赖与唤醒条件</text>
+<path d="M207 228C330 228 293 186 426 186" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<rect x="426.0" y="262.0" width="88" height="88" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+<g transform="translate(435.68 271.68) scale(0.268125)" color="#c2410c"><g fill="currentColor"><path d="M224 96a64 64 0 0 1-94.94 56L73 217a24 24 0 0 1-34-34l65-56.06a64 64 0 0 1 80-90.29L144 80l5.66 26.34L176 112l43.35-40A63.8 63.8 0 0 1 224 96" opacity=".2"/><path d="M226.76 69a8 8 0 0 0-12.84-2.88l-40.3 37.19l-17.23-3.7l-3.7-17.23l37.19-40.3A8 8 0 0 0 187 29.24A72 72 0 0 0 88 96a72.3 72.3 0 0 0 6 28.94L33.79 177c-.15.12-.29.26-.43.39a32 32 0 0 0 45.26 45.26c.13-.13.27-.28.39-.42L131.06 162A72 72 0 0 0 232 96a71.6 71.6 0 0 0-5.24-27M160 152a56.14 56.14 0 0 1-27.07-7a8 8 0 0 0-9.92 1.77l-55.9 64.74a16 16 0 0 1-22.62-22.62L109.18 133a8 8 0 0 0 1.77-9.93a56 56 0 0 1 58.36-82.31l-31.2 33.81a8 8 0 0 0-1.94 7.1l5.66 26.33a8 8 0 0 0 6.14 6.14l26.35 5.66a8 8 0 0 0 7.1-1.94l33.81-31.2A56.06 56.06 0 0 1 160 152"/></g></g>
+<text x="531.0" y="300" font-size="27" font-weight="600" text-anchor="start" fill="#111827">返工</text>
+<text x="531.0" y="333" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">限定受影响的修改范围</text>
+<path d="M207 258C330 258 293 306 426 306" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<rect x="426.0" y="382.0" width="88" height="88" rx="14" fill="#fef2f2" stroke="#fee2e2" stroke-width="2"/>
+<g transform="translate(435.68 391.68) scale(0.268125)" color="#dc2626"><g fill="currentColor"><path d="M224 128a95.76 95.76 0 0 1-31.8 71.37A72 72 0 0 0 128 160a40 40 0 1 0-40-40a40 40 0 0 0 40 40a72 72 0 0 0-64.2 39.37A96 96 0 1 1 224 128" opacity=".2"/><path d="m253.66 133.66l-24 24a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L216 132.69V128A88 88 0 0 0 56.49 76.67a8 8 0 0 1-13-9.34A104 104 0 0 1 232 128v4.69l10.34-10.35a8 8 0 0 1 11.32 11.32m-41.18 55A104 104 0 0 1 24 128v-4.69l-10.34 10.35a8 8 0 0 1-11.32-11.32l24-24a8 8 0 0 1 11.32 0l24 24a8 8 0 0 1-11.32 11.32L40 123.31V128a87.62 87.62 0 0 0 22.24 58.41a79.66 79.66 0 0 1 36.06-28.75a48 48 0 1 1 59.4 0a79.6 79.6 0 0 1 36.08 28.78a90 90 0 0 0 5.71-7.11a8 8 0 0 1 13 9.34ZM128 152a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0 64a88.2 88.2 0 0 0 53.92-18.49a64 64 0 0 0-107.84 0A87.57 87.57 0 0 0 128 216"/></g></g>
+<text x="531.0" y="420" font-size="27" font-weight="600" text-anchor="start" fill="#111827">升级</text>
+<text x="531.0" y="453" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">交授权人裁定冲突</text>
+<path d="M207 288C330 288 293 426 426 426" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+</g>
+</svg>

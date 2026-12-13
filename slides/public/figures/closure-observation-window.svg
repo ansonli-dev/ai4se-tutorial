@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="name">
+<title id="name">部署后的观察与结案</title>
+<defs><pattern id="stripesc2410c" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="13" height="13" fill="#fff7ed"/><path d="M0 0V13" stroke="#fed7aa" stroke-width="8"/></pattern></defs>
+<rect width="1200" height="360" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="148" y="138" width="580" height="96" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<rect x="728" y="138" width="337" height="96" rx="8" fill="url(#stripesc2410c)" stroke="none" stroke-width="2"/>
+<path d="M148 109V260" stroke="#6b7280" fill="none" stroke-width="3"/>
+<circle cx="148" cy="186" r="9" stroke="#2563eb" stroke-width="3" fill="#ffffff"/>
+<text x="148" y="86" font-size="26" font-weight="550" text-anchor="middle" fill="#111827">状态改变</text>
+<path d="M728 109V260" stroke="#6b7280" fill="none" stroke-width="3"/>
+<circle cx="728" cy="186" r="9" stroke="#2563eb" stroke-width="3" fill="#ffffff"/>
+<text x="728" y="86" font-size="26" font-weight="550" text-anchor="middle" fill="#111827">约定复查点</text>
+<path d="M1065 109V260" stroke="#6b7280" fill="none" stroke-width="3"/>
+<circle cx="1065" cy="186" r="9" stroke="#2563eb" stroke-width="3" fill="#ffffff"/>
+<text x="1065" y="86" font-size="26" font-weight="550" text-anchor="middle" fill="#111827">再次复查</text>
+<text x="436" y="195" font-size="29" font-weight="550" text-anchor="middle" fill="#111827">同口径观察窗口</text>
+<text x="898" y="195" font-size="25" font-weight="550" text-anchor="middle" fill="#111827">信息不足时延长</text>
+<text x="600" y="325" font-size="25" font-weight="550" text-anchor="middle" fill="#6b7280">达到事前条件后，由授权人决定是否关闭</text>
+</g>
+</svg>

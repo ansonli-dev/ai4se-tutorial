@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 398" width="1200" height="398" role="img" aria-labelledby="name">
+<title id="name">按验收吞吐与等待调整并行度</title>
+<defs></defs>
+<rect width="1200" height="398" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<path d="M118 36V331H1138" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M118 320L300 247L475 227L610 149L802 116L996 62L1120 53" stroke="#2563eb" fill="none" stroke-width="5"/>
+<path d="M118 320L300 290L475 273L610 258L802 227L996 143L1120 109" stroke="#9333ea" fill="none" stroke-width="5"/>
+<path d="M802 116V227" stroke="#c2410c" fill="none" stroke-width="4"/>
+<circle cx="802" cy="116" r="8" stroke="#2563eb" stroke-width="3" fill="#ffffff"/>
+<circle cx="802" cy="227" r="8" stroke="#9333ea" stroke-width="3" fill="#ffffff"/>
+<text x="700" y="201" font-size="24" font-weight="550" text-anchor="middle" fill="#c2410c">待验收量</text>
+<text x="316" y="177" font-size="26" font-weight="550" text-anchor="start" fill="#2563eb">累计进入</text>
+<text x="380" y="312" font-size="25" font-weight="550" text-anchor="start" fill="#9333ea">累计验收</text>
+<text x="70" y="25" font-size="23" font-weight="550" text-anchor="middle" fill="#111827">累计数</text>
+<text x="1111" y="370" font-size="23" font-weight="550" text-anchor="middle" fill="#111827">时间</text>
+<text x="571" y="381" font-size="23" font-weight="550" text-anchor="middle" fill="#6b7280">同一时点读取垂直差。本图不含撤回和取消，斜率不代表固定速率。</text>
+</g>
+</svg>

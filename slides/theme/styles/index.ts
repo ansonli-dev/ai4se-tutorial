@@ -1,0 +1,5 @@
+import '@slidev/theme-default/styles/index.ts'
+import './course.css'
+import './delivery-evidence.css'
+import '../../lesson-02-plates.css'
+import './projection.css'

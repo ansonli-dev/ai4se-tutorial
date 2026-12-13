@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 915 470" width="915" height="470" role="img" aria-labelledby="name">
+<title id="name">从仓库根目录沿祖先路径查找当前工作目录适用的说明，旁支目录不在此路径上。</title>
+<defs></defs>
+<rect width="915" height="470" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<path d="M91 84H48Q34 84 34 98V334Q34 354 54 354H346" stroke="#d1d5db" fill="none" stroke-width="4"/>
+<path d="M211 84H371M491 84H566Q586 84 586 104V264Q586 284 606 284H650" stroke="#2563eb" fill="none" stroke-width="5"/>
+<rect x="91.0" y="24.0" width="120" height="120" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(104.2 37.2) scale(0.365625)" color="#2563eb"><g fill="currentColor"><path d="M208 88v24H69.77a8 8 0 0 0-7.59 5.47L32 208V64a8 8 0 0 1 8-8h53.33a8 8 0 0 1 4.8 1.6L128 80h72a8 8 0 0 1 8 8" opacity=".2"/><path d="M245 110.64a16 16 0 0 0-13-6.64h-16V88a16 16 0 0 0-16-16h-69.33l-27.73-20.8a16.14 16.14 0 0 0-9.6-3.2H40a16 16 0 0 0-16 16v144a8 8 0 0 0 8 8h179.1a8 8 0 0 0 7.59-5.47l28.49-85.47a16.05 16.05 0 0 0-2.18-14.42M93.34 64l29.86 22.4A8 8 0 0 0 128 88h72v16H69.77a16 16 0 0 0-15.18 10.94L40 158.7V64Zm112 136H43.1l26.67-80H232Z"/></g></g>
+<text x="151" y="184.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">仓库根目录</text>
+<text x="151" y="222.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">根级说明</text>
+<rect x="371.0" y="24.0" width="120" height="120" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(384.2 37.2) scale(0.365625)" color="#9333ea"><g fill="currentColor"><path d="M208 88v24H69.77a8 8 0 0 0-7.59 5.47L32 208V64a8 8 0 0 1 8-8h53.33a8 8 0 0 1 4.8 1.6L128 80h72a8 8 0 0 1 8 8" opacity=".2"/><path d="M245 110.64a16 16 0 0 0-13-6.64h-16V88a16 16 0 0 0-16-16h-69.33l-27.73-20.8a16.14 16.14 0 0 0-9.6-3.2H40a16 16 0 0 0-16 16v144a8 8 0 0 0 8 8h179.1a8 8 0 0 0 7.59-5.47l28.49-85.47a16.05 16.05 0 0 0-2.18-14.42M93.34 64l29.86 22.4A8 8 0 0 0 128 88h72v16H69.77a16 16 0 0 0-15.18 10.94L40 158.7V64Zm112 136H43.1l26.67-80H232Z"/></g></g>
+<text x="431" y="184.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">上级目录</text>
+<text x="431" y="222.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">范围内说明</text>
+<rect x="650.0" y="224.0" width="120" height="120" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(663.2 237.2) scale(0.365625)" color="#0e7490"><g fill="currentColor"><path d="M208 88v24H69.77a8 8 0 0 0-7.59 5.47L32 208V64a8 8 0 0 1 8-8h53.33a8 8 0 0 1 4.8 1.6L128 80h72a8 8 0 0 1 8 8" opacity=".2"/><path d="M245 110.64a16 16 0 0 0-13-6.64h-16V88a16 16 0 0 0-16-16h-69.33l-27.73-20.8a16.14 16.14 0 0 0-9.6-3.2H40a16 16 0 0 0-16 16v144a8 8 0 0 0 8 8h179.1a8 8 0 0 0 7.59-5.47l28.49-85.47a16.05 16.05 0 0 0-2.18-14.42M93.34 64l29.86 22.4A8 8 0 0 0 128 88h72v16H69.77a16 16 0 0 0-15.18 10.94L40 158.7V64Zm112 136H43.1l26.67-80H232Z"/></g></g>
+<text x="710" y="384.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">当前工作目录</text>
+<text x="710" y="422.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">核对生效版本</text>
+<rect x="346.0" y="312.0" width="84" height="84" rx="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="2"/>
+<g transform="translate(355.24 321.24) scale(0.255937)" color="#6b7280"><g fill="currentColor"><path d="M128 80H32V56a8 8 0 0 1 8-8h52.69a8 8 0 0 1 5.65 2.34Z" opacity=".2"/><path d="M96 208a8 8 0 0 1-8 8H39.38A15.4 15.4 0 0 1 24 200.62V192a8 8 0 0 1 16 0v8h48a8 8 0 0 1 8 8m64-8h-32a8 8 0 0 0 0 16h32a8 8 0 0 0 0-16m64-56a8 8 0 0 0-8 8v48h-16a8 8 0 0 0 0 16h16.89A15.13 15.13 0 0 0 232 200.89V152a8 8 0 0 0-8-8m-8-72h-48a8 8 0 0 0 0 16h48v24a8 8 0 0 0 16 0V88a16 16 0 0 0-16-16M24 80V56a16 16 0 0 1 16-16h52.69A15.86 15.86 0 0 1 104 44.69l29.66 29.65A8 8 0 0 1 128 88H32a8 8 0 0 1-8-8m16-8h68.69l-16-16H40Zm-8 88a8 8 0 0 0 8-8v-32a8 8 0 0 0-16 0v32a8 8 0 0 0 8 8"/></g></g>
+<text x="447.0" y="348" font-size="27" font-weight="600" text-anchor="start" fill="#111827">旁支目录</text>
+<text x="447.0" y="381" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">不加载</text>
+<text x="753" y="85" font-size="26" font-weight="550" text-anchor="middle" fill="#2563eb">沿层级加载</text>
+</g>
+</svg>

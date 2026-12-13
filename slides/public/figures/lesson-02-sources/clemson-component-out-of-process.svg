@@ -1,0 +1,243 @@
+<!-- Toby Clemson, Testing Strategies in a Microservice Architecture. Diagram extracted from https://martinfowler.com/articles/microservice-testing/#testing-component-out-of-process-diagram -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="0 -2 1075 675" width="1075" height="675">
+  <style type="text/css">
+  /* <![CDATA[ */
+  .label-large, .label-medium, .label-small {
+    font-family: Open Sans;
+    font-weight: 600;
+  }
+  .label-large { font-size: 24px; }
+  .label-medium { font-size: 20px; }
+  .label-small { font-size: 16px; }
+  /* ]]> */
+</style>
+  <defs>
+    <filter id="testing-component-out-of-process-dropshadow" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="1.308"/>
+      <feOffset in="blur" result="offset" dx="0" dy="2"/>
+      <feFlood flood-color="black" flood-opacity=".5" result="flood"/>
+      <feComposite in="flood" in2="offset" operator="in"/>
+    </filter>
+    <filter id="testing-component-out-of-process-component-label-dropshadow" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" result="blur" stdDeviation=".219778"/>
+      <feOffset in="blur" result="offset" dx="1" dy="1"/>
+      <feFlood flood-color="#f12a32" result="flood"/>
+      <feComposite in="flood" in2="offset" operator="in"/>
+    </filter>
+    <filter id="testing-component-out-of-process-component-dropshadow" filterUnits="userSpaceOnUse">
+      <feOffset in="SourceAlpha" result="offset" dx="1" dy="1"/>
+      <feFlood flood-color="#f12a32" result="flood"/>
+      <feComposite in="flood" in2="offset" operator="in" result="color"/>
+      <feMerge>
+        <feMergeNode in="color"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient x1="0" x2="1" id="testing-component-out-of-process-base-gradient" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="1" stop-color="#e5e5e5"/>
+    </linearGradient>
+    <linearGradient id="testing-component-out-of-process-microservice-gradient" xlink:href="#testing-component-out-of-process-base-gradient" gradientTransform="translate(206.07051 48.020622) rotate(90) scale(455.101)"/>
+    <font-face font-family="Helvetica" font-size="20" units-per-em="1000" underline-position="-75.683594" underline-thickness="49.316406" slope="0" x-height="532.22656" cap-height="719.72656" ascent="770.01953" descent="-229.98047" font-weight="bold">
+      <font-face-src>
+        <font-face-name name="Helvetica-Bold"/>
+      </font-face-src>
+    </font-face>
+    <linearGradient id="testing-component-out-of-process-microservice-legend-gradient" xlink:href="#testing-component-out-of-process-base-gradient" gradientTransform="translate(489.66275 560.28003) rotate(90) scale(31.1805)"/>
+    <font-face font-family="Helvetica" font-size="24" units-per-em="1000" underline-position="-75.683594" underline-thickness="49.316406" slope="0" x-height="532.22656" cap-height="719.72656" ascent="770.01953" descent="-229.98047" font-weight="bold">
+      <font-face-src>
+        <font-face-name name="Helvetica-Bold"/>
+      </font-face-src>
+    </font-face>
+    <filter id="testing-component-out-of-process-component-legend-dropshadow" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" result="blur" stdDeviation=".34191872"/>
+      <feOffset in="blur" result="offset" dx="1" dy="1"/>
+      <feFlood flood-color="#f12a32" result="flood"/>
+      <feComposite in="flood" in2="offset" operator="in" result="color"/>
+      <feMerge>
+        <feMergeNode in="color"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="testing-component-out-of-process-black-diagonal-stripes" xlink:href="#base-pattern">
+      <rect width="4" height="4" fill="#ffffff"/>
+      <path d="M -1, 2 l 6, 0" stroke="#000000" stroke-width="2"/>
+    </pattern>
+    <pattern id="testing-component-out-of-process-blue-diagonal-stripes" xlink:href="#base-pattern">
+      <rect width="4" height="4" fill="#ffffff"/>
+      <path d="M -1, 2 l 6, 0" stroke="#66285c" stroke-width="2"/>
+    </pattern>
+    <pattern id="testing-component-out-of-process-blue-hatching" patternUnits="userSpaceOnUse" width="11" height="11">
+      <rect width="11" height="11" fill="#ffffff"/>
+      <path d="M 0, 0 l 11, 0" stroke="#cccccc" stroke-width="1"/>
+      <path d="M 0, 0 l 0, 11" stroke="#cccccc" stroke-width="1"/>
+      <path d="M 3, 0 L 3, 11" stroke="#dc98d0" stroke-width="1"/>
+      <path d="M 6, 0 L 6, 11" stroke="#dc98d0" stroke-width="1"/>
+      <path d="M 9, 0 L 9, 11" stroke="#dc98d0" stroke-width="1"/>
+      <path d="M 0, 3 L 11, 3" stroke="#dc98d0" stroke-width="1"/>
+      <path d="M 0, 6 L 11, 6" stroke="#dc98d0" stroke-width="1"/>
+      <path d="M 0, 9 L 11, 9" stroke="#dc98d0" stroke-width="1"/>
+    </pattern>
+    <pattern id="testing-component-out-of-process-purple-diagonal-stripes" xlink:href="#base-pattern">
+      <rect width="4" height="4" fill="#ffffff"/>
+      <path d="M -1, 2 l 6, 0" stroke="#c72d69" stroke-width="2"/>
+    </pattern>
+    <pattern id="base-pattern" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(135 5 5)">
+</pattern>
+  </defs>
+  <g stroke="none" stroke-opacity="1" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Microservice Testing</title>
+    <g>
+      <title>Testing :: Component :: Out of Process</title>
+      <g>
+        <use xlink:href="#testing-component-out-of-process-microservice" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-resources" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-http-cient" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-repositories" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-data-mappers" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-domain" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-services" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-microservice-label" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-protocol-label" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-domain-label" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-external-label" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-persistence-label" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-stub-service" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-external-datastore" filter="url(#testing-component-out-of-process-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-component-label" filter="url(#testing-component-out-of-process-component-label-dropshadow)"/>
+        <use xlink:href="#testing-component-out-of-process-gateways" filter="url(#testing-component-out-of-process-dropshadow)"/>
+      </g>
+      <g filter="url(#testing-component-out-of-process-component-dropshadow)">
+        <path d="M 398.22039 22.002291 C 400.9087 22.002291 403.088 24.167377 403.088 26.838146 L 403.088 132.698564 C 403.088 135.45999 405.32658 137.698564 408.088 137.698564 L 570 137.698564 C 572.76142 137.698564 575 139.93714 575 142.698564 L 575 346.008 C 575 348.76943 572.76142 351.008 570 351.008 C 569.99232 351.008 569.98465 351.008 569.97697 351.00796 L 408.23272 350.263 C 405.47133 350.25027 403.22247 352.47851 403.20975 355.2399 C 403.2097 355.24758 403.2097 355.25526 403.2097 355.26294 L 403.2097 650.0366 C 403.2097 652.7924 400.97991 655.0286 398.22414 655.0366 L 14.993648 656.14387 C 12.2322354 656.15185 9.9872005 653.91975 9.979222 651.15834 C 9.9792154 651.15613 9.9792105 651.15393 9.979207 651.15173 L 9 26.838146 C 9 24.167377 11.179304 22.002291 13.867612 22.002291 Z" stroke="#f7873f" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" stroke-dasharray="15,9,15,9,4,9"/>
+      </g>
+      <g id="testing-component-out-of-process-microservice">
+        <path d="M 32.920963 48.020622 L 379.22006 48.020622 C 381.89083 48.020622 384.05592 50.185708 384.05592 52.856477 L 384.05592 497.0613 C 384.05592 499.81675 381.82666 502.05285 379.07123 502.0613 L 32.920963 503.12163 C 30.250194 503.12163 28.085108 498.28577 28.085108 498.28577 L 28.085108 52.856477 C 28.085108 50.185708 30.250194 48.020622 32.920963 48.020622 Z" fill="url(#testing-component-out-of-process-microservice-gradient)" stroke="url(#testing-component-out-of-process-black-diagonal-stripes)" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+      </g>
+      <g id="testing-component-out-of-process-resources">
+        <path d="M 52.747766 82.206227 L 358.98409 82.206227 C 361.19323 82.206227 362.98409 83.99709 362.98409 86.206227 L 362.98409 128.9423 C 362.98409 131.151435 361.19323 132.9423 358.98409 132.9423 L 52.747766 132.9423 C 50.538627 132.9423 48.747766 131.151435 48.747766 128.9423 L 48.747766 86.206227 C 48.747766 83.99709 50.538627 82.206227 52.747766 82.206227 Z" fill="#8eefc8" stroke="#3fb067" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(53.747766 95.57426)" fill="#128d51" style="font-family:Open Sans;" class="label-medium">
+          <tspan fill="#128d51" x="100.980465" y="19" textLength="102.27539">Resources</tspan>
+        </text>
+      </g>
+      <g id="testing-component-out-of-process-http-cient">
+        <path d="M 314.68126 330.25535 L 314.68126 156.33944 C 314.68126 154.1303 316.47212 152.33944 318.68126 152.33944 L 358.98409 152.33944 C 361.19323 152.33944 362.98409 154.1303 362.98409 156.33944 L 362.98409 330.25535 C 362.98409 332.46449 361.19323 334.25535 358.98409 334.25535 C 358.98409 334.25535 358.98409 334.25535 358.98409 334.25535 L 318.68126 334.25535 C 316.47212 334.25535 314.68126 332.46449 314.68126 330.25535 Z" fill="#d282c6" stroke="#87447f" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(326.83267 329.25535) rotate(-90)" fill="#722166" style="font-family:Open Sans;" class="label-medium">
+          <tspan fill="#722166" x="29.292916" y="19" textLength="113.33008">HTTP Client</tspan>
+        </text>
+      </g>
+      <g id="testing-component-out-of-process-repositories">
+        <path d="M 52.747766 408.71739 L 358.98409 408.71739 C 361.19323 408.71739 362.98409 406.92652 362.98409 404.71739 L 362.98409 361.98132 C 362.98409 359.77218 361.19323 357.98132 358.98409 357.98132 L 52.747766 357.98132 C 50.538627 357.98132 48.747766 359.77218 48.747766 361.98132 L 48.747766 404.71739 C 48.747766 406.92652 50.538627 408.71739 52.747766 408.71739 Z" fill="#81ebf1" stroke="#36a2ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(53.747766 371.34935)" fill="#118c96" style="font-family:Open Sans;" class="label-medium">
+          <tspan fill="#118c96" x="91.54687" y="19" textLength="121.14258">Repositories</tspan>
+        </text>
+      </g>
+      <g id="testing-component-out-of-process-data-mappers">
+        <path d="M 52.747766 483.18485 L 358.98409 483.18485 C 361.19323 483.18485 362.98409 481.394 362.98409 479.18485 L 362.98409 436.44878 C 362.98409 434.23964 361.19323 432.44878 358.98409 432.44878 L 52.747766 432.44878 C 50.538627 432.44878 48.747766 434.23964 48.747766 436.44878 L 48.747766 479.18485 C 48.747766 481.394 50.538627 483.18485 52.747766 483.18485 Z" fill="#f893c1" stroke="#c23878" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(53.747766 445.81681)" fill="#c2276c" style="font-family:Open Sans;" class="label-medium">
+          <tspan fill="#c2276c" x="54.87695" y="19" textLength="194.48242">Data Mappers / ORM</tspan>
+        </text>
+      </g>
+      <g id="testing-component-out-of-process-domain">
+        <path d="M 83 334.25535 L 200 334.25535 C 202.20914 334.25535 204 332.46449 204 330.25535 L 204 244.43976 C 204 242.23062 202.20914 240.43976 200 240.43976 L 83 240.43976 C 80.79086 240.43976 79 242.23062 79 244.43976 L 79 330.25535 C 79 332.46449 80.79086 334.25535 83 334.25535 Z" fill="#81ebf1" stroke="#36a2ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(84 275.34755)" fill="#118c96" style="font-family:Open Sans;" class="label-medium">
+          <tspan fill="#118c96" x="20.830078" y="19" textLength="73.339844">Domain</tspan>
+        </text>
+      </g>
+      <g id="testing-component-out-of-process-services">
+        <path d="M 111 215.09886 L 228 215.09886 C 230.20914 215.09886 232 213.308 232 211.09886 L 232 156.33941 C 232 154.13027 230.20914 152.33941 228 152.33941 L 111 152.33941 C 108.79086 152.33941 107 154.13027 107 156.33941 L 107 211.09886 C 107 213.308 108.79086 215.09886 111 215.09886 Z" fill="#81ebf1" stroke="#36a2ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(112 159.71914)" fill="#118c96" style="font-family:Open Sans;" class="label-medium">
+          <tspan fill="#118c96" x="21.914062" y="19" textLength="76.728516">Service </tspan>
+          <tspan fill="#118c96" x="30.81543" y="43" textLength="53.36914">Layer</tspan>
+        </text>
+      </g>
+      <g id="testing-component-out-of-process-microservice-label">
+        <path d="M 461.75 560.28003 L 517.5755 560.28003 C 520.33692 560.28003 522.5755 562.5186 522.5755 565.28003 L 522.5755 586.46053 C 522.5755 589.22196 520.33692 591.46053 517.5755 591.46053 L 461.75 591.46053 C 458.98858 591.46053 456.75 589.22196 456.75 586.46053 L 456.75 565.28003 C 456.75 562.5186 458.98858 560.28003 461.75 560.28003 Z" fill="url(#testing-component-out-of-process-microservice-legend-gradient)" stroke="url(#testing-component-out-of-process-black-diagonal-stripes)" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+      </g>
+      <text transform="translate(541.43346 561.37028)" fill="#7b7b7b" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#7b7b7b" x="0" y="23" textLength="213.36328">Network Boundary</tspan>
+      </text>
+      <g id="testing-component-out-of-process-protocol-label">
+        <path d="M 460.75 463.87403 L 518.57546 463.87403 C 520.7846 463.87403 522.57546 465.6649 522.57546 467.87403 L 522.57546 491.05452 C 522.57546 493.26366 520.7846 495.05452 518.57546 495.05452 L 460.75 495.05452 C 458.54086 495.05452 456.75 493.26366 456.75 491.05452 L 456.75 467.87403 C 456.75 465.6649 458.54086 463.87403 460.75 463.87403 Z" fill="#8eefc8" stroke="#3fb067" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+      <text transform="translate(541.43344 464.96428)" fill="#128d51" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#128d51" x="0" y="23" textLength="97.33594">Protocol</tspan>
+      </text>
+      <g id="testing-component-out-of-process-domain-label">
+        <path d="M 460.75 510.97196 L 518.57546 510.97196 C 520.7846 510.97196 522.57546 512.76282 522.57546 514.97196 L 522.57546 538.15244 C 522.57546 540.36158 520.7846 542.15244 518.57546 542.15244 L 460.75 542.15244 C 458.54086 542.15244 456.75 540.36158 456.75 538.15244 L 456.75 514.97196 C 456.75 512.76282 458.54086 510.97196 460.75 510.97196 Z" fill="#81ebf1" stroke="#36a2ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+      <text transform="translate(541.43344 512.0622)" fill="#118c96" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#118c96" x="0" y="23" textLength="88.00781">Domain</tspan>
+      </text>
+      <g id="testing-component-out-of-process-external-label">
+        <path d="M 785.404 463.87403 L 843.22945 463.87403 C 845.4386 463.87403 847.22945 465.6649 847.22945 467.87403 L 847.22945 491.05452 C 847.22945 493.26366 845.4386 495.05452 843.22945 495.05452 L 785.404 495.05452 C 783.19485 495.05452 781.404 493.26366 781.404 491.05452 L 781.404 467.87403 C 781.404 465.6649 783.19485 463.87403 785.404 463.87403 Z" fill="#d282c6" stroke="#87447f" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+      <text transform="translate(866.0874 464.96428)" fill="#722166" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#722166" x="0" y="23" textLength="15.0078125">E</tspan>
+        <tspan fill="#722166" x="15.0078125" y="23" textLength="12.347656">x</tspan>
+        <tspan fill="#722166" x="27.355469" y="23" textLength="6.9921875">t</tspan>
+        <tspan fill="#722166" x="34.347656" y="23" textLength="12.347656">e</tspan>
+        <tspan fill="#722166" x="46.695312" y="23" textLength="8.3398438">r</tspan>
+        <tspan fill="#722166" x="55.035156" y="23" textLength="13.660156">n</tspan>
+        <tspan fill="#722166" x="68.695312" y="23" textLength="12.347656">a</tspan>
+        <tspan fill="#722166" x="81.04297" y="23" textLength="13.3359375">l </tspan>
+      </text>
+      <g id="testing-component-out-of-process-persistence-label">
+        <path d="M 785.4042 510.97196 L 843.2292 510.97196 C 845.43836 510.97196 847.2292 512.76282 847.2292 514.97196 L 847.2292 538.15244 C 847.2292 540.36158 845.43836 542.15244 843.2292 542.15244 L 785.4042 542.15244 C 783.1951 542.15244 781.4042 540.36158 781.4042 538.15244 L 781.4042 514.97196 C 781.4042 512.76282 783.1951 510.97196 785.4042 510.97196 Z" fill="#f893c1" stroke="#c23878" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+      <g id="testing-component-out-of-process-stub-service">
+        <path d="M 426.33316 330.25532 L 426.33316 156.33941 C 426.33316 154.13027 428.12402 152.33941 430.33316 152.33941 L 555.0456 152.33941 C 557.25474 152.33941 559.0456 154.13027 559.0456 156.33941 C 559.0456 156.33941 559.0456 156.33941 559.0456 156.33941 L 559.0456 330.25532 C 559.0456 332.46446 557.25474 334.25532 555.0456 334.25532 L 430.33316 334.25532 C 428.12402 334.25532 426.33316 332.46446 426.33316 330.25532 C 426.33316 330.25532 426.33316 330.25532 426.33316 330.25532 Z" fill="url(#testing-component-out-of-process-blue-hatching)" stroke="url(#testing-component-out-of-process-blue-diagonal-stripes)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(468.68938 329.25532) rotate(-90)" fill="#722166" style="font-family:Open Sans;" class="label-medium">
+          <tspan fill="#722166" x="63.741158" y="19" textLength="44.433594">Stub</tspan>
+          <tspan fill="#722166" x="50.372017" y="43" textLength="71.171875">Service</tspan>
+        </text>
+      </g>
+      <g id="testing-component-out-of-process-external-datastore">
+        <path d="M 92.797934 618.40437 L 92.797934 543.3519 C 92.797934 538.17328 113.812626 533.97034 139.70573 533.97034 C 165.59883 533.97034 186.61353 538.17328 186.61353 543.3519 L 186.61353 618.40437 C 186.61353 623.583 165.59883 627.78593 139.70573 627.78593 C 113.812626 627.78593 92.797934 623.583 92.797934 618.40437" fill="#f893c1"/>
+        <path d="M 92.797934 618.40437 L 92.797934 543.3519 C 92.797934 538.17328 113.812626 533.97034 139.70573 533.97034 C 165.59883 533.97034 186.61353 538.17328 186.61353 543.3519 L 186.61353 618.40437 C 186.61353 623.583 165.59883 627.78593 139.70573 627.78593 C 113.812626 627.78593 92.797934 623.583 92.797934 618.40437 M 92.797934 543.3519 C 92.797934 548.53052 113.812626 552.73346 139.70573 552.73346 C 165.59883 552.73346 186.61353 548.53052 186.61353 543.3519" stroke="url(#testing-component-out-of-process-purple-diagonal-stripes)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+      <text transform="translate(866.0874 512.0622)" fill="#c2276c" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#c2276c" x="0" y="23" textLength="134.75391">Persistence</tspan>
+      </text>
+      <text transform="translate(866.08693 561.37028)" fill="#722166" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#722166" x="0" y="23" textLength="181.33594">Communication</tspan>
+      </text>
+      <g filter="url(#testing-component-out-of-process-component-legend-dropshadow)">
+        <path d="M 783.404 607.81185 L 845.22847 607.81185 C 846.33304 607.81185 847.22847 608.7073 847.22847 609.81185 L 847.22847 636.99185 C 847.22847 638.09642 846.33304 638.99185 845.22847 638.99185 L 783.404 638.99185 C 782.2994 638.99185 781.404 638.09642 781.404 636.99185 L 781.404 609.81185 C 781.404 608.7073 782.2994 607.81185 783.404 607.81185 Z" stroke="#f7873f" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-dasharray="6,6"/>
+      </g>
+      <g id="testing-component-out-of-process-component-label">
+        <text transform="translate(866.08693 601.8939)" fill="#f7873f" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#f7873f" x="0" y="23" textLength="195.99609">Component Test </tspan>
+          <tspan fill="#f7873f" x="0" y="52" textLength="112.00781">Boundary</tspan>
+        </text>
+      </g>
+      <g id="testing-component-out-of-process-gateways">
+        <path d="M 251.46575 330.25532 L 251.46575 156.33941 C 251.46575 154.13027 253.25661 152.33941 255.46575 152.33941 L 295.76858 152.33941 C 297.97771 152.33941 299.76858 154.13027 299.76858 156.33941 L 299.76858 330.25532 C 299.76858 332.46446 297.97771 334.25532 295.76858 334.25532 L 255.46575 334.25532 C 253.25661 334.25532 251.46575 332.46446 251.46575 330.25532 Z" fill="#d282c6" stroke="#87447f" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(263.61716 329.25532) rotate(-90)" fill="#722166" style="font-family:Open Sans;" class="label-medium">
+          <tspan fill="#722166" x="39.26362" y="19" textLength="93.38867">Gateways</tspan>
+        </text>
+      </g>
+      <text transform="translate(222.46042 556.87814)" fill="#c2276c" style="font-family:Open Sans;" class="label-medium">
+        <tspan fill="#c2276c" x="7.5097814" y="19" textLength="84.48242">External </tspan>
+        <tspan fill="#c2276c" x=".8447423" y="43" textLength="92.25586">Datastore</tspan>
+      </text>
+      <path d="M 21.437732 39.053116 L 391 39.053116 C 392.10457 39.053116 393 39.948546 393 41.053116 L 393 645 C 393 646.10457 392.10457 647 391 647 L 21.437732 647 C 20.333163 647 19.437732 646.10457 19.437732 645 L 19.437732 41.053116 C 19.437732 39.948546 20.333163 39.053116 21.437732 39.053116 Z" stroke="#7b7b7b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="16,8,2,8"/>
+      <line x1="205.86593" y1="408.71739" x2="205.86593" y2="429.44878" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="139.70573" y1="533.97034" x2="139.36719" y2="483.18485" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="299.76858" y1="243.29737" x2="314.68126" y2="243.29739" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="362.98409" y1="243.29739" x2="426.33316" y2="243.29737" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="205.86593" y1="82.206227" x2="205.86593" y2="7.0703125" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="57.523438" y1="357.98132" x2="57.521868" y2="132.9423" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="90.047194" y1="132.9423" x2="90.02124" y2="240.43976" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="220.00684" y1="357.98132" x2="220.00721" y2="215.09886" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="141.5" y1="240.43976" x2="141.58716" y2="215.01727" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="169.5" y1="152.33941" x2="169.5069" y2="132.9423" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="232" y1="183.71914" x2="251.46575" y2="183.53418" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="275.61716" y1="152.33941" x2="275.63756" y2="132.9423" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <path d="M 458.75 607.8116 L 520.5755 607.8116 C 521.68007 607.8116 522.5755 608.70703 522.5755 609.8116 L 522.5755 636.9921 C 522.5755 638.09667 521.68007 638.9921 520.5755 638.9921 L 458.75 638.9921 C 457.64543 638.9921 456.75 638.09667 456.75 636.9921 L 456.75 609.8116 C 456.75 608.70703 457.64543 607.8116 458.75 607.8116 Z" stroke="#7b7b7b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="16,8,2,8"/>
+      <text transform="translate(541.43346 608.90185)" fill="#7b7b7b" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#7b7b7b" x="0" y="23" textLength="202.6875">Logical Boundary</tspan>
+      </text>
+      <line x1="847.22873" y1="575.87028" x2="781.40373" y2="575.87028" stroke="#722166" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

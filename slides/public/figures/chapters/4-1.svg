@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 365" width="640" height="365" role="img" aria-labelledby="name">
+<title id="name">Agent 编排与运行</title>
+<defs><pattern id="stripesc2410c" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="13" height="13" fill="#fff7ed"/><path d="M0 0V13" stroke="#fed7aa" stroke-width="8"/></pattern></defs>
+<rect width="640" height="365" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="320" y="72" font-size="31" font-weight="550" text-anchor="middle" fill="#111827">工作项持续存在</text>
+<path d="M46 147V113H594V147" stroke="#2563eb" fill="none" stroke-width="4"/>
+<rect x="44" y="175" width="178" height="91" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="133" y="230" font-size="28" font-weight="550" text-anchor="middle" fill="#111827">首次运行</text>
+<rect x="229" y="175" width="178" height="91" rx="8" fill="url(#stripesc2410c)" stroke="none" stroke-width="2"/>
+<text x="318" y="230" font-size="28" font-weight="550" text-anchor="middle" fill="#111827">等待</text>
+<rect x="414" y="175" width="178" height="91" rx="8" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<text x="503" y="230" font-size="28" font-weight="550" text-anchor="middle" fill="#111827">接续运行</text>
+<path d="M45 308H591" stroke="#6b7280" fill="none" stroke-width="2"/>
+</g>
+</svg>

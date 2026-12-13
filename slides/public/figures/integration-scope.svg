@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 418" width="1200" height="418" role="img" aria-labelledby="name">
+<title id="name">自动化系统向共享工作记录写入检查结果和候选版本。自动化系统向审批人提交审批请求。审批人向共享工作记录写回决定与授权范围。自动化系统向共享工作记录读取当前状态。共享工作记录向自动化系统返回版本与批准记录</title>
+<defs><marker id="tip2563eb" viewBox="0 0 18 14" refX="18" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path fill="#2563eb" d="M0 0 L18 7 L0 14 Z"/></marker></defs>
+<rect width="1200" height="418" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<path d="M154 85V402" stroke="#6b7280" fill="none" stroke-width="2.5" stroke-dasharray="7 8"/>
+<rect x="14" y="6" width="280" height="78" rx="8" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(31.5 17.5) scale(0.214844)" color="#2563eb"><g fill="currentColor"><path d="m207.86 123.18l16.78-21a99 99 0 0 0-10.07-24.29l-26.7-3a81 81 0 0 0-6.81-6.81l-3-26.71a99.4 99.4 0 0 0-24.3-10l-21 16.77a82 82 0 0 0-9.64 0l-21-16.78a99 99 0 0 0-24.21 10.07l-3 26.7a81 81 0 0 0-6.81 6.81l-26.71 3a99.4 99.4 0 0 0-10 24.3l16.77 21a82 82 0 0 0 0 9.64l-16.78 21a99 99 0 0 0 10.07 24.29l26.7 3a81 81 0 0 0 6.81 6.81l3 26.71a99.4 99.4 0 0 0 24.3 10l21-16.77a82 82 0 0 0 9.64 0l21 16.78a99 99 0 0 0 24.29-10.07l3-26.7a81 81 0 0 0 6.81-6.81l26.71-3a99.4 99.4 0 0 0 10-24.3l-16.77-21a82 82 0 0 0-.08-9.64M128 168a40 40 0 1 1 40-40a40 40 0 0 1-40 40" opacity=".2"/><path d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.6 107.6 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.3 107.3 0 0 0-26.25-10.86a8 8 0 0 0-7.06 1.48L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.6 107.6 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8.06 8.06 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8.06 8.06 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></g></g>
+<text x="102" y="55" font-size="27" font-weight="600" text-anchor="start" fill="#111827">自动化系统</text>
+<path d="M600 85V402" stroke="#6b7280" fill="none" stroke-width="2.5" stroke-dasharray="7 8"/>
+<rect x="460" y="6" width="280" height="78" rx="8" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(477.5 17.5) scale(0.214844)" color="#9333ea"><g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60a60 60 0 0 1 60 60" opacity=".2"/><path d="M144 157.68a68 68 0 1 0-71.9 0c-20.65 6.76-39.23 19.39-54.17 37.17a8 8 0 0 0 12.25 10.3C50.25 181.19 77.91 168 108 168s57.75 13.19 77.87 37.15a8 8 0 0 0 12.25-10.3c-14.94-17.78-33.52-30.41-54.12-37.17M56 100a52 52 0 1 1 52 52a52.06 52.06 0 0 1-52-52m197.66 33.66l-32 32a8 8 0 0 1-11.32 0l-16-16a8 8 0 0 1 11.32-11.32L216 148.69l26.34-26.35a8 8 0 0 1 11.32 11.32"/></g></g>
+<text x="548" y="55" font-size="27" font-weight="600" text-anchor="start" fill="#111827">审批人</text>
+<path d="M1046 85V402" stroke="#6b7280" fill="none" stroke-width="2.5" stroke-dasharray="7 8"/>
+<rect x="906" y="6" width="280" height="78" rx="8" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(923.5 17.5) scale(0.214844)" color="#0e7490"><g fill="currentColor"><path d="M216 80c0 26.51-39.4 48-88 48s-88-21.49-88-48s39.4-48 88-48s88 21.49 88 48" opacity=".2"/><path d="M128 24c-53.83 0-96 24.6-96 56v96c0 31.4 42.17 56 96 56s96-24.6 96-56V80c0-31.4-42.17-56-96-56m80 104c0 9.62-7.88 19.43-21.61 26.92C170.93 163.35 150.19 168 128 168s-42.93-4.65-58.39-13.08C55.88 147.43 48 137.62 48 128v-16.64c17.06 15 46.23 24.64 80 24.64s62.94-9.68 80-24.64ZM69.61 53.08C85.07 44.65 105.81 40 128 40s42.93 4.65 58.39 13.08C200.12 60.57 208 70.38 208 80s-7.88 19.43-21.61 26.92C170.93 115.35 150.19 120 128 120s-42.93-4.65-58.39-13.08C55.88 99.43 48 89.62 48 80s7.88-19.43 21.61-26.92m116.78 149.84C170.93 211.35 150.19 216 128 216s-42.93-4.65-58.39-13.08C55.88 195.43 48 185.62 48 176v-16.64c17.06 15 46.23 24.64 80 24.64s62.94-9.68 80-24.64V176c0 9.62-7.88 19.43-21.61 26.92"/></g></g>
+<text x="994" y="55" font-size="27" font-weight="600" text-anchor="start" fill="#111827">共享工作记录</text>
+<circle cx="154" cy="144" r="5" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<path d="M154 144H1046" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<text x="377" y="129" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">写入检查结果和候选版本</text>
+<circle cx="154" cy="202" r="5" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<path d="M154 202H600" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<text x="377.0" y="187" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">提交审批请求</text>
+<circle cx="600" cy="260" r="5" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<path d="M600 260H1046" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<text x="823.0" y="245" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">写回决定与授权范围</text>
+<circle cx="154" cy="318" r="5" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<path d="M154 318H1046" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<text x="377" y="303" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">读取当前状态</text>
+<circle cx="1046" cy="376" r="5" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<path d="M1046 376H154" stroke="#2563eb" fill="none" stroke-width="3.6" stroke-dasharray="10 7" marker-end="url(#tip2563eb)"/>
+<text x="377" y="361" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">返回版本与批准记录</text>
+<text x="25" y="405" font-size="20" font-weight="500" text-anchor="start" fill="#6b7280">时间向下</text>
+</g>
+</svg>

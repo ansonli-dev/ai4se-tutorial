@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" role="img" aria-labelledby="name">
+<title id="name">沿执行轨迹提出可反驳的假设</title>
+<defs></defs>
+<rect width="1200" height="390" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="25" y="40" font-size="25" font-weight="550" text-anchor="start" fill="#6b7280">沿记录定位最早偏差</text>
+<text x="26" y="109" font-size="25" font-weight="550" text-anchor="start" fill="#111827">一次运行</text>
+<path d="M248 100H248 M1160 100H1160" stroke="#d1d5db" fill="none" stroke-width="2"/>
+<rect x="248" y="74" width="912" height="53" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<rect x="248" y="74" width="8" height="53" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/>
+<text x="704.0" y="110" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">请求与执行轨迹</text>
+<text x="26" y="180" font-size="25" font-weight="550" text-anchor="start" fill="#111827">工具调用</text>
+<path d="M248 171H350 M856 171H1160" stroke="#d1d5db" fill="none" stroke-width="2"/>
+<rect x="350" y="145" width="506" height="53" rx="8" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<rect x="350" y="145" width="8" height="53" rx="3" fill="#9333ea" stroke="none" stroke-width="2"/>
+<text x="603.0" y="181" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">等待结果</text>
+<text x="26" y="251" font-size="25" font-weight="550" text-anchor="start" fill="#111827">目标侧操作</text>
+<path d="M248 242H474 M770 242H1160" stroke="#d1d5db" fill="none" stroke-width="2"/>
+<rect x="474" y="216" width="296" height="53" rx="8" fill="#ccfbf1" stroke="none" stroke-width="2"/>
+<rect x="474" y="216" width="8" height="53" rx="3" fill="#0e7490" stroke="none" stroke-width="2"/>
+<text x="622.0" y="252" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">执行并返回</text>
+<text x="26" y="322" font-size="25" font-weight="550" text-anchor="start" fill="#111827">下一轮输入</text>
+<path d="M248 313H899 M1160 313H1160" stroke="#d1d5db" fill="none" stroke-width="2"/>
+<rect x="899" y="287" width="261" height="53" rx="8" fill="#fed7aa" stroke="none" stroke-width="2"/>
+<rect x="899" y="287" width="8" height="53" rx="3" fill="#c2410c" stroke="none" stroke-width="2"/>
+<text x="1029.5" y="323" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">组装实收内容</text>
+<path d="M248 363H1160" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M248 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M400 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M552 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M704 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M856 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M1008 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M1160 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<text x="26" y="371" font-size="22" font-weight="550" text-anchor="start" fill="#6b7280">时间</text>
+</g>
+</svg>

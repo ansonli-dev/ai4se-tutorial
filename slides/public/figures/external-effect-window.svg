@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 412" width="1200" height="412" role="img" aria-labelledby="name">
+<title id="name">目标生效与本地完成登记之间可能中断。恢复先核验目标状态，再选择沿用结果、有限重试或交授权人。</title>
+<defs><marker id="tip2563eb" viewBox="0 0 18 14" refX="18" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path fill="#2563eb" d="M0 0 L18 7 L0 14 Z"/></marker><pattern id="stripesc2410c" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="13" height="13" fill="#fff7ed"/><path d="M0 0V13" stroke="#fed7aa" stroke-width="8"/></pattern></defs>
+<rect width="1200" height="412" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="77.0" y="34.0" width="102" height="102" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(88.22 45.22) scale(0.310781)" color="#2563eb"><g fill="currentColor"><path d="m223.69 42.18l-58.22 192a8 8 0 0 1-14.92 1.25L108 148l-87.42-42.55a8 8 0 0 1 1.25-14.92l192-58.22a8 8 0 0 1 9.86 9.87" opacity=".2"/><path d="M227.32 28.68a16 16 0 0 0-15.66-4.08h-.15L19.57 82.84a16 16 0 0 0-2.49 29.8L102 154l41.3 84.87a15.86 15.86 0 0 0 14.44 9.13q.69 0 1.38-.06a15.88 15.88 0 0 0 14-11.51l58.2-191.94v-.15a16 16 0 0 0-4-15.66m-69.49 203.17l-.05.14v-.07l-40.06-82.3l48-48a8 8 0 0 0-11.31-11.31l-48 48l-82.33-40.06h-.07h.14L216 40Z"/></g></g>
+<text x="128" y="176.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">发起操作</text>
+<text x="128" y="214.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">本地已记录请求</text>
+<rect x="543.0" y="34.0" width="102" height="102" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(554.22 45.22) scale(0.310781)" color="#0e7490"><g fill="currentColor"><path d="M240 128a80 80 0 0 1-80 80H72A56 56 0 1 1 85.92 97.74v.1A80 80 0 0 1 240 128" opacity=".2"/><path d="M160 40a88.09 88.09 0 0 0-78.71 48.67A64 64 0 1 0 72 216h88a88 88 0 0 0 0-176m0 160H72a48 48 0 0 1 0-96c1.1 0 2.2 0 3.29.11A88 88 0 0 0 72 128a8 8 0 0 0 16 0a72 72 0 1 1 72 72m37.66-93.66a8 8 0 0 1 0 11.32l-48 48a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L144 148.69l42.34-42.35a8 8 0 0 1 11.32 0"/></g></g>
+<text x="594" y="176.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">目标可能已生效</text>
+<text x="594" y="214.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">以目标状态为准</text>
+<rect x="1014.0" y="34.0" width="102" height="102" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(1025.22 45.22) scale(0.310781)" color="#9333ea"><g fill="currentColor"><path d="m200 88l-72 72H96v-32l72-72Z" opacity=".2"/><path d="m229.66 58.34l-32-32a8 8 0 0 0-11.32 0l-96 96A8 8 0 0 0 88 128v32a8 8 0 0 0 8 8h32a8 8 0 0 0 5.66-2.34l96-96a8 8 0 0 0 0-11.32M124.69 152H104v-20.69l64-64L188.69 88ZM200 76.69L179.31 56L192 43.31L212.69 64ZM224 128v80a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16V48a16 16 0 0 1 16-16h80a8 8 0 0 1 0 16H48v160h160v-80a8 8 0 0 1 16 0"/></g></g>
+<text x="1065" y="176.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">本地登记完成</text>
+<text x="1065" y="214.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">中断时可能缺失</text>
+<path d="M179 85H543" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<text x="357" y="61" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">请求</text>
+<rect x="709" y="22" width="232" height="194" rx="8" fill="url(#stripesc2410c)" stroke="none" stroke-width="2"/>
+<path d="M645 85H1014" stroke="#6b7280" fill="none" stroke-width="3" stroke-dasharray="8 7"/>
+<text x="825" y="58" font-size="25" font-weight="550" text-anchor="middle" fill="#c2410c">中断窗口</text>
+<text x="825" y="173" font-size="23" font-weight="550" text-anchor="middle" fill="#111827">响应可能丢失</text>
+<path d="M25 251H1175" stroke="#d1d5db" fill="none" stroke-width="2"/>
+<rect x="8" y="286" width="315" height="96" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+<rect x="25.0" y="294.0" width="80" height="80" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(33.8 302.8) scale(0.24375)" color="#2563eb"><g fill="currentColor"><path d="M192 112a80 80 0 1 1-80-80a80 80 0 0 1 80 80" opacity=".2"/><path d="m229.66 218.34l-50.06-50.06a88.21 88.21 0 1 0-11.32 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></g></g>
+<text x="122.0" y="343" font-size="27" font-weight="600" text-anchor="start" fill="#111827">核验目标状态</text>
+<rect x="536" y="286" width="630" height="96" rx="8" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<path d="M323 334H536" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<text x="429" y="309" font-size="22" font-weight="550" text-anchor="middle" fill="#2563eb">恢复判定</text>
+<text x="851" y="344" font-size="26" font-weight="550" text-anchor="middle" fill="#111827">沿用结果　／　有限重试　／　交授权人</text>
+</g>
+</svg>

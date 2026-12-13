@@ -1,0 +1,17 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.slidev/
+.vite/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Machine-specific settings
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+*.local

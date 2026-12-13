@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 495" width="900" height="495" role="img" aria-labelledby="name">
+<title id="name">进程仅访问授权挂载，出站请求经边界外代理到达获准目标。</title>
+<defs><marker id="tip2563eb" viewBox="0 0 18 14" refX="18" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path fill="#2563eb" d="M0 0 L18 7 L0 14 Z"/></marker></defs>
+<rect width="900" height="495" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<path d="M474 111V56Q474 40 458 40H34Q18 40 18 56V452Q18 468 34 468H458Q474 468 474 452V153" stroke="#2563eb" fill="#eff6ff" stroke-width="3"/>
+<text x="40" y="85" font-size="26" font-weight="550" text-anchor="start" fill="#2563eb">沙箱边界</text>
+<rect x="100.0" y="185.0" width="90" height="90" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(109.9 194.9) scale(0.274219)" color="#2563eb"><g fill="currentColor"><path d="M224 56v144a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8V56a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8" opacity=".2"/><path d="M128 128a8 8 0 0 1-3 6.25l-40 32a8 8 0 1 1-10-12.5L107.19 128L75 102.25a8 8 0 1 1 10-12.5l40 32a8 8 0 0 1 3 6.25m48 24h-40a8 8 0 0 0 0 16h40a8 8 0 0 0 0-16m56-96v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-16 144V56H40v144z"/></g></g>
+<text x="145" y="315.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">进程</text>
+<rect x="320.0" y="185.0" width="90" height="90" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(329.9 194.9) scale(0.274219)" color="#9333ea"><g fill="currentColor"><path d="M208 88v24H69.77a8 8 0 0 0-7.59 5.47L32 208V64a8 8 0 0 1 8-8h53.33a8 8 0 0 1 4.8 1.6L128 80h72a8 8 0 0 1 8 8" opacity=".2"/><path d="M245 110.64a16 16 0 0 0-13-6.64h-16V88a16 16 0 0 0-16-16h-69.33l-27.73-20.8a16.14 16.14 0 0 0-9.6-3.2H40a16 16 0 0 0-16 16v144a8 8 0 0 0 8 8h179.1a8 8 0 0 0 7.59-5.47l28.49-85.47a16.05 16.05 0 0 0-2.18-14.42M93.34 64l29.86 22.4A8 8 0 0 0 128 88h72v16H69.77a16 16 0 0 0-15.18 10.94L40 158.7V64Zm112 136H43.1l26.67-80H232Z"/></g></g>
+<text x="365" y="315.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">挂载目录</text>
+<path d="M190 230H320" stroke="#2563eb" fill="none" stroke-width="4"/>
+<path d="M145 185V152Q145 132 165 132H663" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<rect x="663.0" y="87.0" width="90" height="90" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(672.9 96.9) scale(0.274219)" color="#0e7490"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.12 104.12 0 0 0 128 24m88 104a87.6 87.6 0 0 1-3.33 24h-38.51a157.4 157.4 0 0 0 0-48h38.51a87.6 87.6 0 0 1 3.33 24m-114 40h52a115.1 115.1 0 0 1-26 45a115.3 115.3 0 0 1-26-45m-3.9-16a140.8 140.8 0 0 1 0-48h59.88a140.8 140.8 0 0 1 0 48ZM40 128a87.6 87.6 0 0 1 3.33-24h38.51a157.4 157.4 0 0 0 0 48H43.33A87.6 87.6 0 0 1 40 128m114-40h-52a115.1 115.1 0 0 1 26-45a115.3 115.3 0 0 1 26 45m52.33 0h-35.62a135.3 135.3 0 0 0-22.3-45.6A88.29 88.29 0 0 1 206.37 88Zm-98.74-45.6A135.3 135.3 0 0 0 85.29 88H49.63a88.29 88.29 0 0 1 57.96-45.6M49.63 168h35.66a135.3 135.3 0 0 0 22.3 45.6A88.29 88.29 0 0 1 49.63 168m98.78 45.6a135.3 135.3 0 0 0 22.3-45.6h35.66a88.29 88.29 0 0 1-57.96 45.6"/></g></g>
+<text x="770.0" y="141" font-size="27" font-weight="600" text-anchor="start" fill="#111827">代理</text>
+<path d="M708 177V322" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<rect x="663.0" y="322.0" width="90" height="90" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+<g transform="translate(672.9 331.9) scale(0.274219)" color="#c2410c"><g fill="currentColor"><path d="M240 128a80 80 0 0 1-80 80H72A56 56 0 1 1 85.92 97.74v.1A80 80 0 0 1 240 128" opacity=".2"/><path d="M160 40a88.09 88.09 0 0 0-78.71 48.67A64 64 0 1 0 72 216h88a88 88 0 0 0 0-176m0 160H72a48 48 0 0 1 0-96c1.1 0 2.2 0 3.29.11A88 88 0 0 0 72 128a8 8 0 0 0 16 0a72 72 0 1 1 72 72"/></g></g>
+<text x="770.0" y="376" font-size="27" font-weight="600" text-anchor="start" fill="#111827">获准目标</text>
+<text x="552" y="107" font-size="23" font-weight="550" text-anchor="middle" fill="#2563eb">受控出站</text>
+<text x="257" y="392" font-size="24" font-weight="550" text-anchor="middle" fill="#6b7280">仅挂载允许访问的文件</text>
+</g>
+</svg>

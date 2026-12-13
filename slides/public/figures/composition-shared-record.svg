@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 415" width="1200" height="415" role="img" aria-labelledby="name">
+<title id="name">六组职责按需读取或更新同一工作项的当前尝试、产物版本和决定。</title>
+<defs></defs>
+<rect width="1200" height="415" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="62.5" y="42.5" width="95" height="95" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(72.95 52.95) scale(0.289453)" color="#2563eb"><g fill="currentColor"><path d="M224 64v88H32V64a16 16 0 0 1 16-16h160a16 16 0 0 1 16 16" opacity=".2"/><path d="M208 40H48a24 24 0 0 0-24 24v112a24 24 0 0 0 24 24h72v16H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-16h72a24 24 0 0 0 24-24V64a24 24 0 0 0-24-24M48 56h160a8 8 0 0 1 8 8v80H40V64a8 8 0 0 1 8-8m160 128H48a8 8 0 0 1-8-8v-16h176v16a8 8 0 0 1-8 8"/></g></g>
+<text x="110" y="177.5" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">本地入口</text>
+<path d="M110 192V272" stroke="#6b7280" fill="none" stroke-width="3"/>
+<circle cx="110" cy="192" r="5" stroke="#6b7280" stroke-width="2" fill="#6b7280"/>
+<rect x="258.5" y="42.5" width="95" height="95" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(268.95 52.95) scale(0.289453)" color="#9333ea"><g fill="currentColor"><path d="M216 64v128h-88V64Z" opacity=".2"/><path d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.69L45.66 58.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></g></g>
+<text x="306" y="177.5" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">工作流</text>
+<path d="M306 192V272" stroke="#6b7280" fill="none" stroke-width="3"/>
+<circle cx="306" cy="192" r="5" stroke="#6b7280" stroke-width="2" fill="#6b7280"/>
+<rect x="454.5" y="42.5" width="95" height="95" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(464.95 52.95) scale(0.289453)" color="#0e7490"><g fill="currentColor"><path d="M64 112v32a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8v-32a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8m144-72h-48a8 8 0 0 0-8 8v48a8 8 0 0 0 8 8h48a8 8 0 0 0 8-8V48a8 8 0 0 0-8-8m0 112h-48a8 8 0 0 0-8 8v48a8 8 0 0 0 8 8h48a8 8 0 0 0 8-8v-48a8 8 0 0 0-8-8" opacity=".2"/><path d="M160 112h48a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16h-48a16 16 0 0 0-16 16v16h-16a24 24 0 0 0-24 24v32H72v-8a16 16 0 0 0-16-16H24a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h32a16 16 0 0 0 16-16v-8h32v32a24 24 0 0 0 24 24h16v16a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16h-48a16 16 0 0 0-16 16v16h-16a8 8 0 0 1-8-8V88a8 8 0 0 1 8-8h16v16a16 16 0 0 0 16 16M56 144H24v-32h32zm104 16h48v48h-48Zm0-112h48v48h-48Z"/></g></g>
+<text x="502" y="177.5" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">跨会话编排</text>
+<path d="M502 192V272" stroke="#6b7280" fill="none" stroke-width="3"/>
+<circle cx="502" cy="192" r="5" stroke="#6b7280" stroke-width="2" fill="#6b7280"/>
+<rect x="650.5" y="42.5" width="95" height="95" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+<g transform="translate(660.95 52.95) scale(0.289453)" color="#c2410c"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></g></g>
+<text x="698" y="177.5" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">在线运行</text>
+<path d="M698 192V272" stroke="#6b7280" fill="none" stroke-width="3"/>
+<circle cx="698" cy="192" r="5" stroke="#6b7280" stroke-width="2" fill="#6b7280"/>
+<rect x="846.5" y="42.5" width="95" height="95" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(856.95 52.95) scale(0.289453)" color="#2563eb"><g fill="currentColor"><path d="M200 128a32 32 0 0 0 32 32v32a8 8 0 0 1-8 8H96V56h128a8 8 0 0 1 8 8v32a32 32 0 0 0-32 32" opacity=".2"/><path d="M232 104a8 8 0 0 0 8-8V64a16 16 0 0 0-16-16H32a16 16 0 0 0-16 16v32a8 8 0 0 0 8 8a24 24 0 0 1 0 48a8 8 0 0 0-8 8v32a16 16 0 0 0 16 16h192a16 16 0 0 0 16-16v-32a8 8 0 0 0-8-8a24 24 0 0 1 0-48M32 167.2a40 40 0 0 0 0-78.4V64h56v128H32Zm192 0V192H104V64h120v24.8a40 40 0 0 0 0 78.4"/></g></g>
+<text x="894" y="177.5" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">工单验收</text>
+<path d="M894 192V272" stroke="#6b7280" fill="none" stroke-width="3"/>
+<circle cx="894" cy="192" r="5" stroke="#6b7280" stroke-width="2" fill="#6b7280"/>
+<rect x="1042.5" y="42.5" width="95" height="95" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(1052.95 52.95) scale(0.289453)" color="#9333ea"><g fill="currentColor"><path d="M136 32v184H40V85.35a8 8 0 0 1 3.56-6.66l80-53.33A8 8 0 0 1 136 32" opacity=".2"/><path d="M240 208h-16V96a16 16 0 0 0-16-16h-64V32a16 16 0 0 0-24.88-13.32L39.12 72A16 16 0 0 0 32 85.34V208H16a8 8 0 0 0 0 16h224a8 8 0 0 0 0-16M208 96v112h-64V96ZM48 85.34L128 32v176H48ZM112 112v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0m-32 0v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0m0 56v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0m32 0v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0"/></g></g>
+<text x="1090" y="177.5" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">共享平台</text>
+<path d="M1090 192V272" stroke="#6b7280" fill="none" stroke-width="3"/>
+<circle cx="1090" cy="192" r="5" stroke="#6b7280" stroke-width="2" fill="#6b7280"/>
+<rect x="18" y="272" width="1164" height="107" rx="8" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<text x="600" y="336" font-size="29" font-weight="550" text-anchor="middle" fill="#2563eb">共享工作记录　·　当前尝试　·　产物版本　·　验收决定</text>
+</g>
+</svg>

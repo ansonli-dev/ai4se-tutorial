@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 477" width="900" height="477" role="img" aria-labelledby="name">
+<title id="name">部署前核对对端版本</title>
+<defs></defs>
+<rect width="900" height="477" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="543" y="51" font-size="28" font-weight="550" text-anchor="middle" fill="#111827">目标环境中的对端版本</text>
+<text x="25" y="219" font-size="26" font-weight="550" text-anchor="start" fill="#111827">候选版本</text>
+<rect x="210" y="96" width="152" height="82" rx="8" fill="#f3f4f6" stroke="none" stroke-width="2"/>
+<rect x="373" y="96" width="152" height="82" rx="8" fill="#f3f4f6" stroke="none" stroke-width="2"/>
+<rect x="536" y="96" width="152" height="82" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<rect x="699" y="96" width="152" height="82" rx="8" fill="#f3f4f6" stroke="none" stroke-width="2"/>
+<rect x="210" y="190" width="152" height="82" rx="8" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<rect x="373" y="190" width="152" height="82" rx="8" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<rect x="536" y="190" width="152" height="82" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<g transform="translate(576 195) scale(0.28125)" color="#2563eb"><g fill="currentColor"><path d="M192 112a80 80 0 1 1-80-80a80 80 0 0 1 80 80" opacity=".2"/><path d="m229.66 218.34l-50.06-50.06a88.21 88.21 0 1 0-11.32 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></g></g>
+<rect x="699" y="190" width="152" height="82" rx="8" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<rect x="210" y="284" width="152" height="82" rx="8" fill="#f3f4f6" stroke="none" stroke-width="2"/>
+<rect x="373" y="284" width="152" height="82" rx="8" fill="#f3f4f6" stroke="none" stroke-width="2"/>
+<rect x="536" y="284" width="152" height="82" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<rect x="699" y="284" width="152" height="82" rx="8" fill="#f3f4f6" stroke="none" stroke-width="2"/>
+<path d="M612 78V185 M612 277V376" stroke="#2563eb" fill="none" stroke-width="3"/>
+<path d="M177 231H531" stroke="#9333ea" fill="none" stroke-width="3"/>
+<path d="M692 231H859" stroke="#9333ea" fill="none" stroke-width="3"/>
+<text x="450" y="442" font-size="25" font-weight="550" text-anchor="middle" fill="#6b7280">沿候选行与对端列的交点查兼容记录</text>
+</g>
+</svg>

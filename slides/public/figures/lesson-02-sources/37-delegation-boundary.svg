@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 500" width="870" height="500" role="img" aria-labelledby="name">
+<title id="name">委托范围与暂停条件</title>
+<defs></defs>
+<rect width="870" height="500" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="32" y="31" font-size="25" font-weight="550" text-anchor="start" fill="#6b7280">授权与证据共同限定下一步</text>
+<rect x="71.0" y="162.0" width="118" height="118" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(83.98 174.98) scale(0.359531)" color="#2563eb"><g fill="currentColor"><path d="M232 98.36c-1.27 38.56-33.33 69.64-71.91 69.64a71.7 71.7 0 0 1-26.92-5.17L120 176H96v24H72v24H40a8 8 0 0 1-8-8v-28.69a8 8 0 0 1 2.34-5.65l58.83-58.83A71.7 71.7 0 0 1 88 95.91c0-38.58 31.08-70.64 69.64-71.87A72 72 0 0 1 232 98.36" opacity=".2"/><path d="M216.57 39.43a80 80 0 0 0-132.66 81.35L28.69 176A15.86 15.86 0 0 0 24 187.31V216a16 16 0 0 0 16 16h32a8 8 0 0 0 8-8v-16h16a8 8 0 0 0 8-8v-16h16a8 8 0 0 0 5.66-2.34l9.56-9.57A79.7 79.7 0 0 0 160 176h.1a80 80 0 0 0 56.47-136.57M224 98.1c-1.09 34.09-29.75 61.86-63.89 61.9H160a63.7 63.7 0 0 1-23.65-4.51a8 8 0 0 0-8.84 1.68L116.69 168H96a8 8 0 0 0-8 8v16H72a8 8 0 0 0-8 8v16H40v-28.69l58.83-58.82a8 8 0 0 0 1.68-8.84A63.7 63.7 0 0 1 96 95.92c0-34.14 27.81-62.8 61.9-63.89A64 64 0 0 1 224 98.1M192 76a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></g>
+<text x="130" y="320.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">当前授权</text>
+<rect x="441.0" y="69.0" width="86" height="86" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(450.46 78.46) scale(0.262031)" color="#9333ea"><g fill="currentColor"><path d="M192 112a80 80 0 1 1-80-80a80 80 0 0 1 80 80" opacity=".2"/><path d="m229.66 218.34l-50.06-50.06a88.21 88.21 0 1 0-11.32 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></g></g>
+<text x="544.0" y="106" font-size="27" font-weight="600" text-anchor="start" fill="#111827">范围未定</text>
+<text x="544.0" y="139" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">只读查证</text>
+<path d="M189 195.0C284 195.0 315 112 441 112" stroke="#6b7280" fill="none" stroke-width="3"/>
+<rect x="441.0" y="214.0" width="86" height="86" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(450.46 223.46) scale(0.262031)" color="#0e7490"><g fill="currentColor"><path d="M221.66 90.34L192 120l-56-56l29.66-29.66a8 8 0 0 1 11.31 0L221.66 79a8 8 0 0 1 0 11.34" opacity=".2"/><path d="m227.31 73.37l-44.68-44.69a16 16 0 0 0-22.63 0L36.69 152A15.86 15.86 0 0 0 32 163.31V208a16 16 0 0 0 16 16h44.69a15.86 15.86 0 0 0 11.31-4.69L227.31 96a16 16 0 0 0 0-22.63M51.31 160L136 75.31L152.69 92L68 176.68ZM48 179.31L76.69 208H48Zm48 25.38L79.31 188L164 103.31L180.69 120Zm96-96L147.31 64l24-24L216 84.68Z"/></g></g>
+<text x="544.0" y="251" font-size="27" font-weight="600" text-anchor="start" fill="#111827">范围明确且已授权</text>
+<text x="544.0" y="284" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">修改并自检</text>
+<path d="M189 221.0C284 221.0 315 257 441 257" stroke="#6b7280" fill="none" stroke-width="3"/>
+<rect x="441.0" y="359.0" width="86" height="86" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+<g transform="translate(450.46 368.46) scale(0.262031)" color="#c2410c"><g fill="currentColor"><path d="M208 48v160a8 8 0 0 1-8 8h-40a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8M96 40H56a8 8 0 0 0-8 8v160a8 8 0 0 0 8 8h40a8 8 0 0 0 8-8V48a8 8 0 0 0-8-8" opacity=".2"/><path d="M200 32h-40a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 176h-40V48h40ZM96 32H56a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 176H56V48h40Z"/></g></g>
+<text x="544.0" y="396" font-size="27" font-weight="600" text-anchor="start" fill="#111827">超出范围或影响重大</text>
+<text x="544.0" y="429" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">暂停并移交裁定</text>
+<path d="M189 247.0C284 247.0 315 402 441 402" stroke="#6b7280" fill="none" stroke-width="3"/>
+</g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-labelledby="name">
+<title id="name">模型依据当前序列给出下一词元分布，解码选取一个词元，追加到原前缀。</title>
+<defs><marker id="tip2563eb" viewBox="0 0 18 14" refX="18" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path fill="#2563eb" d="M0 0 L18 7 L0 14 Z"/></marker></defs>
+<rect width="1200" height="350" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="27" y="94" font-size="30" font-weight="550" text-anchor="start" fill="#111827">当前序列</text>
+<rect x="250" y="40" width="119" height="86" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="310" y="96" font-size="36" font-weight="550" text-anchor="middle" fill="#111827">x₁</text>
+<rect x="386" y="40" width="119" height="86" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="446" y="96" font-size="36" font-weight="550" text-anchor="middle" fill="#111827">x₂</text>
+<rect x="522" y="40" width="119" height="86" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="582" y="96" font-size="36" font-weight="550" text-anchor="middle" fill="#111827">…</text>
+<rect x="658" y="40" width="119" height="86" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="718" y="96" font-size="36" font-weight="550" text-anchor="middle" fill="#111827">xₜ</text>
+<text x="27" y="262" font-size="30" font-weight="550" text-anchor="start" fill="#111827">下一轮序列</text>
+<rect x="250" y="208" width="119" height="86" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="310" y="264" font-size="36" font-weight="550" text-anchor="middle" fill="#111827">x₁</text>
+<rect x="386" y="208" width="119" height="86" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="446" y="264" font-size="36" font-weight="550" text-anchor="middle" fill="#111827">x₂</text>
+<rect x="522" y="208" width="119" height="86" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="582" y="264" font-size="36" font-weight="550" text-anchor="middle" fill="#111827">…</text>
+<rect x="658" y="208" width="119" height="86" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="718" y="264" font-size="36" font-weight="550" text-anchor="middle" fill="#111827">xₜ</text>
+<rect x="794" y="208" width="119" height="86" rx="8" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<text x="854" y="264" font-size="36" font-weight="550" text-anchor="middle" fill="#111827">xₜ₊₁</text>
+<path d="M250 154V173H777V154" stroke="#2563eb" fill="none" stroke-width="3"/>
+<text x="517" y="203" font-size="23" font-weight="550" text-anchor="middle" fill="#2563eb">保留原前缀</text>
+<rect x="1024.5" y="38.5" width="85" height="85" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(1033.85 47.85) scale(0.258984)" color="#9333ea"><g fill="currentColor"><path d="M208 40v168h-56V40Z" opacity=".2"/><path d="M224 200h-8V40a8 8 0 0 0-8-8h-56a8 8 0 0 0-8 8v40H96a8 8 0 0 0-8 8v40H48a8 8 0 0 0-8 8v64h-8a8 8 0 0 0 0 16h192a8 8 0 0 0 0-16M160 48h40v152h-40Zm-56 48h40v104h-40Zm-48 48h32v56H56Z"/></g></g>
+<text x="1067" y="160" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">下一词元分布</text>
+<path d="M1067 179V230Q1067 251 1046 251H913" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<text x="990" y="229" font-size="22" font-weight="550" text-anchor="middle" fill="#6b7280">解码选取</text>
+</g>
+</svg>

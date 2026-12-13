@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 462" width="976" height="462" role="img" aria-labelledby="name">
+<title id="name">同一候选的组合验收</title>
+<defs></defs>
+<rect width="976" height="462" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="272.25" y="29.0" width="64" height="64" rx="12.8" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(279.29 36.04) scale(0.195)" color="#2563eb"><g fill="currentColor"><path d="M216 64v128h-88V64Z" opacity=".2"/><path d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.69L45.66 58.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></g></g>
+<text x="354.25" y="70" font-size="26" font-weight="550" text-anchor="start" fill="#111827">配置未变</text>
+<rect x="642.75" y="29.0" width="64" height="64" rx="12.8" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(649.79 36.04) scale(0.195)" color="#9333ea"><g fill="currentColor"><path d="M224 64a24 24 0 1 1-24-24a24 24 0 0 1 24 24" opacity=".2"/><path d="M232 64a32 32 0 1 0-40 31v17a8 8 0 0 1-8 8H96a23.8 23.8 0 0 0-8 1.38V95a32 32 0 1 0-16 0v66a32 32 0 1 0 16 0v-17a8 8 0 0 1 8-8h88a24 24 0 0 0 24-24V95a32.06 32.06 0 0 0 24-31M64 64a16 16 0 1 1 16 16a16 16 0 0 1-16-16m32 128a16 16 0 1 1-16-16a16 16 0 0 1 16 16M200 80a16 16 0 1 1 16-16a16 16 0 0 1-16 16"/></g></g>
+<text x="724.75" y="70" font-size="26" font-weight="550" text-anchor="start" fill="#111827">配置变化</text>
+<text x="111" y="201" font-size="27" font-weight="550" text-anchor="middle" fill="#111827">候选未变</text>
+<rect x="223.0" y="118" width="360.5" height="148" rx="8" fill="#eff6ff" stroke="none" stroke-width="2"/>
+<text x="403.25" y="202" font-size="26" font-weight="600" text-anchor="middle" fill="#111827">复核证据适用性</text>
+<rect x="593.5" y="118" width="360.5" height="148" rx="8" fill="#faf5ff" stroke="none" stroke-width="2"/>
+<text x="773.75" y="202" font-size="26" font-weight="600" text-anchor="middle" fill="#111827">独立比较配置</text>
+<text x="111" y="364" font-size="27" font-weight="550" text-anchor="middle" fill="#111827">候选变化</text>
+<rect x="223.0" y="281" width="360.5" height="148" rx="8" fill="#eff6ff" stroke="none" stroke-width="2"/>
+<text x="403.25" y="365" font-size="26" font-weight="600" text-anchor="middle" fill="#111827">复验产品行为</text>
+<rect x="593.5" y="281" width="360.5" height="148" rx="8" fill="#faf5ff" stroke="none" stroke-width="2"/>
+<text x="773.75" y="350" font-size="26" font-weight="600" text-anchor="middle" fill="#111827">分别复验两项</text>
+<text x="773.75" y="392" font-size="22" font-weight="550" text-anchor="middle" fill="#6b7280">产品行为与配置效果</text>
+</g>
+</svg>

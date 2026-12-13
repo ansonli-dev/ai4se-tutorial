@@ -1,0 +1,197 @@
+<!-- Toby Clemson, Testing Strategies in a Microservice Architecture. Diagram extracted from https://martinfowler.com/articles/microservice-testing/#testing-integration-diagram -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="31 24 840 663" width="840" height="663">
+  <style type="text/css">
+  /* <![CDATA[ */
+  .label-large, .label-medium, .label-small {
+    font-family: Open Sans;
+    font-weight: 600;
+  }
+  .label-large { font-size: 24px; }
+  .label-medium { font-size: 20px; }
+  .label-small { font-size: 16px; }
+  /* ]]> */
+</style>
+  <defs>
+    <filter id="testing-integration-dropshadow" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="1.308"/>
+      <feOffset in="blur" result="offset" dx="0" dy="2"/>
+      <feFlood flood-color="black" flood-opacity=".5" result="flood"/>
+      <feComposite in="flood" in2="offset" operator="in"/>
+    </filter>
+    <filter id="testing-integration-integration-label-dropshadow" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" result="blur" stdDeviation=".436"/>
+      <feOffset in="blur" result="offset" dx="2" dy="2"/>
+      <feFlood flood-color="#f7873f" result="flood"/>
+      <feComposite in="flood" in2="offset" operator="in"/>
+    </filter>
+    <linearGradient x1="0" x2="1" id="testing-integration-base-gradient" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="1" stop-color="#e5e5e5"/>
+    </linearGradient>
+    <linearGradient id="testing-integration-microservice-gradient" xlink:href="#testing-integration-base-gradient" gradientTransform="translate(231.1739 39.406618) rotate(90) scale(465.51315)"/>
+    <font-face font-family="Helvetica" font-size="24" units-per-em="1000" underline-position="-75.683594" underline-thickness="49.316406" slope="0" x-height="532.22656" cap-height="719.72656" ascent="770.01953" descent="-229.98047" font-weight="bold">
+      <font-face-src>
+        <font-face-name name="Helvetica-Bold"/>
+      </font-face-src>
+    </font-face>
+    <linearGradient id="testing-integration-microservice-legend-gradient" xlink:href="#testing-integration-base-gradient" gradientTransform="translate(494.59486 362.17104) rotate(90) scale(31.1805)"/>
+    <filter id="testing-integration-integration-dropshadow" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" result="blur" stdDeviation=".34191872"/>
+      <feOffset in="blur" result="offset" dx="1" dy="1"/>
+      <feFlood flood-color="#f7873f" result="flood"/>
+      <feComposite in="flood" in2="offset" operator="in" result="color"/>
+      <feMerge>
+        <feMergeNode in="color"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="testing-integration-black-diagonal-stripes" xlink:href="#base-pattern">
+      <rect width="4" height="4" fill="#ffffff"/>
+      <path d="M -1, 2 l 6, 0" stroke="#000000" stroke-width="2"/>
+    </pattern>
+    <pattern id="testing-integration-blue-diagonal-stripes" xlink:href="#base-pattern">
+      <rect width="4" height="4" fill="#ffffff"/>
+      <path d="M -1, 2 l 6, 0" stroke="#66285c" stroke-width="2"/>
+    </pattern>
+    <pattern id="testing-integration-purple-diagonal-stripes" xlink:href="#base-pattern">
+      <rect width="4" height="4" fill="#ffffff"/>
+      <path d="M -1, 2 l 6, 0" stroke="#c72d69" stroke-width="2"/>
+    </pattern>
+    <pattern id="base-pattern" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(135 5 5)">
+</pattern>
+  </defs>
+  <g stroke="none" stroke-opacity="1" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Microservice Testing</title>
+    <g>
+      <title>Testing :: Integration</title>
+      <g>
+        <use xlink:href="#testing-integration-microservice" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-resources" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-http-client" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-repositories" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-data-mappers" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-domain" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-services" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-microservice-legend" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-external-legend" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-persistence-legend" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-external-service" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-external-datastore" filter="url(#testing-integration-dropshadow)"/>
+        <use xlink:href="#testing-integration-integration-label" filter="url(#testing-integration-integration-label-dropshadow)"/>
+        <use xlink:href="#testing-integration-gateways" filter="url(#testing-integration-dropshadow)"/>
+      </g>
+      <path d="M 36.541513 27 L 425.54151 27 C 426.64608 27 427.54151 27.89543 427.54151 29 L 427.54151 681.29425 C 427.54151 682.3988 426.64608 683.29425 425.54151 683.29425 L 36.541513 683.29425 C 35.436944 683.29425 34.541513 682.3988 34.541513 681.29425 L 34.541513 29 C 34.541513 27.89543 35.436944 27 36.541513 27 Z" stroke="#7b7b7b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="16,8,2,8"/>
+      <g id="testing-integration-microservice">
+        <path d="M 52.147087 39.406618 L 410.2007 39.406618 C 412.96213 39.406618 415.2007 41.645194 415.2007 44.406618 L 415.2007 499.91977 C 415.2007 502.6812 412.96213 504.91977 410.2007 504.91977 L 52.147087 504.91977 C 49.385664 504.91977 47.147087 502.6812 47.147087 499.91977 L 47.147087 44.406618 C 47.147087 41.645194 49.385664 39.406618 52.147087 39.406618 Z" fill="url(#testing-integration-microservice-gradient)" stroke="url(#testing-integration-black-diagonal-stripes)" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+      </g>
+      <g id="testing-integration-resources">
+        <path d="M 72.511103 60.717103 L 389.41363 60.717103 C 391.62277 60.717103 393.41363 62.507964 393.41363 64.717103 L 393.41363 109.175323 C 393.41363 111.38446 391.62277 113.17532 389.41363 113.17532 L 72.511103 113.17532 C 70.301964 113.17532 68.511103 111.38446 68.511103 109.175323 L 68.511103 64.717103 C 68.511103 62.507964 70.301964 60.717103 72.511103 60.717103 Z" fill="#8eefc8" stroke="#3fb067" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(73.511103 72.446213)" fill="#128d51" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#128d51" x="96.08603" y="23" textLength="122.73047">Resources</tspan>
+        </text>
+      </g>
+      <g id="testing-integration-http-client">
+        <path d="M 343.47125 317.3216 L 343.47125 137.23087 C 343.47125 135.02173 345.2621 133.23087 347.47125 133.23087 L 389.41363 133.23087 C 391.62277 133.23087 393.41363 135.02173 393.41363 137.23087 L 393.41363 317.3216 C 393.41363 319.53075 391.62277 321.3216 389.41363 321.3216 L 347.47125 321.3216 C 345.2621 321.3216 343.47125 319.53075 343.47125 317.3216 Z" fill="#d282c6" stroke="#87447f" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(353.94244 316.3216) rotate(-90)" fill="#722166" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#722166" x="21.047323" y="23" textLength="135.99609">HTTP Client</tspan>
+        </text>
+      </g>
+      <g id="testing-integration-repositories">
+        <path d="M 72.511103 398.31113 L 389.41363 398.31113 C 391.62277 398.31113 393.41363 396.52027 393.41363 394.31113 L 393.41363 349.85291 C 393.41363 347.64377 391.62277 345.85291 389.41363 345.85291 L 72.511103 345.85291 C 70.301964 345.85291 68.511103 347.64377 68.511103 349.85291 L 68.511103 394.31113 C 68.511103 396.52027 70.301964 398.31113 72.511103 398.31113 Z" fill="#81ebf1" stroke="#36a2ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(73.511103 357.58202)" fill="#118c96" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#118c96" x="84.765717" y="23" textLength="145.37109">Repositories</tspan>
+        </text>
+      </g>
+      <g id="testing-integration-data-mappers">
+        <path d="M 72.511103 475.30627 L 389.41363 475.30627 C 391.62277 475.30627 393.41363 473.5154 393.41363 471.30627 L 393.41363 426.84805 C 393.41363 424.6389 391.62277 422.84805 389.41363 422.84805 L 72.511103 422.84805 C 70.301964 422.84805 68.511103 424.6389 68.511103 426.84805 L 68.511103 471.30627 C 68.511103 473.5154 70.301964 475.30627 72.511103 475.30627 Z" fill="#f893c1" stroke="#c23878" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(73.511103 434.57716)" fill="#c2276c" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#c2276c" x="40.76181" y="23" textLength="233.3789">Data Mappers / ORM</tspan>
+        </text>
+      </g>
+      <g id="testing-integration-domain">
+        <path d="M 72.511103 321.316 L 252.60184 321.316 C 254.81098 321.316 256.60184 319.52514 256.60184 317.316 L 256.60184 211.93855 C 256.60184 209.72941 254.81098 207.93855 252.60184 207.93855 L 72.511103 207.93855 C 70.301964 207.93855 68.511103 209.72941 68.511103 211.93855 L 68.511103 317.316 C 68.511103 319.52514 70.301964 321.316 72.511103 321.316 Z" fill="#81ebf1" stroke="#36a2ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(73.511103 250.12728)" fill="#118c96" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#118c96" x="45.041464" y="23" textLength="88.00781">Domain</tspan>
+        </text>
+      </g>
+      <g id="testing-integration-services">
+        <path d="M 72.511103 185.6891 L 252.60184 185.6891 C 254.81098 185.6891 256.60184 183.89824 256.60184 181.6891 L 256.60184 137.23088 C 256.60184 135.02174 254.81098 133.23088 252.60184 133.23088 L 72.511103 133.23088 C 70.301964 133.23088 68.511103 135.02174 68.511103 137.23088 L 68.511103 181.6891 C 68.511103 183.89824 70.301964 185.6891 72.511103 185.6891 Z" fill="#81ebf1" stroke="#36a2ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(73.511103 144.95999)" fill="#118c96" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#118c96" x="10.9867765" y="23" textLength="156.11719">Service Layer</tspan>
+        </text>
+      </g>
+      <g id="testing-integration-microservice-legend">
+        <path d="M 466.68213 362.17104 L 522.5076 362.17104 C 525.26902 362.17104 527.5076 364.40962 527.5076 367.17104 L 527.5076 388.35154 C 527.5076 391.11296 525.26902 393.35154 522.5076 393.35154 L 466.68213 393.35154 C 463.9207 393.35154 461.68213 391.11296 461.68213 388.35154 L 461.68213 367.17104 C 461.68213 364.40962 463.9207 362.17104 466.68213 362.17104 Z" fill="url(#testing-integration-microservice-legend-gradient)" stroke="url(#testing-integration-black-diagonal-stripes)" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+      </g>
+      <text transform="translate(546.3656 363.26128)" fill="gray" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="gray" x="0" y="23" textLength="213.36328">Network Boundary</tspan>
+      </text>
+      <g id="testing-integration-external-legend">
+        <path d="M 465.68213 458.9211 L 523.5076 458.9211 C 525.71673 458.9211 527.5076 460.71197 527.5076 462.9211 L 527.5076 486.1016 C 527.5076 488.31073 525.71673 490.1016 523.5076 490.1016 L 465.68213 490.1016 C 463.473 490.1016 461.68213 488.31073 461.68213 486.1016 L 461.68213 462.9211 C 461.68213 460.71197 463.473 458.9211 465.68213 458.9211 Z" fill="#d282c6" stroke="#87447f" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+      <text transform="translate(546.3656 460.01135)" fill="#722166" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#722166" x="0" y="23" textLength="15.0078125">E</tspan>
+        <tspan fill="#722166" x="15.0078125" y="23" textLength="12.347656">x</tspan>
+        <tspan fill="#722166" x="27.355469" y="23" textLength="6.9921875">t</tspan>
+        <tspan fill="#722166" x="34.347656" y="23" textLength="12.347656">e</tspan>
+        <tspan fill="#722166" x="46.695312" y="23" textLength="8.3398438">r</tspan>
+        <tspan fill="#722166" x="55.035156" y="23" textLength="13.660156">n</tspan>
+        <tspan fill="#722166" x="68.695312" y="23" textLength="12.347656">a</tspan>
+        <tspan fill="#722166" x="81.04297" y="23" textLength="13.3359375">l </tspan>
+      </text>
+      <g id="testing-integration-persistence-legend">
+        <path d="M 465.6821 506.01903 L 523.5076 506.01903 C 525.71675 506.01903 527.5076 507.8099 527.5076 510.01903 L 527.5076 533.19952 C 527.5076 535.40866 525.71675 537.19952 523.5076 537.19952 L 465.6821 537.19952 C 463.47297 537.19952 461.6821 535.40866 461.6821 533.19952 L 461.6821 510.01903 C 461.6821 507.8099 463.47297 506.01903 465.6821 506.01903 Z" fill="#f893c1" stroke="#c23878" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+      <text transform="translate(242.08117 561.10688)" fill="#c2276c" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#c2276c" x="0" y="23" textLength="101.378906">External </tspan>
+        <tspan fill="#c2276c" x="0" y="52" textLength="117.375">Datastore </tspan>
+      </text>
+      <g id="testing-integration-external-service">
+        <path d="M 461.68213 317.55949 L 461.68213 137.46875 C 461.68213 135.25961 463.473 133.46875 465.68213 133.46875 L 594.89926 133.46875 C 597.1084 133.46875 598.89926 135.25961 598.89926 137.46875 C 598.89926 137.46875 598.89926 137.46875 598.89926 137.46875 L 598.89926 317.55949 C 598.89926 319.76863 597.1084 321.55949 594.89926 321.55949 L 465.68213 321.55949 C 463.473 321.55949 461.68213 319.76863 461.68213 317.55949 Z" fill="#d282c6" stroke="url(#testing-integration-blue-diagonal-stripes)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(501.2907 316.55949) rotate(-90)" fill="#722166" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#722166" x="41.6899" y="23" textLength="101.378906">External </tspan>
+          <tspan fill="#722166" x="46.342245" y="52" textLength="85.40625">Service</tspan>
+        </text>
+      </g>
+      <g id="testing-integration-external-datastore">
+        <path d="M 114.05647 632.9069 L 114.05647 555.3069 C 114.05647 549.9525 135.78447 545.6069 162.55647 545.6069 C 189.32847 545.6069 211.05647 549.9525 211.05647 555.3069 L 211.05647 632.9069 C 211.05647 638.2613 189.32847 642.6069 162.55647 642.6069 C 135.78447 642.6069 114.05647 638.2613 114.05647 632.9069" fill="#f893c1"/>
+        <path d="M 114.05647 632.9069 L 114.05647 555.3069 C 114.05647 549.9525 135.78447 545.6069 162.55647 545.6069 C 189.32847 545.6069 211.05647 549.9525 211.05647 555.3069 L 211.05647 632.9069 C 211.05647 638.2613 189.32847 642.6069 162.55647 642.6069 C 135.78447 642.6069 114.05647 638.2613 114.05647 632.9069 M 114.05647 555.3069 C 114.05647 560.6613 135.78447 565.0069 162.55647 565.0069 C 189.32847 565.0069 211.05647 560.6613 211.05647 555.3069" stroke="url(#testing-integration-purple-diagonal-stripes)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+      <text transform="translate(546.3656 507.10927)" fill="#c2276c" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#c2276c" x="0" y="23" textLength="134.75391">Persistence</tspan>
+      </text>
+      <text transform="translate(546.3656 555.6144)" fill="#702269" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#702269" x="0" y="23" textLength="131.98828">Connection</tspan>
+      </text>
+      <g filter="url(#testing-integration-integration-dropshadow)">
+        <path d="M 64.96237 411.57015 L 396.96237 411.57015 C 399.7238 411.57015 401.96237 413.80873 401.96237 416.57015 L 401.96237 653.6882 C 401.96237 656.44963 399.7238 658.6882 396.96237 658.6882 L 64.96237 658.6882 C 62.200944 658.6882 59.962368 656.44963 59.962368 653.6882 L 59.962368 416.57015 C 59.962368 413.80873 62.200944 411.57015 64.96237 411.57015 Z" stroke="#fef264" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" stroke-dasharray="15,9,15,9,4,9"/>
+      </g>
+      <g filter="url(#testing-integration-integration-dropshadow)">
+        <path d="M 463.6821 604.0293 L 525.5076 604.0293 C 526.61218 604.0293 527.5076 604.92472 527.5076 606.0293 L 527.5076 633.20977 C 527.5076 634.31434 526.61218 635.20977 525.5076 635.20977 L 463.6821 635.20977 C 462.57754 635.20977 461.6821 634.31434 461.6821 633.20977 L 461.6821 606.0293 C 461.6821 604.92472 462.57754 604.0293 463.6821 604.0293 Z" stroke="#fef264" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-dasharray="6,6"/>
+      </g>
+      <g id="testing-integration-integration-label">
+        <text transform="translate(546.3656 600.11953)" fill="#fef264" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#fef264" x="0" y="23" textLength="180.01172">Integration Test</tspan>
+          <tspan fill="#fef264" x="0" y="52" textLength="112.00781">Boundary</tspan>
+        </text>
+      </g>
+      <g id="testing-integration-gateways">
+        <path d="M 278.11 317.32162 L 278.11 137.23088 C 278.11 135.02174 279.90086 133.23088 282.11 133.23088 L 324.05238 133.23088 C 326.26152 133.23088 328.05238 135.02174 328.05238 137.23088 L 328.05238 317.32162 C 328.05238 319.53076 326.26152 321.32162 324.05238 321.32162 C 324.05238 321.32162 324.05238 321.32162 324.05238 321.32162 L 282.11 321.32162 C 279.90086 321.32162 278.11 319.53076 278.11 317.32162 Z" fill="#d282c6" stroke="#87447f" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <text transform="translate(288.58119 316.32162) rotate(-90)" fill="#722166" style="font-family:Open Sans;" class="label-large">
+          <tspan fill="#722166" x="33.012167" y="23" textLength="112.066406">Gateways</tspan>
+        </text>
+      </g>
+      <g filter="url(#testing-integration-integration-dropshadow)">
+        <path d="M 272.57354 124.01412 L 604.57354 124.01412 C 607.33497 124.01412 609.57354 126.252695 609.57354 129.01412 L 609.57354 326.01412 C 609.57354 328.77554 607.33497 331.01412 604.57354 331.01412 L 272.57354 331.01412 C 269.81212 331.01412 267.57354 328.77554 267.57354 326.01412 L 267.57354 129.01412 C 267.57354 126.252695 269.81212 124.01412 272.57354 124.01412 Z" stroke="#fef264" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" stroke-dasharray="15,9,15,9,4,9"/>
+      </g>
+      <line x1="393.41363" y1="227.27624" x2="458.68213" y2="227.50367" stroke="#702269" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="328.05238" y1="227.27625" x2="343.47125" y2="227.27624" stroke="#702269" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="162.55647" y1="545.6069" x2="162.59656" y2="475.30627" stroke="#702269" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <line x1="527.5076" y1="570.1144" x2="461.6821" y2="570.1144" stroke="#702269" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <path d="M 463.6821 411.8506 L 525.5076 411.8506 C 526.61218 411.8506 527.5076 412.74604 527.5076 413.8506 L 527.5076 441.0311 C 527.5076 442.13568 526.61218 443.0311 525.5076 443.0311 L 463.6821 443.0311 C 462.57754 443.0311 461.6821 442.13568 461.6821 441.0311 L 461.6821 413.8506 C 461.6821 412.74604 462.57754 411.8506 463.6821 411.8506 Z" stroke="#7b7b7b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="16,8,2,8"/>
+      <text transform="translate(546.3656 412.94086)" fill="#7b7b7b" style="font-family:Open Sans;" class="label-large">
+        <tspan fill="#7b7b7b" x="0" y="23" textLength="202.6875">Logical Boundary</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

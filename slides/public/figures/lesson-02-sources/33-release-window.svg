@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" role="img" aria-labelledby="name">
+<title id="name">按版本比较同一组信号</title>
+<defs></defs>
+<rect width="1200" height="390" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="25" y="40" font-size="25" font-weight="550" text-anchor="start" fill="#6b7280">相同起止时间与达标口径</text>
+<text x="26" y="130" font-size="27" font-weight="550" text-anchor="start" fill="#111827">候选组</text>
+<rect x="248" y="79" width="912" height="84" rx="4" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<rect x="248" y="79" width="8" height="84" rx="2" fill="#2563eb" stroke="none" stroke-width="2"/>
+<text x="704.0" y="130" font-size="27" font-weight="550" text-anchor="middle" fill="#111827">候选组达标数 ÷ 本组有效事件数</text>
+<text x="26" y="281" font-size="27" font-weight="550" text-anchor="start" fill="#111827">对照组</text>
+<rect x="248" y="230" width="912" height="84" rx="4" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<rect x="248" y="230" width="8" height="84" rx="2" fill="#9333ea" stroke="none" stroke-width="2"/>
+<text x="704.0" y="281" font-size="27" font-weight="550" text-anchor="middle" fill="#111827">对照组达标数 ÷ 本组有效事件数</text>
+<path d="M248 55V363" stroke="#6b7280" fill="none" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M1160 55V363" stroke="#6b7280" fill="none" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M248 363H1160" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M248 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M400 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M552 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M704 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M856 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M1008 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M1160 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
+<text x="26" y="371" font-size="22" font-weight="550" text-anchor="start" fill="#6b7280">时间</text>
+</g>
+</svg>

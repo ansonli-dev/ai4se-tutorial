@@ -1,0 +1,36 @@
+/* Figure reading and evidence layouts used only in lesson 02. */
+.course-slide .l2-study { height:100%; display:grid; grid-template-columns:minmax(0,1.85fr) minmax(0,1fr); gap:44px; align-items:center; }
+.course-slide .l2-study figure { min-width:0; margin:0; }
+.course-slide .l2-study img { display:block; width:100%; height:clamp(280px,34vw,462px); object-fit:contain; }
+.course-slide .l2-study figcaption, .course-slide .l2-source { margin-top:12px; font-size:17px; line-height:1.45; color:#53605b; }
+.course-slide .l2-study a,.course-slide .l2-source a { text-decoration:underline; text-underline-offset:3px; color:inherit; }
+.course-slide .l2-study aside { display:flex; flex-direction:column; gap:25px; }
+.course-slide .l2-study aside b { display:block; color:#215c50; font-size:22px; font-weight:600; margin-bottom:5px; }
+.course-slide .l2-study aside p { font-size:28px; line-height:1.5; margin:0; }
+.course-slide .l2-study.wide { grid-template-columns:1fr; gap:8px; align-content:center; }
+.course-slide .l2-study.wide img { height:333px; }
+.course-slide .l2-study.wide aside { display:grid; grid-template-columns:1fr 1fr; gap:40px; padding-top:10px; border-top:1px solid #d9dfdb; }
+.course-slide .l2-study.wide aside p { font-size:24px; }
+.course-slide .l2-study.wide aside b {font-size:19px;}
+.course-slide .l2-edit { display:grid; align-content:center; gap:22px; height:100%; }
+.course-slide .l2-edit table { width:100%; border-collapse:collapse; margin:0; line-height:1.45; }
+.course-slide .l2-edit thead th { font-size:20px; font-weight:500; color:#476057; text-align:left; border-top:2px solid #28584e; }
+.course-slide .l2-edit :is(th,td) { padding:14px 20px; background:transparent; border:none; border-bottom:1px solid #cbd5d0; }
+.course-slide .l2-edit td {font-size:27px;}
+.course-slide .l2-edit td:first-child {font-weight:600;white-space:nowrap;}
+.course-slide .l2-edit .verdict { font-size:29px; line-height:1.5; margin:2px 0 0; }
+.course-slide .l2-edit .l2-source {margin:0;}
+.course-slide .l2-equation {display:flex;align-items:center;justify-content:center;gap:28px;padding:24px 10px;color:#183e35;font-weight:600;font-size:38px;}
+.course-slide .l2-fraction {display:inline-grid;text-align:center;align-items:center;font-size:30px;line-height:1.3;}
+.course-slide .l2-fraction span:first-child {border-bottom:3px solid #367164;padding:0 16px 11px;}
+.course-slide .l2-fraction span:last-child {padding:11px 16px 0;}
+.course-slide .l2-columns {display:grid; grid-template-columns:1fr 1fr;gap:34px;}
+.course-slide .l2-columns section {border-top:2px solid #426e60; padding-top:12px;}
+.course-slide .l2-columns strong {display:block;font-size:26px;margin-bottom:8px;}
+.course-slide .l2-columns p {font-size:25px;line-height:1.5; margin:0;}
+.course-slide .l2-study.right-plate {grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);}
+.course-slide .l2-study.right-plate figure {grid-column:2; grid-row:1;}
+.course-slide .l2-study.right-plate aside {grid-column:1; grid-row:1;}
+.course-slide .l2-study.wide aside:has(>div:only-child) {display:block;}
+.course-slide .l2-study.wide aside:has(>div:only-child) b {display:inline; margin-right:16px;}
+.course-slide .l2-study.wide aside:has(>div:only-child) p {display:inline;}

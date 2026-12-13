@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 365" width="640" height="365" role="img" aria-labelledby="name">
+<title id="name">可观测性与线上反馈</title>
+<defs></defs>
+<rect width="640" height="365" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="320" y="72" font-size="31" font-weight="550" text-anchor="middle" fill="#111827">运行记录的观察窗口</text>
+<text x="42" y="145" font-size="26" font-weight="550" text-anchor="start" fill="#111827">指标</text>
+<rect x="158" y="105" width="437" height="53" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="42" y="225" font-size="26" font-weight="550" text-anchor="start" fill="#111827">日志</text>
+<rect x="193" y="185" width="378" height="53" rx="8" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<text x="42" y="305" font-size="26" font-weight="550" text-anchor="start" fill="#111827">轨迹</text>
+<rect x="228" y="265" width="319" height="53" rx="8" fill="#ccfbf1" stroke="none" stroke-width="2"/>
+<path d="M326 95V334M421 95V334" stroke="#9333ea" fill="none" stroke-width="3" stroke-dasharray="6 5"/>
+</g>
+</svg>

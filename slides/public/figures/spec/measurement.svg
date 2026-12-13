@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 458" width="900" height="458" role="img" aria-labelledby="name">
+<title id="name">观察窗口内，达标事件是纳入统计事件的子集。面积只区分类别。</title>
+<defs><pattern id="stripesc2410c" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="13" height="13" fill="#fff7ed"/><path d="M0 0V13" stroke="#fed7aa" stroke-width="8"/></pattern></defs>
+<rect width="900" height="458" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<path d="M37 125V96H864V125" stroke="#2563eb" fill="none" stroke-width="3"/>
+<text x="450" y="63" font-size="29" font-weight="550" text-anchor="middle" fill="#2563eb">观察窗口内符合口径的事件</text>
+<rect x="37" y="150" width="604" height="132" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<rect x="646" y="150" width="218" height="132" rx="8" fill="url(#stripesc2410c)" stroke="none" stroke-width="2"/>
+<text x="338" y="224" font-size="30" font-weight="550" text-anchor="middle" fill="#111827">达标事件</text>
+<text x="753" y="224" font-size="27" font-weight="550" text-anchor="middle" fill="#111827">未达标</text>
+<text x="450" y="366" font-size="30" font-weight="600" text-anchor="middle" fill="#111827">成功率 ＝ 达标事件数 ÷ 纳入事件总数</text>
+<text x="450" y="430" font-size="23" font-weight="550" text-anchor="middle" fill="#6b7280">色块只区分类别，不表示实测比例</text>
+</g>
+</svg>

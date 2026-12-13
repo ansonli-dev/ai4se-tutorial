@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 396" width="1200" height="396" role="img" aria-labelledby="name">
+<title id="name">开发者逐轮确认产物</title>
+<defs><marker id="tip2563eb" viewBox="0 0 18 14" refX="18" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path fill="#2563eb" d="M0 0 L18 7 L0 14 Z"/></marker></defs>
+<rect width="1200" height="396" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="91.0" y="109.0" width="108" height="108" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(102.88 120.88) scale(0.329063)" color="#2563eb"><g fill="currentColor"><path d="M192 96a64 64 0 1 1-64-64a64 64 0 0 1 64 64" opacity=".2"/><path d="M230.92 212c-15.23-26.33-38.7-45.21-66.09-54.16a72 72 0 1 0-73.66 0c-27.39 8.94-50.86 27.82-66.09 54.16a8 8 0 1 0 13.85 8c18.84-32.56 52.14-52 89.07-52s70.23 19.44 89.07 52a8 8 0 1 0 13.85-8M72 96a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></g></g>
+<text x="145" y="257.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">人确定目标</text>
+<text x="145" y="295.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">写清约束</text>
+<rect x="546.0" y="109.0" width="108" height="108" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(557.88 120.88) scale(0.329063)" color="#9333ea"><g fill="currentColor"><path d="M200 56H56a24 24 0 0 0-24 24v112a24 24 0 0 0 24 24h144a24 24 0 0 0 24-24V80a24 24 0 0 0-24-24m-36 128H92a20 20 0 0 1 0-40h72a20 20 0 0 1 0 40" opacity=".2"/><path d="M200 48h-64V16a8 8 0 0 0-16 0v32H56a32 32 0 0 0-32 32v112a32 32 0 0 0 32 32h144a32 32 0 0 0 32-32V80a32 32 0 0 0-32-32m16 144a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V80a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16ZM72 108a12 12 0 1 1 12 12a12 12 0 0 1-12-12m88 0a12 12 0 1 1 12 12a12 12 0 0 1-12-12m4 28H92a28 28 0 0 0 0 56h72a28 28 0 0 0 0-56m-24 16v24h-24v-24Zm-60 12a12 12 0 0 1 12-12h8v24h-8a12 12 0 0 1-12-12m84 12h-8v-24h8a12 12 0 0 1 0 24"/></g></g>
+<text x="600" y="257.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">Agent 执行</text>
+<text x="600" y="295.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">交回本轮产物</text>
+<path d="M199 163H546" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<rect x="1001.0" y="109.0" width="108" height="108" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(1012.88 120.88) scale(0.329063)" color="#0e7490"><g fill="currentColor"><path d="M208 88h-56V32Z" opacity=".2"/><path d="m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-45.54-48.85a36.05 36.05 0 1 0-11.31 11.31l11.19 11.2a8 8 0 0 0 11.32-11.32ZM104 148a20 20 0 1 1 20 20a20 20 0 0 1-20-20"/></g></g>
+<text x="1055" y="257.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">人核对结果</text>
+<text x="1055" y="295.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">继续、暂停或交接</text>
+<path d="M654 163H1001" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<path d="M1055 109V57Q1055 37 1035 37H165Q145 37 145 57V109" stroke="#2563eb" fill="none" stroke-width="3.6" stroke-dasharray="10 7" marker-end="url(#tip2563eb)"/>
+<text x="600" y="80" font-size="24" font-weight="550" text-anchor="middle" fill="#2563eb">需要调整时，更新目标和约束</text>
+</g>
+</svg>

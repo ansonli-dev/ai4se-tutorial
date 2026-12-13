@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 482" width="900" height="482" role="img" aria-labelledby="name">
+<title id="name">自动调查的启动与退出条件</title>
+<defs><pattern id="stripes9333ea" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="13" height="13" fill="#faf5ff"/><path d="M0 0V13" stroke="#ede9fe" stroke-width="8"/></pattern></defs>
+<rect width="900" height="482" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="358" y="72" width="369" height="305" rx="8" fill="url(#stripes9333ea)" stroke="none" stroke-width="2"/>
+<path d="M51 29V399H859" stroke="#6b7280" fill="none" stroke-width="3"/>
+<path d="M51 234H851" stroke="#dc2626" fill="none" stroke-width="3" stroke-dasharray="10 7"/>
+<path d="M51 341L138 292L208 355L285 320L358 234L420 144L518 181L598 117L673 161L727 125L850 178" stroke="#2563eb" fill="none" stroke-width="5"/>
+<path d="M358 74V409M727 74V409" stroke="#6b7280" fill="none" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="550" y="54" font-size="25" font-weight="550" text-anchor="middle" fill="#9333ea">连续满足约定时长</text>
+<text x="114" y="211" font-size="24" font-weight="550" text-anchor="middle" fill="#dc2626">阈值</text>
+<circle cx="358" cy="234" r="8" stroke="#2563eb" stroke-width="3" fill="#ffffff"/>
+<circle cx="727" cy="125" r="8" stroke="#9333ea" stroke-width="3" fill="#ffffff"/>
+<text x="358" y="448" font-size="23" font-weight="550" text-anchor="middle" fill="#111827">越过阈值</text>
+<text x="700" y="448" font-size="23" font-weight="550" text-anchor="middle" fill="#111827">满足时长</text>
+<text x="848" y="448" font-size="22" font-weight="550" text-anchor="middle" fill="#6b7280">时间</text>
+</g>
+</svg>

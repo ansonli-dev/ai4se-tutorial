@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 418" width="1200" height="418" role="img" aria-labelledby="name">
+<title id="name">调用方向检查入口提交候选和输入。检查入口向受检系统触发受检动作。受检系统向检查入口返回可观察结果。检查入口向调用方回传报告与原始记录</title>
+<defs><marker id="tip2563eb" viewBox="0 0 18 14" refX="18" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path fill="#2563eb" d="M0 0 L18 7 L0 14 Z"/></marker></defs>
+<rect width="1200" height="418" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<path d="M154 85V402" stroke="#6b7280" fill="none" stroke-width="2.5" stroke-dasharray="7 8"/>
+<rect x="14" y="6" width="280" height="78" rx="8" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(31.5 17.5) scale(0.214844)" color="#2563eb"><g fill="currentColor"><path d="M224 64v88H32V64a16 16 0 0 1 16-16h160a16 16 0 0 1 16 16" opacity=".2"/><path d="M208 40H48a24 24 0 0 0-24 24v112a24 24 0 0 0 24 24h72v16H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-16h72a24 24 0 0 0 24-24V64a24 24 0 0 0-24-24M48 56h160a8 8 0 0 1 8 8v80H40V64a8 8 0 0 1 8-8m160 128H48a8 8 0 0 1-8-8v-16h176v16a8 8 0 0 1-8 8"/></g></g>
+<text x="102" y="55" font-size="27" font-weight="600" text-anchor="start" fill="#111827">调用方</text>
+<path d="M600 85V402" stroke="#6b7280" fill="none" stroke-width="2.5" stroke-dasharray="7 8"/>
+<rect x="460" y="6" width="280" height="78" rx="8" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(477.5 17.5) scale(0.214844)" color="#9333ea"><g fill="currentColor"><path d="M224 56v144a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8V56a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8" opacity=".2"/><path d="M128 128a8 8 0 0 1-3 6.25l-40 32a8 8 0 1 1-10-12.5L107.19 128L75 102.25a8 8 0 1 1 10-12.5l40 32a8 8 0 0 1 3 6.25m48 24h-40a8 8 0 0 0 0 16h40a8 8 0 0 0 0-16m56-96v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-16 144V56H40v144z"/></g></g>
+<text x="548" y="55" font-size="27" font-weight="600" text-anchor="start" fill="#111827">检查入口</text>
+<path d="M1046 85V402" stroke="#6b7280" fill="none" stroke-width="2.5" stroke-dasharray="7 8"/>
+<rect x="906" y="6" width="280" height="78" rx="8" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(923.5 17.5) scale(0.214844)" color="#0e7490"><g fill="currentColor"><path d="M128 129.09V232a8 8 0 0 1-3.84-1l-88-48.16a8 8 0 0 1-4.16-7V80.2a8 8 0 0 1 .7-3.27Z" opacity=".2"/><path d="m223.68 66.15l-88-48.15a15.88 15.88 0 0 0-15.36 0l-88 48.17a16 16 0 0 0-8.32 14v95.64a16 16 0 0 0 8.32 14l88 48.17a15.88 15.88 0 0 0 15.36 0l88-48.17a16 16 0 0 0 8.32-14V80.18a16 16 0 0 0-8.32-14.03M128 32l80.34 44L128 120L47.66 76ZM40 90l80 43.78v85.79l-80-43.75Zm96 129.57v-85.75L216 90v85.78Z"/></g></g>
+<text x="994" y="55" font-size="27" font-weight="600" text-anchor="start" fill="#111827">受检系统</text>
+<circle cx="154" cy="144" r="5" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<path d="M154 144H600" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<text x="377.0" y="129" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">提交候选和输入</text>
+<circle cx="600" cy="221" r="5" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<path d="M600 221H1046" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
+<text x="823.0" y="206" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">触发受检动作</text>
+<circle cx="1046" cy="299" r="5" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<path d="M1046 299H600" stroke="#2563eb" fill="none" stroke-width="3.6" stroke-dasharray="10 7" marker-end="url(#tip2563eb)"/>
+<text x="823.0" y="284" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">返回可观察结果</text>
+<circle cx="600" cy="376" r="5" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<path d="M600 376H154" stroke="#2563eb" fill="none" stroke-width="3.6" stroke-dasharray="10 7" marker-end="url(#tip2563eb)"/>
+<text x="377.0" y="361" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">回传报告与原始记录</text>
+<text x="25" y="405" font-size="20" font-weight="500" text-anchor="start" fill="#6b7280">时间向下</text>
+</g>
+</svg>

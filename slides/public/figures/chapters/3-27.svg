@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-labelledby="name">
+<title id="name">Maintain · 线上调查与迭代</title>
+<defs></defs>
+<rect width="640" height="380" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="241.0" y="27.0" width="158" height="158" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(258.38 44.38) scale(0.481406)" color="#9333ea"><g fill="currentColor"><path d="m96 40l33.52 88H56Zm104 88h-70.48L160 208Z" opacity=".2"/><path d="M240 128a8 8 0 0 1-8 8h-27.06l-37.78 75.58A8 8 0 0 1 160 216h-.4a8 8 0 0 1-7.08-5.14L95.35 60.76l-32.07 70.55A8 8 0 0 1 56 136H24a8 8 0 0 1 0-16h26.85l37.87-83.31a8 8 0 0 1 14.76.46l57.51 151l31.85-63.71A8 8 0 0 1 200 120h32a8 8 0 0 1 8 8"/></g></g>
+<text x="320" y="241" font-size="35" font-weight="550" text-anchor="middle" fill="#111827">调查结论</text>
+<rect x="11" y="286" width="92" height="10" rx="5" fill="#d1d5db" stroke="none" stroke-width="2"/>
+<text x="57" y="333" font-size="21" font-weight="430" text-anchor="middle" fill="#6b7280">Plan</text>
+<rect x="116" y="286" width="92" height="10" rx="5" fill="#d1d5db" stroke="none" stroke-width="2"/>
+<text x="162" y="333" font-size="21" font-weight="430" text-anchor="middle" fill="#6b7280">Design</text>
+<rect x="221" y="286" width="92" height="10" rx="5" fill="#d1d5db" stroke="none" stroke-width="2"/>
+<text x="267" y="333" font-size="21" font-weight="430" text-anchor="middle" fill="#6b7280">Build</text>
+<rect x="326" y="286" width="92" height="10" rx="5" fill="#d1d5db" stroke="none" stroke-width="2"/>
+<text x="372" y="333" font-size="21" font-weight="430" text-anchor="middle" fill="#6b7280">Test</text>
+<rect x="431" y="286" width="92" height="10" rx="5" fill="#d1d5db" stroke="none" stroke-width="2"/>
+<text x="477" y="333" font-size="21" font-weight="430" text-anchor="middle" fill="#6b7280">Deploy</text>
+<rect x="536" y="286" width="92" height="10" rx="5" fill="#2563eb" stroke="none" stroke-width="2"/>
+<text x="582" y="333" font-size="21" font-weight="600" text-anchor="middle" fill="#2563eb">Maintain</text>
+</g>
+</svg>

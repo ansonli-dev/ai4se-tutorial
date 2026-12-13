@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 500" width="870" height="500" role="img" aria-labelledby="name">
+<title id="name">根据检查点恢复工作</title>
+<defs></defs>
+<rect width="870" height="500" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="32" y="31" font-size="25" font-weight="550" text-anchor="start" fill="#6b7280">先查证上一次操作的实际效果</text>
+<rect x="71.0" y="162.0" width="118" height="118" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(83.98 174.98) scale(0.359531)" color="#2563eb"><g fill="currentColor"><path d="M192 112a80 80 0 1 1-80-80a80 80 0 0 1 80 80" opacity=".2"/><path d="m229.66 218.34l-50.06-50.06a88.21 88.21 0 1 0-11.32 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></g></g>
+<text x="130" y="320.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">目标侧核验</text>
+<rect x="441.0" y="69.0" width="86" height="86" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(450.46 78.46) scale(0.262031)" color="#9333ea"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M173.66 98.34a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88"/></g></g>
+<text x="544.0" y="106" font-size="27" font-weight="600" text-anchor="start" fill="#111827">已经生效</text>
+<text x="544.0" y="139" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">沿用结果并补记</text>
+<path d="M189 195.0C284 195.0 315 112 441 112" stroke="#6b7280" fill="none" stroke-width="3"/>
+<rect x="441.0" y="214.0" width="86" height="86" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
+<g transform="translate(450.46 223.46) scale(0.262031)" color="#0e7490"><g fill="currentColor"><path d="M216 128a88 88 0 1 1-88-88a88 88 0 0 1 88 88" opacity=".2"/><path d="M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z"/></g></g>
+<text x="544.0" y="251" font-size="27" font-weight="600" text-anchor="start" fill="#111827">未生效或未知且可防重</text>
+<text x="544.0" y="284" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">按现行授权有限重试</text>
+<path d="M189 221.0C284 221.0 315 257 441 257" stroke="#6b7280" fill="none" stroke-width="3"/>
+<rect x="441.0" y="359.0" width="86" height="86" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+<g transform="translate(450.46 368.46) scale(0.262031)" color="#c2410c"><g fill="currentColor"><path d="M208 48v160a8 8 0 0 1-8 8h-40a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8M96 40H56a8 8 0 0 0-8 8v160a8 8 0 0 0 8 8h40a8 8 0 0 0 8-8V48a8 8 0 0 0-8-8" opacity=".2"/><path d="M200 32h-40a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 176h-40V48h40ZM96 32H56a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 176H56V48h40Z"/></g></g>
+<text x="544.0" y="396" font-size="27" font-weight="600" text-anchor="start" fill="#111827">仍不明确且无保障</text>
+<text x="544.0" y="429" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">交有权者处理</text>
+<path d="M189 247.0C284 247.0 315 402 441 402" stroke="#6b7280" fill="none" stroke-width="3"/>
+</g>
+</svg>

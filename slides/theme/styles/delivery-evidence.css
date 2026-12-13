@@ -1,0 +1,62 @@
+/* Reading layouts for the orchestration and team-delivery lectures. */
+.course-slide .delivery-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
+  gap: 22px;
+}
+.course-slide .delivery-page p { margin: 0; opacity: 1; }
+.course-slide .delivery-page .delivery-take {
+  padding-top: 13px;
+  border-top: 1px solid #cbd2ce;
+  font-size: 27px;
+  line-height: 1.45;
+}
+.course-slide .delivery-page figcaption,
+.course-slide .delivery-page .delivery-credit { font-size: 17px; line-height: 1.4; color: #56615e; }
+.course-slide .delivery-page a { text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+.course-slide .delivery-page figure { margin: 0; min-height: 0; }
+.course-slide .delivery-page figure img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.course-slide .delivery-source {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  gap: 8px 34px;
+  grid-template-columns: minmax(0, 1fr) 305px;
+  grid-template-rows: minmax(0,1fr) auto;
+  align-items: center;
+}
+.course-slide .delivery-source figure { height: 100%; }
+.course-slide .delivery-source .delivery-credit { grid-column: 1/-1; }
+.course-slide .delivery-source aside { border-left: 2px solid #29715f; padding-left: 21px; }
+.course-slide .delivery-source aside p { font-size: 24px; line-height: 1.5; margin: 0 0 15px; }
+.course-slide .delivery-source aside p:last-child { margin-bottom: 0; }
+.course-slide .delivery-source b { display: block; color: #21624e; margin-bottom: 4px; font-size: 21px; }
+.course-slide .delivery-table { width: 100%; border-collapse: collapse; font-size: 27px; line-height: 1.45; margin: 0; }
+.course-slide .delivery-table th { text-align: left; color: #21624e; font-size: 22px; font-weight: 600; border-bottom: 2px solid #43675a; }
+.course-slide .delivery-table :is(th,td) { padding: 13px 21px 13px 0; vertical-align: top; }
+.course-slide .delivery-table td { border-bottom: 1px solid #d1d7d3; }
+.course-slide .delivery-table tr { background: transparent; }
+.course-slide .delivery-table tbody td:first-child { width: 23%; font-weight: 570; }
+.course-slide .delivery-table th:last-child,.course-slide .delivery-table td:last-child { padding-right: 0; }
+.course-slide .delivery-table.three tbody td:not(:first-child) { width: 38.5%; }
+.course-slide .delivery-big { font-size: 47px; line-height: 1.23; font-weight: 550; color: #21624e; }
+.course-slide .delivery-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; padding-top: 22px; border-top: 1px solid #99aca3; }
+.course-slide .delivery-terms b { display: block; margin-bottom: 9px; font-size: 28px; }
+.course-slide .delivery-terms p { font-size: 27px; line-height: 1.5; }
+.course-slide .delivery-native { display: flex; flex: 1; min-height: 0; flex-direction: column; justify-content: center; }
+.course-slide .delivery-native img { max-height: 382px; }
+.course-slide .delivery-native figcaption { margin-top: 8px; }
+.course-slide .explain-content:has(.delivery-page) { height: 100%; min-height: 0; border: 0; padding: 0; }
+.course-slide .delivery-maintenance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.course-slide .delivery-maintenance section { padding-top: 15px; border-top: 3px solid #43675a; }
+.course-slide .delivery-maintenance b { font-size: 33px; display: block; line-height: 1.35; }
+.course-slide .delivery-maintenance p { margin: 15px 0 8px; font-size: 26px; color: #21624e; }
+.course-slide .delivery-maintenance small { display: block; font-size: 23px; line-height: 1.5; }
+.course-slide .delivery-patterns { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 2.15fr); gap: 14px; min-height: 0; flex: 1; }
+.course-slide .delivery-patterns figure { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: center; min-height: 0; }
+.course-slide .delivery-patterns figure img { min-height: 0; }
+.course-slide .delivery-patterns figcaption { border-left: 2px solid #29715f; padding-left: 18px; font-size: 24px; line-height: 1.5; color: #25362d; }
+.course-slide .delivery-patterns b { display: block; color: #21624e; }

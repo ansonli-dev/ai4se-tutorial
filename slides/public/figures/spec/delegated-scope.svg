@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" role="img" aria-labelledby="name">
+<title id="name">接手方读取规格基线和检查环境，实际差异必须处在获准修改范围内。</title>
+<defs></defs>
+<rect width="900" height="490" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="30.0" y="93.0" width="104" height="104" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
+<g transform="translate(41.44 104.44) scale(0.316875)" color="#2563eb"><g fill="currentColor"><path d="M208 88h-56V32Z" opacity=".2"/><path d="m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-32-80a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8m0 32a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8"/></g></g>
+<text x="151.0" y="139" font-size="27" font-weight="600" text-anchor="start" fill="#111827">规格与基线</text>
+<text x="151.0" y="172" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">当前有效版本</text>
+<rect x="30.0" y="289.0" width="104" height="104" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(41.44 300.44) scale(0.316875)" color="#9333ea"><g fill="currentColor"><path d="M224 56v144a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8V56a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8" opacity=".2"/><path d="M128 128a8 8 0 0 1-3 6.25l-40 32a8 8 0 1 1-10-12.5L107.19 128L75 102.25a8 8 0 1 1 10-12.5l40 32a8 8 0 0 1 3 6.25m48 24h-40a8 8 0 0 0 0 16h40a8 8 0 0 0 0-16m56-96v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-16 144V56H40v144z"/></g></g>
+<text x="151.0" y="335" font-size="27" font-weight="600" text-anchor="start" fill="#111827">检查与环境</text>
+<text x="151.0" y="368" font-size="22" font-weight="450" text-anchor="start" fill="#6b7280">可复验的入口</text>
+<rect x="381" y="20" width="499" height="450" rx="15" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="630" y="88" font-size="28" font-weight="550" text-anchor="middle" fill="#2563eb">授权修改范围</text>
+<rect x="449" y="139" width="365" height="261" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+<rect x="574.5" y="180.5" width="115" height="115" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
+<g transform="translate(587.15 193.15) scale(0.350391)" color="#9333ea"><g fill="currentColor"><path d="M80 64a24 24 0 1 1-24-24a24 24 0 0 1 24 24m120 104a24 24 0 1 0 24 24a24 24 0 0 0-24-24" opacity=".2"/><path d="M112 152a8 8 0 0 0-8 8v28.69L66.34 151a8 8 0 0 1-2.34-5.63V95a32 32 0 1 0-16 0v50.38a23.85 23.85 0 0 0 7 17L92.69 200H64a8 8 0 0 0 0 16h48a8 8 0 0 0 8-8v-48a8 8 0 0 0-8-8M40 64a16 16 0 1 1 16 16a16 16 0 0 1-16-16m168 97v-50.37a23.85 23.85 0 0 0-7-17L163.31 56H192a8 8 0 0 0 0-16h-48a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0V67.31L189.66 105a8 8 0 0 1 2.34 5.66V161a32 32 0 1 0 16 0m-8 47a16 16 0 1 1 16-16a16 16 0 0 1-16 16"/></g></g>
+<text x="632" y="335.5" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">实际差异</text>
+</g>
+</svg>

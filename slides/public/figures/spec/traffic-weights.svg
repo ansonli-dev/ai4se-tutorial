@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 915 471" width="915" height="471" role="img" aria-labelledby="name">
+<title id="name">灰度组占全部观测事件的比例为 p，对照组权重为 1 − p。总体错误率按这两个权重计算。</title>
+<defs></defs>
+<rect width="915" height="471" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="457" y="57" font-size="26" font-weight="550" text-anchor="middle" fill="#111827">同一窗口内互斥且覆盖全部观测事件的两组流量</text>
+<rect x="26" y="115" width="224" height="146" rx="0" fill="#ede9fe" stroke="none" stroke-width="2"/>
+<text x="138.0" y="200" font-size="32" font-weight="600" text-anchor="middle" fill="#111827">灰度组</text>
+<path d="M28 276v17h220v-17" stroke="#9333ea" fill="none" stroke-width="3"/>
+<text x="138.0" y="339" font-size="30" font-weight="600" text-anchor="middle" fill="#9333ea">p</text>
+<rect x="250" y="115" width="637" height="146" rx="0" fill="#dbeafe" stroke="none" stroke-width="2"/>
+<text x="568.5" y="200" font-size="32" font-weight="600" text-anchor="middle" fill="#111827">对照组</text>
+<path d="M252 276v17h633v-17" stroke="#2563eb" fill="none" stroke-width="3"/>
+<text x="568.5" y="339" font-size="30" font-weight="600" text-anchor="middle" fill="#2563eb">1 − p</text>
+<text x="457" y="429" font-size="26" font-weight="550" text-anchor="middle" fill="#111827">总体错误率 ＝ p × 灰度错误率 ＋ (1 − p) × 对照错误率</text>
+</g>
+</svg>

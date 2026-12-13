@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 498" width="900" height="498" role="img" aria-labelledby="name">
+<title id="name">声明先变化，协调器尝试让环境实况收敛，偏离期间应分别读取两种状态。</title>
+<defs><pattern id="stripesc2410c" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="13" height="13" fill="#fff7ed"/><path d="M0 0V13" stroke="#fed7aa" stroke-width="8"/></pattern></defs>
+<rect width="900" height="498" fill="#ffffff"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="331" y="98" width="253" height="248" rx="0" fill="url(#stripesc2410c)" stroke="none" stroke-width="2"/>
+<path d="M70 28V399H856" stroke="#6b7280" fill="none" stroke-width="2"/>
+<path d="M70 346H331V98H846" stroke="#2563eb" fill="none" stroke-width="8"/>
+<path d="M70 346H584V98H846" stroke="#9333ea" fill="none" stroke-width="4" stroke-dasharray="14 9"/>
+<text x="450" y="226" font-size="26" font-weight="550" text-anchor="middle" fill="#c2410c">状态偏离期</text>
+<text x="349" y="71" font-size="25" font-weight="550" text-anchor="start" fill="#2563eb">期望状态改变</text>
+<text x="597" y="156" font-size="24" font-weight="550" text-anchor="start" fill="#9333ea">实际状态收敛</text>
+<text x="807" y="441" font-size="22" font-weight="550" text-anchor="middle" fill="#6b7280">时间</text>
+<path d="M24 468h54" stroke="#2563eb" fill="none" stroke-width="4"/>
+<text x="92" y="476" font-size="21" font-weight="500" text-anchor="start" fill="#6b7280">期望声明</text>
+<path d="M216 468h54" stroke="#9333ea" fill="none" stroke-width="4" stroke-dasharray="14 9"/>
+<text x="284" y="476" font-size="21" font-weight="500" text-anchor="start" fill="#6b7280">环境实况</text>
+<text x="458" y="476" font-size="22" font-weight="550" text-anchor="start" fill="#6b7280">两线重合表示状态一致</text>
+</g>
+</svg>
