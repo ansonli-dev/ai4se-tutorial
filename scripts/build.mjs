@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, readdirSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const slidev = fileURLToPath(import.meta.resolve('@slidev/cli/bin/slidev.mjs'))
@@ -16,4 +16,18 @@ for (const file of lessons) {
   ], { stdio: 'inherit' })
 }
 
-if (!selected) copyFileSync('slides/navigation.html', 'dist/index.html')
+if (!selected) {
+  copyFileSync('slides/navigation.html', 'dist/index.html')
+  copyFileSync('slides/navigation.css', 'dist/navigation.css')
+
+  // Keep the theme's variable fonts and their Unicode ranges available offline.
+  mkdirSync('dist/fonts/files', { recursive: true })
+  for (const name of ['inter', 'noto-sans-sc']) {
+    const css = import.meta.resolve('@fontsource-variable/' + name)
+    copyFileSync(new URL(css), 'dist/fonts/' + name + '.css')
+    const files = new URL('files/', css)
+    for (const font of readdirSync(files).filter(file => file.endsWith('-wght-normal.woff2'))) {
+      copyFileSync(new URL(font, files), 'dist/fonts/files/' + font)
+    }
+  }
+}

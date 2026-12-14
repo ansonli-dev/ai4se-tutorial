@@ -1,1 +1,173 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI4SE · AI 与软件工程</title><style>body{max-width:52rem;margin:8vh auto;padding:0 1.5rem;font:120%/1.6 system-ui}li{padding:1rem;border-bottom:1px solid #ccc}a{color:inherit}small{float:right}</style><h1>AI4SE · AI 与软件工程</h1><ol><li><a href="./lesson-01/">LLM 与单个 Agent 的运行原理</a><small>48 页</small></li><li><a href="./lesson-02/">Agent 与项目 Harness</a><small>63 页</small></li><li><a href="./lesson-03/">用 Agent 做规格驱动开发</a><small>34 页</small></li><li><a href="./lesson-04/">Agent 编排与运行</a><small>40 页</small></li><li><a href="./lesson-05/">Agent 的演进与选型</a><small>38 页</small></li></ol></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI4SE · AI 与软件工程</title>
+  <meta name="description" content="五节中文课程，从大语言模型与单个 Agent 的工作原理，讲到如何把 Agent 接入软件工程流程。在线浏览课件、放映或查看讲者备注。">
+  <link rel="icon" href="./lesson-01/favicon.png">
+  <link rel="stylesheet" href="./fonts/inter.css">
+  <link rel="stylesheet" href="./fonts/noto-sans-sc.css">
+  <link rel="stylesheet" href="./navigation.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="screen" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="14" rx="2"/>
+      <path d="M12 17v4m-5 0h10"/>
+    </symbol>
+    <symbol id="notes" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M8 8h8M8 12h8M8 16h4"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
+          <rect x="0" y="0" width="28" height="22" rx="4" fill="#bfdbfe"/>
+          <rect x="4" y="4" width="28" height="22" rx="4" fill="#60a5fa"/>
+          <rect x="8" y="8" width="28" height="22" rx="4" fill="#2563eb"/>
+          <path d="M19 13.8 27 19l-8 5.2Z" fill="white"/>
+        </svg>
+        AI4SE
+      </div>
+      <nav aria-label="课程工具">
+        <button id="help" type="button" aria-haspopup="dialog" hidden>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="1" y="5" width="22" height="14" rx="2.5"/>
+            <path d="M5 9h.5m3 0H9m3 0h.5m3 0h.5m3 0h.1M5 12h.5m3 0H9m3 0h.5m3 0h.5m3 0h.1M8 15h8"/>
+          </svg>
+          放映指南
+        </button>
+        <a href="https://github.com/ansonli-dev/ai4se-tutorial">
+          GitHub
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cover" aria-labelledby="course">
+      <div>
+        <h1 id="course">AI 与软件工程</h1>
+        <p class="intro">从大语言模型与单个 Agent 的工作原理，<br>讲到如何把 Agent 接入软件工程流程。</p>
+        <div class="start">
+          <a href="./lesson-01/">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path fill="currentColor" d="M4 3.3a1 1 0 0 1 1.5-.9l10 5.7a1 1 0 0 1 0 1.8l-10 5.7a1 1 0 0 1-1.5-.9Z"/>
+            </svg>
+            开始第一课
+          </a>
+          <p class="stats"><span>5 课</span><span>223 页</span><span>4 小时 20 分钟</span></p>
+        </div>
+      </div>
+      <div class="diagram">
+        <img src="./lesson-01/figures/chapters/1-1.svg" width="640" height="396" alt="运行层核对授权后执行请求，环境反馈进入下一轮判断。">
+      </div>
+    </section>
+
+    <section aria-labelledby="directory">
+      <div class="heading">
+        <h2 id="directory">课程目录</h2>
+        <div class="mode" role="group" aria-label="打开课件的方式" hidden>
+          <label>
+            <input type="radio" name="mode" value="" checked>
+            <svg class="icon" aria-hidden="true"><use href="#screen"/></svg>课件放映
+          </label>
+          <label>
+            <input type="radio" name="mode" value="#/presenter/1">
+            <svg class="icon" aria-hidden="true"><use href="#notes"/></svg>讲者视图
+          </label>
+        </div>
+      </div>
+      <ol class="lessons">
+        <li>
+          <a href="./lesson-01/">
+            <span class="number">01</span>
+            <span class="title">LLM 与单个 Agent 的运行原理</span>
+            <span class="pages">48 页</span><span class="duration">60 分钟</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <svg class="map" viewBox="0 0 223 1" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="48" height="1"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="./lesson-02/">
+            <span class="number">02</span>
+            <span class="title">Agent 与项目 Harness</span>
+            <span class="pages">63 页</span><span class="duration">60 分钟</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <svg class="map" viewBox="0 0 223 1" preserveAspectRatio="none" aria-hidden="true"><rect x="48" width="63" height="1"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="./lesson-03/">
+            <span class="number">03</span>
+            <span class="title">用 Agent 做规格驱动开发</span>
+            <span class="pages">34 页</span><span class="duration">45 分钟</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <svg class="map" viewBox="0 0 223 1" preserveAspectRatio="none" aria-hidden="true"><rect x="111" width="34" height="1"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="./lesson-04/">
+            <span class="number">04</span>
+            <span class="title">Agent 编排与运行</span>
+            <span class="pages">40 页</span><span class="duration">50 分钟</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <svg class="map" viewBox="0 0 223 1" preserveAspectRatio="none" aria-hidden="true"><rect x="145" width="40" height="1"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="./lesson-05/">
+            <span class="number">05</span>
+            <span class="title">Agent 的演进与选型</span>
+            <span class="pages">38 页</span><span class="duration">45 分钟</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <svg class="map" viewBox="0 0 223 1" preserveAspectRatio="none" aria-hidden="true"><rect x="185" width="38" height="1"/></svg>
+          </a>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <div class="heading">
+        <h2 id="guide">放映指南</h2>
+        <button aria-label="关闭" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <dl>
+        <dt>翻页</dt>
+        <dd>按 <kbd>←</kbd> 或 <kbd>→</kbd> 切换上一页和下一页。</dd>
+        <dt>跳转章节</dt>
+        <dd>每课的第 2 页是目录，点击章节标题即可跳转。</dd>
+        <dt>查看讲者备注</dt>
+        <dd>在首页切换到「讲者视图」，再选择课程，即可在放映时阅读逐页备注。</dd>
+      </dl>
+    </form>
+  </dialog>
+
+  <script>
+    const help = document.querySelector('#help')
+    help.hidden = false
+    help.addEventListener('click', () => document.querySelector('dialog').showModal())
+
+    const mode = document.querySelector('.mode')
+    mode.hidden = false
+    function updateLinks() {
+      const hash = mode.querySelector('input:checked').value
+      for (const link of document.querySelectorAll('main a')) link.hash = hash
+    }
+    mode.addEventListener('change', updateLinks)
+    window.addEventListener('pageshow', updateLinks)
+  </script>
+</body>
+</html>
