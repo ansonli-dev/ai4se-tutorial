@@ -1,6 +1,6 @@
 # AI4SE · AI 与软件工程
 
-五节中文课程，从大语言模型与单个 Agent 的工作原理，讲到如何把开发 Agent 接入软件工程流程。课件使用 [Slidev](https://sli.dev/) 制作，共 **223 页，建议授课时间 4 小时 20 分钟**。每页都附有讲者备注。
+五节中文课程，从大语言模型与单个 Agent 的工作原理，讲到如何把 Agent 接入软件工程流程。课件使用 [Slidev](https://sli.dev/) 制作，共 **223 页，建议授课时间 4 小时 20 分钟**。每页都附有讲者备注。
 
 ## 在线放映
 
@@ -9,10 +9,10 @@
 | 课次 | 在线放映 | 页数 | 建议时长 | 课件源码 | 本机启动 |
 | --- | --- | ---: | ---: | --- | --- |
 | 01 | [LLM 与单个 Agent 的运行原理](https://ansonli-dev.github.io/ai4se-tutorial/lesson-01/) | 48 | 60 分钟 | [源码](slides/lesson-01.md) | `npm run dev:lesson-01` |
-| 02 | [开发 Agent 与项目 Harness](https://ansonli-dev.github.io/ai4se-tutorial/lesson-02/) | 63 | 60 分钟 | [源码](slides/lesson-02.md) | `npm run dev:lesson-02` |
+| 02 | [Agent 与项目 Harness](https://ansonli-dev.github.io/ai4se-tutorial/lesson-02/) | 63 | 60 分钟 | [源码](slides/lesson-02.md) | `npm run dev:lesson-02` |
 | 03 | [用 Agent 做规格驱动开发](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/) | 34 | 45 分钟 | [源码](slides/lesson-03.md) | `npm run dev:lesson-03` |
 | 04 | [Agent 编排与运行](https://ansonli-dev.github.io/ai4se-tutorial/lesson-04/) | 40 | 50 分钟 | [源码](slides/lesson-04.md) | `npm run dev:lesson-04` |
-| 05 | [开发 Agent 的演进与选型](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/) | 38 | 45 分钟 | [源码](slides/lesson-05.md) | `npm run dev:lesson-05` |
+| 05 | [Agent 的演进与选型](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/) | 38 | 45 分钟 | [源码](slides/lesson-05.md) | `npm run dev:lesson-05` |
 
 ## 本机放映
 

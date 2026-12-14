@@ -60,7 +60,7 @@
 | 46 | [google-sre-troubleshooting.webp](slides/public/figures/google-sre-troubleshooting.webp) | [原图 · Google SRE · 图 12-1](https://sre.google/sre-book/effective-troubleshooting/) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) |
 | 47 | [agent-improvement-loop-human-gates.svg](slides/public/figures/lesson-01-sources/agent-improvement-loop-human-gates.svg) | [原图 · OpenAI Cookbook · Human gates](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop#step-9-close-the-loop) · [MIT](slides/public/figures/OPENAI-MIT.txt) |
 
-### 02 · [开发 Agent 与项目 Harness](slides/lesson-02.md)
+### 02 · [Agent 与项目 Harness](slides/lesson-02.md)
 
 | 页 | 图件 | 出处与相关资料 |
 | ---: | --- | --- |
@@ -102,7 +102,7 @@
 | 52 | [openai-harness-sandbox.png](slides/public/figures/openai-harness-sandbox.png) | [原图来源 · OpenAI Agents SDK · Sandbox concepts](https://openai.github.io/openai-agents-python/sandbox/guide/#how-the-pieces-fit-together) · [MIT](slides/public/figures/OPENAI-MIT.txt) |
 | 54 | [jain-setup.png](slides/public/figures/lesson-02-sources/jain-setup.png) | [原图 · Naresh Jain · 图 1](https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#ExperimentSetup) · 一处副注中文概括 · [转载说明](https://martinfowler.com/faq.html) |
 | 58 | [58-rule-matrix.svg](slides/public/figures/lesson-02-sources/58-rule-matrix.svg) | AI4SE 教案图 · [架构依赖检查 · 原作者说明](https://martinfowler.com/articles/sensors-for-coding-agents.html#StaticCodeAnalysisDependencyRules) |
-| 59 | [59-sensitivity.svg](slides/public/figures/lesson-02-sources/59-sensitivity.svg) | AI4SE 教案图 · [开发 Agent 的检查机制](https://martinfowler.com/articles/sensors-for-coding-agents.html#MutationTesting) |
+| 59 | [59-sensitivity.svg](slides/public/figures/lesson-02-sources/59-sensitivity.svg) | AI4SE 教案图 · [Agent 的检查机制](https://martinfowler.com/articles/sensors-for-coding-agents.html#MutationTesting) |
 | 60 | [jain-setup.png](slides/public/figures/lesson-02-sources/jain-setup.png) | [原图 · Naresh Jain · 图 1](https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#ExperimentSetup) · 一处副注中文概括 · [转载说明](https://martinfowler.com/faq.html) |
 
 ### 03 · [用 Agent 做规格驱动开发](slides/lesson-03.md)
@@ -170,7 +170,7 @@
 | 38 | [acceptance-capacity-feedback.svg](slides/public/figures/acceptance-capacity-feedback.svg) | [AI4SE 教案图 · 在制与下游容量参照 DORA](https://dora.dev/capabilities/wip-limits/) |
 | 39 | [a2a-mcp.png](slides/public/figures/a2a-mcp.png) | [原图 · A2A 项目 · Apache-2.0](https://a2a-protocol.org/latest/topics/a2a-and-mcp/) · 延伸阅读 [A2A · 协议规范](https://a2a-protocol.org/latest/specification/) · [MCP · 协议架构](https://modelcontextprotocol.io/docs/learn/architecture) · [许可](slides/public/figures/APACHE-2.0.txt) |
 
-### 05 · [开发 Agent 的演进与选型](slides/lesson-05.md)
+### 05 · [Agent 的演进与选型](slides/lesson-05.md)
 
 | 页 | 图件 | 出处与相关资料 |
 | ---: | --- | --- |

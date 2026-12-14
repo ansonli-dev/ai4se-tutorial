@@ -10,14 +10,14 @@ htmlAttrs:
   lang: zh-CN
 layout: explain
 class: course-cover
-title: "开发 Agent 的演进与选型"
+title: "Agent 的演进与选型"
 ---
 
 ::header::
 
 <p class="course-topic">第 05 课</p>
 
-# 开发 Agent 的演进与选型
+# Agent 的演进与选型
 
 ::default::
 

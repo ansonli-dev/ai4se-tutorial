@@ -10,7 +10,7 @@ htmlAttrs:
   lang: zh-CN
 layout: explain
 class: course-cover
-title: "开发 Agent 与项目 Harness"
+title: "Agent 与项目 Harness"
 ---
 
 
@@ -18,7 +18,7 @@ title: "开发 Agent 与项目 Harness"
 
 <p class="course-topic">第 02 课</p>
 
-# 开发 Agent 与项目 Harness
+# Agent 与项目 Harness
 
 ::default::
 
@@ -1415,7 +1415,7 @@ title: "第一层复验：断言能否抓住缺陷"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/59-sensitivity.svg" alt="相同断言在缺陷版失败、修复版通过，还需复查正常行为。" /><figcaption>AI4SE 教案图 · <a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#MutationTesting" target="_blank" rel="noopener">开发 Agent 的检查机制</a></figcaption></figure>
+<figure><ProjectionImage src="/figures/lesson-02-sources/59-sensitivity.svg" alt="相同断言在缺陷版失败、修复版通过，还需复查正常行为。" /><figcaption>AI4SE 教案图 · <a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#MutationTesting" target="_blank" rel="noopener">Agent 的检查机制</a></figcaption></figure>
 <aside><div><b>分开验证敏感性与回归</b><p>同一判据在已知缺陷版失败、在修复候选版通过，再核对正常行为。整项交付效果留给第二层比较。</p></div></aside>
 </div>
 
