@@ -12,7 +12,9 @@
 | 规则有争议或跨团队 | 先澄清，再选一处维护规格，按依赖拆任务 | 责任人已确认范围，任务能逐条回查条款 |
 | 已有行为回归 | 先控制线上影响，再复现、定位、修复和复测 | 原入口恢复，已补产品回归检查，并查明为何漏检 |
 
-**规格至少能回答四个问题**。什么条件下发生什么行为？在哪里观察？哪些情况明确排除？谁批准了哪一版？每个验收条件保留稳定标识。先确定最早能观察到目标行为的检查，再按接口、依赖与权限拆任务。每次委托带上规格版本、基线与复跑入口。
+**写规格时回答四个问题。** 什么条件下发生什么行为？在哪里观察？哪些情况明确排除？谁批准了哪一版？每条验收条件保留稳定标识，注明最早能观察到它的检查。需要人工验收时，写明复核人、观察位置和留存的证据。
+
+**从规格到实施计划。** 跨模块改动要写清职责、接口和依赖。涉及重试或恢复时，用时序图或状态图说明先后顺序与恢复条件。记录关键取舍和风险，按可独立核验的结果分批。每批写明前置依赖、规格版本、基线和复跑入口。实施路径改变就更新计划，预期行为改变则请规格责任人重新确认。
 
 ## 2　终端 Agent 与 Skill · 第 9–12 页
 
@@ -46,15 +48,17 @@ Claude 的 `/loop` 在打开的会话中重复执行提示。若只需查询状�
 
 在[计划模式](https://omp.sh/docs/plan)中输入一次 `/plan` 只会暂停计划。若仍显示 `Plan paused`，再输入一次不带参数的 `/plan` 才完全退出。
 
-[`/goal`](https://omp.sh/docs/goal) 默认没有令牌上限。`/goal budget <N>` 设置含已用量的总预算，耗尽后检查未完成项。`/goal set <目标>` 替换活跃目标时会清零计数、移除预算上限。原目标若已暂停，先核对改动，再决定恢复或移除。
+[`/goal`](https://omp.sh/docs/goal) 默认没有令牌上限。`/goal budget <N>` 设置含已用量的总预算，耗尽后检查未完成项。`/goal set <目标>` 替换活跃目标时会清零计数、移除预算上限。
+
+`/goal pause` 保留目标和用量。先核对已做的改动，再用 `/goal resume` 继续，或用 `/goal drop` 确认移除。暂停期间要换目标，先移除旧目标。
 
 `/loop <次数> <重复指令>` 的次数从首轮之后算起。执行中按 `Escape` 只中断本轮，两轮之间按则暂停并清除原指令。循环开启时再输入 `/loop` 可完全关闭。
 
-`/loop --until '<检查命令>' <重复指令>` 在退出码为 0 时停止、为 1 时继续，`--while` 相反。其他退出码和超时会停止并报告检查异常。先单独跑检查确认其退出码语义。
+先单独跑检查，确认退出码的含义。`/loop --until '<检查命令>' <重复指令>` 在退出码为 0 时停止、为 1 时继续，`--while` 相反。其他退出码和超时会停止并报告检查异常。
 
 [omp](https://omp.sh/docs/review) 用 `/review` 查新增缺陷，`/annotate` 把人工批注交回，`/plan-review` 针对计划。
 
-[omp](https://omp.sh/docs/slash) 的 `/git` 可查看、暂存或提交。`/commit` 提交这次会话和子代理的改动。[`/green`](https://omp.sh/docs/review) 会修复 CI 并推送。当前提交有标签时，还会将标签移到新提交并推送。先核对授权。
+[omp](https://omp.sh/docs/slash) 的 `/git` 可查看、暂存或提交。`/commit` 提交这次会话和子代理的改动。调用 [`/green`](https://omp.sh/docs/review) 前先核对授权。它会修复 CI 并推送。当前提交有标签时，还会将标签移到新提交并推送。
 
 ## 3　拆任务、排障与复验 · 第 13–16 页
 
@@ -68,11 +72,11 @@ npx skills@latest add mattpocock/skills
 
 1. 在仓库中运行 `setup-matt-pocock-skills`，确认工单系统、标签和文档位置。实际调用前缀以宿主菜单为准。
 2. 用 [grill-with-docs](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md) 先查代码能回答的问题，再逐项确认决策。核对术语表与架构决策记录的差异。
-3. [to-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md) 会整理讨论并发布到已配置的工单系统。先确认内容、目标位置和写入授权。只需草稿时先不调用。
+3. 确认内容、目标位置和写入授权后，用 [to-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md) 整理讨论并发布到已配置的工单系统。只需草稿时先不调用。
 
-- 从父工单或已确认的规格调用 [to-tickets](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)。每项任务贯穿实现和验证，标明阻塞它的工单。发布前确认写入位置。并行前另查共享文件、状态和接口。
+- 先确认写入位置和发单权限，再从父工单或已确认的规格调用 [to-tickets](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)。每项任务贯穿实现和验证，标明阻塞它的工单。并行前另查共享文件、状态和接口。
 - 使用 [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) 时，先和负责人确认用哪个公开接口测试。一次只选一条行为，确认测试因目标行为缺失而失败，再做最小改动，通过后重构并复跑。记录修改前后的同一断言。
-- Matt Pocock 的 [implement](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md) 按约定的接口实现并测试，提交到当前分支后再评审，修复另行提交。[implement-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md) 读取整张依赖图，每张就绪工单用独立分支与工作区。汇合后全量复核。它可能打开 PR、合并分支和关闭工单，先核对授权。
+- Matt Pocock 的 [implement](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md) 按约定的接口实现并测试，提交到当前分支后再评审，修复另行提交。处理整张依赖图前，核对打开 PR、合并分支和关闭工单的授权。[implement-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md) 为每张就绪工单分配独立分支与工作区，汇合后全量复核。
 
 ### pstack · 从查明影响到独立复现
 
@@ -153,6 +157,8 @@ npx skills add bmad-code-org/BMAD-METHOD/skills/method --skill '*'
 
 安装后在项目会话中用 `bmad setup` 初始化，`bmad status` 核对模块和版本。按上面方式安装时，Claude Code 可输入 `/bmad setup`，Codex 输入 `$bmad setup`。若改用 Claude Code 插件安装，入口是 `/bmad-core-tools:bmad setup`。
 
+名称以 `bmad-agent-` 开头的入口会加载角色，再向它说明要处理的问题。已经明确要执行哪项工作时，可直接调用对应的任务或工作流。
+
 | [角色或工作流](https://docs.bmad-method.org/reference/skills-and-agents/) | 适用情况与交付物 |
 | --- | --- |
 | `bmad-project-context` | 接手存量仓库时把工程惯例、检查入口和已知陷阱记录在 AGENTS.md |
@@ -167,6 +173,8 @@ npx skills add bmad-code-org/BMAD-METHOD/skills/method --skill '*'
 
 ### 提交前先看完整范围
 
+将 `<base>` 替换为更新过的目标分支引用。
+
 ```sh
 git status --short -uall
 git diff
@@ -174,7 +182,7 @@ git diff --cached
 git diff <base>...HEAD
 ```
 
-依次查[工作区状态](https://git-scm.com/docs/git-status)、未暂存差异、已暂存差异和从共同祖先到当前提交的[分支差异](https://git-scm.com/docs/git-diff)。`-uall` 展开未跟踪目录。普通 diff 不含未跟踪文件的内容，要单独核对准备提交的新文件。用更新过的目标分支引用替换 `<base>`。
+依次查[工作区状态](https://git-scm.com/docs/git-status)、未暂存差异、已暂存差异和从共同祖先到当前提交的[分支差异](https://git-scm.com/docs/git-diff)。`-uall` 展开未跟踪目录。普通 diff 不含未跟踪文件的内容，要单独核对准备提交的新文件。
 
 按项目说明执行测试、构建和 lint。对已配置 [Playwright](https://playwright.dev/docs/trace-viewer) 的项目，可在获准的环境中录制测试轨迹。每轮测试开始时会清空 [`outputDir`](https://playwright.dev/docs/api/class-testconfig#test-config-output-dir)（默认是 `package.json` 所在目录下的 `test-results/`）。先把要保留的旧轨迹另存到授权位置。
 
@@ -187,7 +195,7 @@ npx playwright show-trace "<trace.zip的实际路径>"
 
 ### 按风险选择评审方法
 
-先固定基线、候选版本和验收条件。规定只读或可修复、允许执行的命令、时间和轮次预算。选择能回答当前问题的方法，避免把几套流程无条件叠加。
+先固定基线、候选版本和验收条件。约定是否允许修改、可执行的命令、时间和轮次预算。按问题选择评审方法。独立评审者先各自读同一份差异，按分工查证，汇总前不交换推断。核对意图时还要提供原工单或获批计划。
 
 | 要解决的问题 | 工具与做法 | 判定依据 |
 | --- | --- | --- |
@@ -195,13 +203,6 @@ npx playwright show-trace "<trace.zip的实际路径>"
 | 是否遗漏边界或测试盲区 | [bmad-code-review](https://docs.bmad-method.org/build/review-a-change/) 用 `quick` 快查，`thorough` 深查 | 深查让四位评审者独立看差异、边界、验证缺口和意图。交互时由人选补丁，非交互时默认应用明确修复。只需报告时要求 `no-code` |
 | 能否证明真实失败 | pstack 的 [interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) 在独立工作区尝试反例 | 每项带命令、实测和预期。换人复跑后按根因合并，单独记未覆盖项。该 Skill 不应用修复 |
 | 收到有争议的意见 | Superpowers 的 [requesting-code-review](https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md) 发起独立复核，[receiving-code-review](https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md) 逐项核实 | 能证明的先修再测，有反证则说明，涉及产品选择的交责任人 |
-
-### 多轮评审怎样结束
-
-1. 首轮审完整差异。每项记录触发条件、受影响行为、证据、处理人和关闭条件。BMad 把明确修法、既有缺陷和待定决策分开。当前变更新引入的问题不能按既有问题暂缓。
-2. 后续轮次对照上次候选和新提交，重跑原反例，检查同根因的其他位置。已关闭项有新证据才重开。
-3. 基线、规格或影响范围变化时，标出失效结论，重审相关部分。在合入候选上重跑必需检查。
-4. 阻塞项关闭且验证充分才交审批。无进展、相互抵消或预算耗尽时，保留未决项并升级处理。没有反例不能证明所有路径都正确。
 
 ### 让评审意见可复核
 
@@ -211,6 +212,13 @@ npx playwright show-trace "<trace.zip的实际路径>"
 | 能复核吗 | 给新会话提供规格版本、基线、候选差异、复现命令和原始输出。复跑结果不一致时，先核对受检版本、环境和断言 |
 | 如何关闭 | 确认缺陷后附修复提交与复测结果。误报留下反证。既有问题注明归属与跟踪位置 |
 | 何时改变方法 | 同类问题反复出现时查所有受影响位置。机械规则交给 lint，领域判断加入评审指引，再用历史改动验证 |
+
+### 多轮评审怎样结束
+
+1. 首轮审完整差异。每项记录触发条件、受影响行为、证据、处理人和关闭条件。BMad 把明确修法、既有缺陷和待定决策分开。当前变更新引入的问题不能按既有问题暂缓。
+2. 后续轮次对照上次候选和新提交，重跑原反例，检查同根因的其他位置。已关闭项有新证据才重开。
+3. 基线、规格或影响范围变化时，标出失效结论，重审相关部分。在合入候选上重跑必需检查。
+4. 阻塞项关闭且验证充分才交审批。无进展、相互抵消或预算耗尽时，保留未决项并升级处理。没有反例不能证明所有路径都正确。
 
 [Claude Code 团队的评审实践](https://claude.dev/blog/solving-code-review-at-anthropic/)把必需 CI、代码评审、安全评审、风险审批和合入队列分开。三轮后回看方案是该团队的做法。采用 [Claude Code 托管评审](https://code.claude.com/docs/en/code-review) 时，先在基线或默认分支维护 REVIEW.md，写清重点路径、重要缺陷和忽略项。另查分支规则是否要求相应检查通过。
 
@@ -224,10 +232,13 @@ npx playwright show-trace "<trace.zip的实际路径>"
 gh pr view --json baseRefOid,headRefOid,reviewDecision
 gh pr checks --required --watch
 gh pr checks --required --json name,state,link
-gh run view <run-id> --log-failed
 ```
 
 评审状态为空或没有必需项时，先回查仓库规则。检查的 `link` 若指向 GitHub Actions，取 `/actions/runs/` 后的运行 ID 填入 `<run-id>`，勿填 PR 号或作业 ID。如有重跑，用 `--attempt <次数>` 指定同一次尝试。外部 CI 按链接回原平台核对。
+
+```sh
+gh run view <run-id> --log-failed
+```
 
 核对受检提交时，把 `--log-failed` 换成 `--log`，查完整日志里的检出记录。对打开且可合并的 PR，[`pull_request` 工作流](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)中的 `actions/checkout` 默认检出临时合并提交。若实际检出版本不明，先补证。合入队列产生新组合提交后，另查该提交的结果。将构建产物摘要关联到获批的发布记录，核对目标环境与授权人。
 
@@ -246,16 +257,19 @@ kubectl get deployment/<name> -n <ns> -o yaml
 ```sh
 kubectl rollout status deployment/<name> -n <ns> --revision=<n>
 kubectl get rs,pods -n <ns> -l '<selector>' -o yaml
-kubectl get pod <pod> -n <ns> -o yaml
 ```
 
 筛出修订注解与 `<n>` 匹配的副本集。按 [`metadata.ownerReferences`](https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/) 中的 UID 确认副本集属于目标 Deployment、Pod 属于该副本集。将本批各 [Pod](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/) 的名称依次填入 `<pod>`，按容器名核对 `status.containerStatuses` 中的 `imageID`。
 
-若运行时标识和构建记录不能直接对应，先核对平台和镜像摘要的映射。确认制品后做冒烟检查。无法确认或冒烟失败就暂停开放。扩大开放范围前，按事先约定的窗口、对照组、样本量和停止条件复核结果。
+```sh
+kubectl get pod <pod> -n <ns> -o yaml
+```
+
+若运行时标识和构建记录不能直接对应，先核对平台和镜像摘要的映射。确认制品后做冒烟检查，验证基本可用性。无法确认或冒烟失败就暂停开放。通过后按授权开放首批。先查停止条件，再按约定的窗口、对照组、样本量和放量标准决定能否扩大范围。暂停放量、回退制品和处置已写入的数据分别核对授权。
 
 ### 线上调查与反馈
 
-异常达到预设条件后，记录窗口、受影响版本与授权范围。先控制影响，再提出可反驳的假设。只读调查在证据充分、超时或权限不足时退出。改变生产状态另需授权。
+异常达到预设条件后，记录窗口、受影响版本与授权范围。先控制影响。对每个故障假设写出预期现象和能推翻它的观察结果，再查运行记录或受控复验。只读调查在证据充分、超时或权限不足时退出，交代已确认的事实、待查项和停止原因。改变生产状态另需授权。
 
 用 [diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) 固定复现入口。把可执行脚本放在工作区外。先在已知正常和异常版本上试跑，确认能稳定区分且区间内变化方向明确，再在独立、干净的工作区做 [Git 二分](https://git-scm.com/docs/git-bisect)。
 
@@ -269,6 +283,7 @@ git bisect run "<检查脚本绝对路径>"
 若跳过了临界提交，保留整个候选集合。记录候选或中止原因后，用 `git bisect reset` 退出。复查候选和相邻版本，确认触发机制。
 
 - **实现偏差**　改实现并保留能从原入口复现的回归检查。
+- **环境偏差**　核对目标环境与获批配置，按授权校正后复跑原检查。
 - **评审漏检**　取出当时的改动，让专家标注缺陷，再隐藏答案回放。同步跟踪漏报、误报、回退和事故。[Anthropic 评测流程](https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better)
 - **规格偏差**　由责任人更新有效版本，重新判断哪些计划、检查和发布决定仍适用。
 
@@ -277,6 +292,8 @@ git bisect run "<检查脚本绝对路径>"
 Claude 随附的 `/doctor` 检查安装、配置和扩展，修改前先看诊断。`/debug` 读取会话调试日志，临时开启时从当时开始捕获。`/rewind` 恢复支持的会话或文件检查点，无法撤销已发生的线上部署。Codex 的 `$skill-creator` 可创建或修订技能。pstack 的 [eval 手册](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md)用于比较技能或提示改动。先固定判定条件，能自动验证的先执行，其余按匿名输出比较。
 
 ### 把复盘结论写回工作流
+
+从工单的就绪时间和接手时间算出交接等待时长，另记澄清和返工的原因。对比改进前后时，固定起止点、任务范围和验收口径，同时看交付时间、发布失败率和恢复时间。
 
 - Matt Pocock 的 [retro](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) 从会话提出项目入口和检查改进。pstack 的 [reflect](https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md) 把可复用经验指向已有 Skill。确认目标目录并获批后修改副本，保留插件缓存原件。
 - [bmad-retrospective](https://docs.bmad-method.org/reference/skills-and-agents/) 核对整个 Epic 的交付证据。目标未达则重排工作，不能只按工单关闭数量验收。

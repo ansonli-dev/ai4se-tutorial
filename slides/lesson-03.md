@@ -92,7 +92,7 @@ title: "待决问题与确认人"
 </div>
 
 <!--
-先写现状、目标行为和成功口径。涉及指标时明确观察窗口、分母和排除项。文档作者未必是裁决人。查明哪些工作依赖待决规则，记录影响范围、确认人和生效版本。其余独立部分可以先推进。
+先写现状、目标行为和成功口径。涉及指标时明确观察窗口、分母和排除项。文档作者未必是裁决人。给每项待决规则标明确认人和受它影响的工作。
 -->
 
 ---
@@ -107,12 +107,12 @@ title: "确认行为规格"
 
 # 确认行为规格
 
-<p class="course-lead">把受理意图转成可复查、<br>可引用的行为边界。</p>
+<p class="course-lead">把已确认的目标写成<br>可以验收的行为。</p>
 
 <figure class="chapter-art"><ProjectionImage src="/figures/spec/speckit-story.png" alt="GitHub Spec Kit 模板列出优先级、独立测试和 Given、When、Then 验收条件。" /><figcaption><span>先找独立测试，再读验收条件里的<br>起始状态、动作和预期结果。</span><a href="https://github.com/github/spec-kit/blob/main/templates/spec-template.md" target="_blank" rel="noopener">原文截图 · GitHub Spec Kit</a></figcaption></figure>
 
 <!--
-先读模板中的优先级和独立测试，再把起始条件、触发动作、预期结果连起来。条件确定后，要让实现和测试始终能找到相同的条款。
+优先级说明先交付哪一项，独立测试说明这一项单独交付时怎样验收。条件确定后，要让实现和测试始终能找到相同的条款。
 -->
 
 ---
@@ -136,9 +136,9 @@ title: "验收条件与规格标识"
 </div>
 
 <!--
-AC 指验收条件。选定一处权威记录，区分草案与获批版本。用稳定标识追踪同一条行为，找出最早能观察到它的检查。必须等集成或上线的条件单列。同一标识的定义变化时，重核计划、实现和检查。
+AC 指验收条件。选定一处权威记录，查获批版本和确认人。为每条行为找最早能观察到它的检查。须等集成或上线的条件单列。无法自动检查时，约定谁在何处复核、留下什么证据。条款变化时，重核计划、实现和检查。
 
-资料　[Anthropic · 规格与设计](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s2) · [Anthropic · 权威来源](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s3:~:text=Legacy%20systems%20and%20the%20source%20of%20truth) · [GitHub · 委托范围](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results#making-sure-your-issues-are-well-scoped)
+资料　[Anthropic · 规格与设计](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s2) · [Anthropic · 权威来源](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s3:~:text=Legacy%20systems%20and%20the%20source%20of%20truth)
 -->
 
 ---
@@ -161,11 +161,9 @@ title: "契约、状态转换与恢复"
 </div>
 
 <!--
-契约要写明操作标识、防重期限和核验入口。暂时查不到结果仍属未知。判定未生效还要排除原请求迟到生效。
+条款标识对应验收要求，操作标识跟踪同一次业务操作。契约写明防重期限和核验入口。查不到结果时，先排除原请求延迟生效的可能。
 
 仅在已确认未生效，或效果未知但目标防重仍有效时，再核对可恢复性、授权和重试额度。无法核实时交有权者处理。
-
-资料　[Anthropic · 收件箱](https://claude.com/resources/articles/building-always-on-agents#the-core-primitives)
 -->
 
 ---
@@ -188,7 +186,9 @@ title: "一次委托的输入、范围与证据"
 </div>
 
 <!--
-按可核验的结果拆批，先查上一批的产物和依赖。委托前核对规格、基线、环境和权限。给出可读资料与检查入口，约定停下的条件。工具可用不代表有权修改。新会话接手时复核旧结果是否仍然适用。
+把核验交给 Agent 时，先分清查证和修改的权限。按可核验的结果拆批，核对上一批产物、依赖、规格、基线和环境。给出可读资料与检查入口，约定停下的条件。新会话接手时复核旧结果是否仍然适用。
+
+资料　[GitHub · 委托范围](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results#making-sure-your-issues-are-well-scoped)
 -->
 
 ---
@@ -211,7 +211,7 @@ title: "终端 Agent 怎样读取项目 Skill？"
 </div>
 
 <!--
-先看 description 描述的适用任务，再看 Workflow 写的顺序。区分终端命令、随附 Skill 和外装 Skill，斜杠不能证明来源。拿到一个入口后，先查它从哪里加载、会做什么，再按记录核对授权与结果。
+反复委托的步骤可以写成 Skill。先看 description 描述的适用任务，再看 Workflow 写的顺序。终端命令、随附 Skill 和外装 Skill 都可能带斜杠。调用前查来源和授权，执行后核对记录。
 
 资料　[OpenCode · Skills](https://opencode.ai/docs/skills/) · [Superpowers](https://github.com/obra/superpowers) · [Cursor · pstack](https://github.com/cursor/plugins/tree/main/pstack)
 -->
@@ -233,7 +233,9 @@ title: "命令与 Skill 总表"
 <SkillCatalog />
 
 <!--
-先按用途横读。点一行，逐项核对来源、类型、作用和限制。Codex 用 /plan 规划、/review 选范围。OpenCode 在 /agents 中选 Plan，实施切回 Build。查 code-review 时留意同名覆盖，查 /loop 时区分宿主和停止条件。
+第 3 页讲六阶段。总表单列准备，构建含测试，评审含复验，发布侧重分支交付和检查。Codex 用 /plan 规划、/review 选范围。OpenCode 在 /agents 选 Plan，实施切回 Build。搜 code-review 查同名覆盖。回到“用途总览”，点“控制执行”比较 /goal 的停止条件。
+
+资料　[Codex CLI](https://developers.openai.com/codex/cli/slash-commands/) · [OpenCode · 终端操作](https://opencode.ai/docs/cli/tui)
 -->
 
 ---
@@ -267,7 +269,7 @@ title: "Claude Code 怎样判断 /goal 已完成？"
 <!--
 先查信任和钩子。禁用全部钩子或仅允许托管钩子时 /goal 不可用。设目标不会扩权。/run 启动应用，/verify 可能写入同名技能，验完复查工作区。先查 /code-review 来源，内置版加 --fix 会改代码。/batch 可能开 PR，先核对授权。
 
-资料　[Claude Code · Goal](https://code.claude.com/docs/en/goal) · [Codex CLI](https://developers.openai.com/codex/cli/slash-commands/) · [Claude Code](https://code.claude.com/docs/en/commands) · [Claude · 运行与验证](https://code.claude.com/docs/en/skills#run-and-verify-your-app) · [Claude · 同名技能](https://code.claude.com/docs/en/skills#resolve-skills-that-share-a-name) · [Claude · 本地评审](https://code.claude.com/docs/en/code-review-local)
+资料　[Claude Code · Goal](https://code.claude.com/docs/en/goal) · [Claude Code](https://code.claude.com/docs/en/commands) · [Claude · 运行与验证](https://code.claude.com/docs/en/skills#run-and-verify-your-app) · [Claude · 同名技能](https://code.claude.com/docs/en/skills#resolve-skills-that-share-a-name) · [Claude · 本地评审](https://code.claude.com/docs/en/code-review-local)
 -->
 
 ---
@@ -295,7 +297,7 @@ title: "Oh My Pi 的 /goal 和 /loop 怎样停止"
 <tr><th scope="row"><code>/loop --until</code> 加检查</th><td>检查返回 0 则停，1 则继续</td><td>其他退出码或超时会报错停下</td></tr>
 </tbody>
 </table>
-<p class="delivery-take">原图末行是相反的条件。<code>--while</code> 在检查返回 0 时继续，返回 1 时停止。先单独核对检查的退出码。</p>
+<p class="delivery-take">先单独跑检查，核对退出码。原图末行的 <code>--while</code> 与 <code>--until</code> 相反，返回 0 时继续，返回 1 时停止。</p>
 </div>
 
 <!--
@@ -333,7 +335,7 @@ title: "用 to-tickets 拆出可独立验收的任务"
 </div>
 
 <!--
-用 grill-with-docs 澄清决策。to-spec 会写工单，已有获批规格就直接引用。to-tickets 沿入口、实现和验收纵向拆分，交回父项和依赖。发单前确认写入授权。每项都能验收，仍可能争用同一文件。
+一次会话验不完的目标，按行为拆成工单。用 grill-with-docs 澄清决策。发单前确认写入授权。to-spec 会写工单，已有获批规格就直接引用。用 to-tickets 拆分后，核对父工单和依赖。能独立验收的任务仍可能争用同一文件。
 
 资料　[to-tickets](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md) · [Matt Pocock · Skills](https://github.com/mattpocock/skills) · [setup-matt-pocock-skills](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md) · [grill-with-docs](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md) · [to-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md)
 -->
@@ -367,7 +369,7 @@ title: "Matt Pocock 的任务图如何决定并行顺序"
 </div>
 
 <!--
-单项用 tdd 对一条行为先验失败，再做最小实现并复跑。implement 提交到当前分支。implement-spec 会新开工作区，可能创建 PR、合并和更新工单。确认授权，交接时标明实际合入的上游版本。
+实施前确认提交权限。implement-spec 还可能创建 PR、合并和更新工单，逐项核对授权。单项用 tdd 先确认测试因目标行为缺失而失败，再做最小实现并复跑。交接时标明实际合入的上游版本。
 
 资料　[implement-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md) · [implement](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md) · [to-tickets](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md) · [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md)
 -->
@@ -393,7 +395,7 @@ title: "用 pstack 排查缺陷，先把失败跑出来"
 <thead><tr><th scope="col">操作或 Skill</th><th scope="col">何时用</th><th scope="col">用什么结果决定下一步</th></tr></thead>
 <tbody>
 <tr><th scope="row">复现准备</th><td>先核对受影响路径</td><td>保留输入、运行环境和失败信号</td></tr>
-<tr><th scope="row"><code>/poteto-mode</code></th><td>提交症状和复现入口</td><td>先从用户实际遇到问题的入口复现</td></tr>
+<tr><th scope="row"><code>/poteto-mode</code></th><td>已知症状和用户入口</td><td>从原入口复现，核对失败信号是否一致</td></tr>
 <tr><th scope="row">逐项排除假设</th><td>根因仍不明确</td><td>加观测点，找能区分不同解释的证据</td></tr>
 <tr><th scope="row"><code>/tdd</code></th><td>根因明确且有快速本地测试</td><td>先写失败测试，再做最小修复并复测</td></tr>
 </tbody>
@@ -402,9 +404,9 @@ title: "用 pstack 排查缺陷，先把失败跑出来"
 </div>
 
 <!--
-处理既有缺陷，先用 /how 查调用路径，/why 查已有决定，/blast-radius 查影响范围。再从原入口复现。若改用更快的检查，先确认触发同一问题。修复后清理临时观测代码，回原入口复测。
+前面从规格拆出任务。若收到的是故障报告，先用 pstack 的 /how 查调用路径，/why 查已有决定，/blast-radius 查影响范围。若改用更快的检查，先确认触发同一问题。修复后清理临时观测代码，回原入口复测。
 
-资料　[Cursor · pstack](https://github.com/cursor/plugins/tree/main/pstack) · [Bug Fix](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md) · [interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) · [arena](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md) · [swarm](https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md) · [how](https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md) · [why](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md) · [blast-radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) · [architect](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md) · [Cursor · 自定义模式](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode)
+资料　[Cursor · pstack](https://github.com/cursor/plugins/tree/main/pstack) · [Bug Fix](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md) · [arena](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md) · [swarm](https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md) · [how](https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md) · [why](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md) · [blast-radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) · [Cursor · 自定义模式](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode)
 -->
 
 ---
@@ -436,9 +438,9 @@ title: "对抗评审怎样证明一条缺陷成立"
 </div>
 
 <!--
-在获准的环境中复跑。先区分环境问题、断言错误与产品偏差，只有违反约定的行为才算产品缺陷。记录未覆盖范围。若争议集中在预期行为，就要回到生效的规格。多次迭代后应当读哪一份？
+实现者复测后，评审者在获准的环境中独立找反例。先排除环境问题和断言错误，只有违反约定的行为才算产品缺陷。若争议在预期行为，多次迭代后该以哪份规格为准？
 
-资料　[interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) · [arena](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md) · [babysit](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/babysit.md) · [shipping](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/shipping.md) · [reflect](https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md)
+资料　[interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md)
 -->
 
 ---
@@ -463,7 +465,7 @@ title: "交付后还要维护规格吗？"
 </div>
 
 <!--
-拿到工单和检查记录后，下一轮改动还要依据哪份规格？图中三种做法说明规格保留多久、如何维护。规格与实现冲突时，由责任人裁定，更新权威来源后同步或重新生成并复验。接下来比较四套可选工作流。
+图中三种做法说明规格保留多久、如何维护。规格与实现冲突时，由责任人裁定，更新权威来源后同步或重新生成并复验。接下来横向比较四套工作流，按项目最需要保留的产物选择主流程。
 -->
 
 ---
@@ -517,20 +519,21 @@ title: "OpenSpec 2.x 如何改动已有行为"
 
 <div class="delivery-page concise spec-ops">
 <figure class="spec-source"><ProjectionImage src="/figures/spec/os-proposal.png" alt="OpenSpec 官方提案目录列出 proposal.md、specs、可选的 design.md 和 tasks.md。" /><figcaption><a href="https://openspec.dev/docs/quickstart" target="_blank" rel="noopener">原文截图 · OpenSpec · Propose</a> · <a href="./figures/spec/OPENSPEC-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<p class="delivery-take">先用 <code>openspec init</code> 选宿主。若选 Codex，发起提案用 <code>$openspec-propose</code>。</p>
 <table class="delivery-table">
 <colgroup><col style="width:35%"><col style="width:30%"><col style="width:35%"></colgroup>
 <thead><tr><th scope="col">Claude Code 中的 Skill</th><th scope="col">操作</th><th scope="col">继续前核对</th></tr></thead>
 <tbody>
 <tr><th scope="row"><code>/openspec-explore</code></th><td>查现行规格和代码</td><td>明确这次哪些行为保持不变</td></tr>
 <tr><th scope="row"><code>/openspec-propose</code></th><td>生成图中的变更目录</td><td>逐项审新增、修改和删除的要求</td></tr>
+<tr><th scope="row"><code>/openspec-update-change</code></th><td>需要时修订提案与计划</td><td>逐份确认文档差异，尚未改代码</td></tr>
 <tr><th scope="row"><code>/openspec-apply-change</code></th><td>按任务实施并标记进度</td><td>把每项变更对应到实测结果</td></tr>
 </tbody>
 </table>
-<p class="delivery-take">用 <code>openspec init</code> 选宿主。Codex 提案用 <code>$openspec-propose</code>。Claude 修订用 <code>/openspec-update-change</code>。</p>
 </div>
 
 <!--
-图中 proposal 解释动机，specs 记录增量。实施后可用可选的 verify 流程核对计划。验收后再归档。确认增量同步到现行规格，跳过同步会让后续工作沿用旧要求。2.2 起更新技能后可用 /openspec 选择流程。
+图中 proposal 解释动机，specs 记录增量。若已启用 verify，实施后用它对照计划核查结果。验收后再归档。确认增量同步到现行规格，跳过同步会让后续工作沿用旧要求。2.2 起更新技能后可用 /openspec 选择流程。
 
 资料　[OpenSpec](https://openspec.dev/docs/quickstart) · [OpenSpec · 2.x](https://openspec.dev/docs/upgrade-to-2) · [OpenSpec · Skills](https://openspec.dev/docs/skills) · [OpenSpec · 2.2](https://github.com/Fission-AI/OpenSpec/blob/main/CHANGELOG.md#220) · [OpenSpec · 可选流程](https://openspec.dev/docs/profiles)
 -->
@@ -564,7 +567,7 @@ title: "Superpowers 怎样把设计交给实现者"
 </div>
 
 <!--
-分出对话不会隔离文件。在独立工作区先查基线。任务可独立核验时，可按计划连续执行，也可逐项委派并复查，最后审完整分支。交接前重跑检查，核对版本、退出码和完整输出。授权后再处置分支。
+若难点是把设计交给不同的实现者，来看 Superpowers 怎样写计划。分出对话不会隔离文件。任务能独立验收时，可连续执行或逐项委派复查。最后审完整分支，重跑检查，核对版本、退出码和完整输出。授权后再处置分支。
 
 资料　[writing-plans](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md) · [brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md) · [using-git-worktrees](https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/SKILL.md) · [Superpowers](https://github.com/obra/superpowers) · [executing-plans](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) · [subagent-driven-development](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) · [test-driven-development](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md) · [verification-before-completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md) · [finishing-a-development-branch](https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md)
 -->
@@ -591,7 +594,7 @@ title: "BMad 什么时候需要多角色协作？"
 <!--
 先用 bmad setup 配置模块。每张工单都要能追到需求、架构决定和验收条件。推送与开 PR 另需授权。第四课第 31 页再讲 BMad Loop 如何接续工单。无论选哪种工作流，交付候选都要复核。
 
-资料　[BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) · [BMad · 工作流](https://docs.bmad-method.org/start/how-bmad-works/) · [BMad · 安装](https://docs.bmad-method.org/start/install-bmad/) · [BMad · 角色与技能](https://docs.bmad-method.org/reference/skills-and-agents/) · [bmad-build](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build/SKILL.md) · [bmad-build-auto](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build-auto/SKILL.md) · [BMad · 构建与提交](https://docs.bmad-method.org/build/build-a-change/)
+资料　[BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) · [BMad · 工作流](https://docs.bmad-method.org/start/how-bmad-works/) · [BMad · 安装](https://docs.bmad-method.org/start/install-bmad/) · [BMad · 角色与技能](https://docs.bmad-method.org/reference/skills-and-agents/) · [bmad-build](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build/SKILL.md) · [BMad · 构建与提交](https://docs.bmad-method.org/build/build-a-change/)
 -->
 
 ---
@@ -641,17 +644,17 @@ title: "发起 PR 前，先查评审者究竟会看到什么"
 <tr><th scope="row">工作区</th><td><code>git status --short -uall</code><br><code>git diff</code> 与 <code>git diff --cached</code></td><td>漏掉新文件，或只查了未暂存部分</td></tr>
 <tr><th scope="row">分支已提交的改动</th><td><code>git diff &lt;base&gt;...HEAD</code></td><td>核对目标分支和共同祖先，排除无关改动</td></tr>
 <tr><th scope="row">自检结果</th><td>按仓库说明运行测试、构建和 lint</td><td>确认检查实际执行，标出跳过项和失败项</td></tr>
-<tr><th scope="row">独立复核</th><td>独立评审者根据规格和差异寻找反例</td><td>换人复跑触发命令。只报告能验证的问题，附位置、命令和输出</td></tr>
+<tr><th scope="row">送审范围</th><td>把待审差异与实际跑过检查的版本对照</td><td>测试依赖未提交的文件，评审者拿到提交却无法复跑</td></tr>
 </tbody>
 </table>
 <p class="delivery-take">把 <code>&lt;base&gt;</code> 换成已更新的目标分支引用。三点比较只包含从共同祖先到 HEAD 的已提交差异。</p>
-<div class="delivery-credit">资料　<a href="https://git-scm.com/docs/git-status" target="_blank" rel="noopener">git status</a> · <a href="https://git-scm.com/docs/git-diff" target="_blank" rel="noopener">git diff</a> · <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md" target="_blank" rel="noopener">interrogate</a> · <a href="https://claude.dev/blog/solving-code-review-at-anthropic/#1-the-work-is-verified-before-anyone-else-looks" target="_blank" rel="noopener">Anthropic · 提交前验证</a></div>
+<div class="delivery-credit">资料　<a href="https://git-scm.com/docs/git-status" target="_blank" rel="noopener">git status</a> · <a href="https://git-scm.com/docs/git-diff" target="_blank" rel="noopener">git diff</a> · <a href="https://claude.dev/blog/solving-code-review-at-anthropic/#1-the-work-is-verified-before-anyone-else-looks" target="_blank" rel="noopener">Anthropic · 提交前验证</a></div>
 </div>
 
 <!--
 独立审查前给出基线、目标、验收条件和复跑入口。Matt 的两路评审分别查规范与行为。BMad 深查分为独立找错、边界、验证缺口和意图四路。只需报告时选 no-code。权限允许修改时也要记录新候选。
 
-资料　[git status](https://git-scm.com/docs/git-status) · [git diff](https://git-scm.com/docs/git-diff) · [interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) · [Anthropic · 提交前验证](https://claude.dev/blog/solving-code-review-at-anthropic/#1-the-work-is-verified-before-anyone-else-looks) · [code-review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) · [Claude Code](https://code.claude.com/docs/en/commands) · [diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) · [retro](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) · [BMad · 代码评审](https://docs.bmad-method.org/build/review-a-change/) · [bmad-code-review](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-code-review/SKILL.md) · [bmad-retrospective](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-retrospective/SKILL.md)
+资料　[git status](https://git-scm.com/docs/git-status) · [git diff](https://git-scm.com/docs/git-diff) · [Anthropic · 提交前验证](https://claude.dev/blog/solving-code-review-at-anthropic/#1-the-work-is-verified-before-anyone-else-looks) · [code-review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) · [BMad · 代码评审](https://docs.bmad-method.org/build/review-a-change/) · [bmad-code-review](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-code-review/SKILL.md)
 -->
 
 ---
@@ -671,11 +674,11 @@ title: "用运行轨迹核对反例"
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/playwright-failed-test.png" alt="左侧选中出错的点击操作，中央显示当时页面，底部列出定位器错误及匹配的元素。" /><figcaption>原图 · <a href="https://playwright.dev/docs/trace-viewer-intro#viewing-the-trace" target="_blank" rel="noopener">Playwright · Trace Viewer</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
 <aside><p><b>先看左侧失败动作</b>底部报错显示定位器匹配了 5 个元素，点击失败。对照中间快照核对目标。</p><ProjectionDetail source="/figures/spec/playwright-failed-test.png" :region="[116, 902, 756, 151]" alt="左侧红色 Click 对应出错的定位操作" /><ProjectionDetail source="/figures/spec/playwright-failed-test.png" :region="[2366, 1791, 614, 50]" alt="定位器匹配了五个元素" />
-<p><b>查看失败时的现场</b><code>npx playwright show-trace</code> 打开记录，核对失败前实际发出的请求。</p></aside>
+<p><b>先另存旧轨迹，再录制新轨迹</b><code>npx playwright show-trace</code> 打开查看器。载入新轨迹，核对失败前的请求。</p></aside>
 </div>
 
 <!--
-核验者按同一预期、环境和候选复跑。每轮测试会清空输出目录，先另存旧轨迹，再用 npx playwright test --trace on 录制。打开 trace.zip，查清是测试脚本、环境还是产品出了问题。
+若评审者报告浏览器测试失败，先另存旧轨迹，因为每轮测试都会清空输出目录。核验者用 npx playwright test --trace on 复跑同一候选。保持环境和预期一致，对照两次的 trace.zip，区分脚本、环境和产品问题。
 
 资料　[Playwright · CLI](https://playwright.dev/docs/test-cli) · [Playwright · Trace Viewer](https://playwright.dev/docs/trace-viewer) · [Playwright · 输出目录](https://playwright.dev/docs/api/class-testconfig#test-config-output-dir)
 -->
@@ -766,11 +769,11 @@ title: "评审轮次减少，漏掉的问题有没有增加？"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/spec/code-review-convergence.png" alt="灰色为调整前，橙色为调整后。一轮通过从 65% 到 78%，至少五轮从 8.9% 到 1.5%，平均轮数从 2.08 到 1.32。" /><figcaption><a href="https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better" target="_blank" rel="noopener">原图截图 · Anthropic · 评审改进</a></figcaption></figure>
-<aside><p><b>先对照灰色和橙色</b>一轮通过从 65% 升至 78%。至少五轮从 8.9% 降至 1.5%。平均轮数降至 1.32。</p><p><b>再查图外的结果</b>同时追踪回退、事故和误报。只看轮次，无法判断评审质量是否提高。</p></aside>
+<aside><p><b>先对照灰色和橙色</b>一轮通过从 65% 升至 78%。至少五轮从 8.9% 降至 1.5%。平均轮数从 2.08 降至 1.32。</p><p><b>再查图外的结果</b>同时追踪回退、事故和误报。只看轮次，无法判断评审质量是否提高。</p></aside>
 </div>
 
 <!--
-图中是 Claude Code 团队调整评审方式前后的对比。平均值从 2.08 变为 1.32，仍要单看多轮返工的比例。项目规模、改动类型和风险分布也会影响结果。接着用已知事故检查评审究竟漏了什么。
+图中是 Claude Code 团队调整评审方式前后的对比。平均值会掩盖少数需要反复返工的改动。比较前还要核对项目规模、改动类型和风险分布。接着用已知事故检查评审究竟漏了什么。
 
 资料　[Anthropic · 评审改进](https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better)
 -->
@@ -795,9 +798,9 @@ title: "把线上漏检变成评审者的回归检查"
 </div>
 
 <!--
-产品回归测试检查修复后的行为。评审评测则重放引入问题的差异，隐藏事后答案，看评审者能否识别缺陷。原文用每日评测比较变化。即使能检出历史缺陷，当前候选与其他改动合在一起会怎样，仍要实际验证。
+产品回归测试复验修复后的行为。若同时改了 Agent 配置，另用代表性任务比较新旧配置。评测评审者时，重放引入问题的差异，隐藏事后答案，看它能否识别缺陷。回到当前 PR，哪些必需检查通过了？它们实际检查了哪个版本？
 
-资料　[Anthropic · 评审改进](https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better)
+资料　[Anthropic · 评审改进](https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better) · [Anthropic · 产品检查与配置评测](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s4)
 -->
 
 ---
@@ -825,12 +828,12 @@ title: "在 GitHub 上核对 PR 的版本和必需检查"
 <tr><th scope="row"><code>gh run view &lt;run-id&gt; --log-failed</code></th><td>查失败步骤，改用 <code>--log</code> 核对实际检出的提交</td></tr>
 </tbody>
 </table>
-<p class="delivery-take">合入队列生成新的组合提交时，另查该提交的检查结果。原 PR 的绿色状态只覆盖原受检对象。</p>
+<p class="delivery-take">工作流可能检出临时合并提交。检查通过时，先确认通过的是哪个版本。</p>
 <div class="delivery-credit">资料　<a href="https://cli.github.com/manual/gh_pr_view" target="_blank" rel="noopener">gh pr view</a> · <a href="https://cli.github.com/manual/gh_pr_checks" target="_blank" rel="noopener">gh pr checks</a> · <a href="https://cli.github.com/manual/gh_run_view" target="_blank" rel="noopener">gh run view</a></div>
 </div>
 
 <!--
-先登录 GitHub CLI。评审状态为空或没有必需项时，回查仓库规则。从 Actions 链接中取 runs 后的运行 ID。工作流可能检出临时合并提交，按完整日志确认。目标或来源更新后重新核对。
+先登录 GitHub CLI。评审状态为空或没有必需项时，回查仓库规则。从 Actions 链接中取 runs 后的运行 ID。目标或来源更新后重新核对。
 
 资料　[gh pr view](https://cli.github.com/manual/gh_pr_view) · [gh pr checks](https://cli.github.com/manual/gh_pr_checks) · [gh run view](https://cli.github.com/manual/gh_run_view) · [GitHub Actions · pull_request](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)
 -->
@@ -851,11 +854,11 @@ title: "谁来批准这次合入"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/code-review-life-of-a-change.png" alt="Claude Code 团队的变更从提交前自检经过必需检查、评审、人工审批和合入队列，到灰度发布和回退。" /><figcaption><a href="https://claude.dev/blog/solving-code-review-at-anthropic/#the-life-of-a-change" target="_blank" rel="noopener">原图截图 · Anthropic · 变更全程</a></figcaption></figure>
-<aside><p><b>找到橙色菱形</b>Claude Code 团队对可信作者的改动按风险分档。低、中、高风险分别需 0、1、2 人审批。</p><ProjectionDetail source="/figures/spec/code-review-life-of-a-change.png" :region="[0, 697, 537, 84]" alt="橙色菱形标注按风险审批" /><p><b>再看合入队列</b>敏感路径会提高门槛，Agent 不计入人数。获批后仍要复验组合版本。</p></aside>
+<aside><p><b>找到橙色菱形</b>Claude Code 团队对可信作者的改动按风险分档。低、中、高风险分别需 0、1、2 人审批。</p><ProjectionDetail source="/figures/spec/code-review-life-of-a-change.png" :region="[0, 697, 537, 84]" alt="橙色菱形标注按风险审批" /><p><b>再看合入队列</b>敏感路径另有最低审批人数，Agent 不计入。获批后仍要复验组合版本。</p></aside>
 </div>
 
 <!--
-原图是这个仓库的策略。非可信作者需要他人批准，部分路径有最低审批要求。批准要对应受审提交，后续改动无法确认仍在授权内时就重新审批。项目可先从严格规则开始，再依据事故和回退记录调整。
+这是该仓库的策略。非可信作者需要他人批准。批准要对应受审提交，后续改动无法确认仍在授权内时就重新审批。项目可先从严格规则开始，再依据事故和回退记录调整。
 
 资料　[Anthropic · 变更全程](https://claude.dev/blog/solving-code-review-at-anthropic/#the-life-of-a-change) · [Anthropic · 按风险审批](https://claude.dev/blog/solving-code-review-at-anthropic/#5-human-approval-scaled-by-risk)
 -->
@@ -880,9 +883,9 @@ title: "候选组合变化后的证据"
 </div>
 
 <!--
-各分支单独通过，组合仍可能失败。移除前序改动后，重建候选并复跑必需检查。缺结果先补证，环境受阻先排障，行为偏离规格才返修。记录规格、受检提交和制品摘要。部署另查环境保护规则和目标授权。
+用 GitLab 的合入队列看组合风险。各分支单独通过，组合仍可能失败。移除前序改动后要重建后续候选。缺结果先补证，环境受阻先排障，行为偏离规格才返修。记录规格、受检提交和制品摘要。部署另查环境保护规则和目标授权。
 
-资料　[GitHub · 合入队列](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) · [Anthropic · 产品检查与配置评测](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s4)
+资料　[GitHub · 合入队列](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)
 -->
 
 ---
@@ -902,20 +905,21 @@ title: "在 Kubernetes 上核对实际运行的版本"
 <div class="delivery-page concise spec-ops">
 <table class="delivery-table">
 <colgroup><col style="width:70%"><col style="width:30%"></colgroup>
-<thead><tr><th scope="col">在已授权的环境中只读核验</th><th scope="col">对照发布记录</th></tr></thead>
+<thead><tr><th scope="col">在已授权环境中只读核验，用实际值替换尖括号占位符</th><th scope="col">对照发布记录</th></tr></thead>
 <tbody>
-<tr><th scope="row"><code>kubectl config current-context</code></th><td>读出上下文名称，另查集群地址和命名空间</td></tr>
-<tr><th scope="row"><code>kubectl rollout status deployment/&lt;name&gt; -n &lt;ns&gt; --revision=&lt;n&gt;</code></th><td>跟踪指定修订。若已被替代，停下核对最新发布决定</td></tr>
-<tr><th scope="row"><code>kubectl get rs,pods -n &lt;ns&gt; -l '&lt;selector&gt;' -o yaml</code></th><td>按修订号定位副本集，再查 Pod 归属</td></tr>
-<tr><th scope="row"><code>kubectl get pod &lt;pod&gt; -n &lt;ns&gt; -o yaml</code></th><td>逐容器核对状态里的 <code>imageID</code> 和制品记录</td></tr>
+<tr><th scope="row"><code>kubectl config current-context</code></th><td>查上下文，另核对集群与命名空间</td></tr>
+<tr><th scope="row"><code>kubectl get deployment/&lt;name&gt; -n &lt;ns&gt; -o yaml</code></th><td>查 UID、修订号和选择器</td></tr>
+<tr><th scope="row"><code>kubectl rollout status deployment/&lt;name&gt; -n &lt;ns&gt; --revision=&lt;n&gt;</code></th><td>跟踪获批修订，被替代就暂停核对</td></tr>
+<tr><th scope="row"><code>kubectl get rs,pods -n &lt;ns&gt; -l '&lt;selector&gt;' -o yaml</code></th><td>查副本集修订和 Pod 归属</td></tr>
+<tr><th scope="row"><code>kubectl get pod &lt;pod&gt; -n &lt;ns&gt; -o yaml</code></th><td>逐容器对照 <code>imageID</code> 与制品记录</td></tr>
 </tbody>
 </table>
-<p class="delivery-take">用实际值替换尖括号占位符。副本就绪、制品核对无误后，从实际入口做冒烟检查，失败就暂停放量。</p>
+<p class="delivery-take">副本就绪、制品相符后，从实际入口做冒烟检查。失败就暂停，通过仅说明基本可用，获准后才开放首批。</p>
 <div class="delivery-credit">资料　<a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_current-context/" target="_blank" rel="noopener">kubectl config current-context</a> · <a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/" target="_blank" rel="noopener">kubectl rollout status</a> · <a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/" target="_blank" rel="noopener">kubectl get</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">Deployment</a></div>
 </div>
 
 <!--
-用 kubectl config view --minify 核对集群。查 Deployment 的 UID、修订注解和选择器。指定获批修订号，0 代表最新修订。沿两级 ownerReferences 核对归属，多平台镜像再查平台摘要。无法对应就暂停开放。
+用 kubectl config view --minify 核对集群。用修订注解确认获批版本，填 0 会跟踪最新修订。沿 ownerReferences 核对 Pod 到副本集、再到 Deployment 的 UID。多平台镜像再查平台摘要。无法对应就暂停开放。
 
 资料　[kubectl config current-context](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_current-context/) · [kubectl rollout status](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/) · [kubectl get](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [kubectl config view](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_view/) · [标签选择器](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [对象归属](https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/)
 -->
@@ -941,7 +945,7 @@ title: "灰度与对照决定放量范围"
 </div>
 
 <!--
-按同一窗口和口径分别核对流量构成、分母和错误率。分母为零时错误率不可估计。停止条件各自独立判断，无需等待放量所需的信息量。证据不足不放量，仍满足观察条件才继续观察。登记窗口、分母、决定、批准人和恢复记录。
+按同一窗口和口径核对流量构成、分母和错误率。分母为零时错误率不可估计。停止条件单独判断，无需等到放量样本充足。证据不足时，仍符合观察条件才继续观察。暂停放量、回退制品、处置已写入的数据分别核对授权。记录窗口、分母、决定、批准人和恢复情况。
 -->
 
 ---
@@ -965,9 +969,9 @@ title: "关联同一次操作的证据"
 </div>
 
 <!--
-达到停止条件先按授权控制影响。记录异常版本、窗口和影响范围，提出可反驳的假设。只读调查也有授权范围和时间预算。按业务标识关联追踪，核对请求与最终状态。能稳定复现时再按提交二分。
+达到停止条件先按授权控制影响。记录异常版本、窗口和影响范围，提出可反驳的假设。只读调查也有授权范围和时间预算。核对请求和目标端的最终状态。能稳定复现时再按提交二分。
 
-资料　[Claude Code](https://code.claude.com/docs/en/commands) · [Spec Kit](https://github.github.com/spec-kit/) · [Spec Kit · Agentic SDD](https://github.github.com/spec-kit/reference/agentic-sdd.html) · [Spec Kit · Claude Code](https://github.github.com/spec-kit/integrations/claude.html)
+资料　[Google Cloud · Trace Explorer](https://docs.cloud.google.com/trace/docs/finding-traces#explore) · [OpenTelemetry · 追踪瀑布图](https://opentelemetry.io/docs/concepts/observability-primer/)
 -->
 
 ---
@@ -989,18 +993,18 @@ title: "用可重复的检查定位首次异常提交"
 <colgroup><col style="width:23%"><col style="width:41%"><col style="width:36%"></colgroup>
 <thead><tr><th scope="col">调查阶段</th><th scope="col">已知一个正常版本和一个异常版本</th><th scope="col">何时继续</th></tr></thead>
 <tbody>
-<tr><th scope="row">固定复现条件</th><td>调用 Matt Pocock 的 <code>diagnosing-bugs</code>，记录版本、输入和失败信号</td><td>同一入口在两端稳定得到相反结果</td></tr>
+<tr><th scope="row">固定复现条件</th><td>调用 Matt Pocock 的 <code>diagnosing-bugs</code>，记录版本、输入和失败信号</td><td>先用同一脚本试跑两端，正常版本稳定返回 0，异常版本稳定返回 1</td></tr>
 <tr><th scope="row">在干净工作区二分</th><td><code>git bisect start &lt;bad&gt; &lt;good&gt;</code></td><td>先填异常提交，再填正常提交</td></tr>
-<tr><th scope="row">逐次判定</th><td><code>git bisect run &lt;script&gt;</code></td><td>约定脚本正常返回 0，异常返回 1，不可测返回 125 跳过</td></tr>
+<tr><th scope="row">逐次判定</th><td><code>git bisect run &lt;script&gt;</code></td><td>当前修订不可测时返回 125 跳过。脚本自身出错则返回 128 中止</td></tr>
 <tr><th scope="row">核实并退出</th><td>记录候选提交，<code>git bisect reset</code></td><td>复核候选和相邻版本，确认触发机制并补回归检查</td></tr>
 </tbody>
 </table>
-<p class="delivery-take">只有能稳定区分好坏、区间内变化方向明确时才做二分。遇到随机失败，先稳定复现条件。</p>
+<p class="delivery-take">二分要求区间内的变化方向明确。若同一版本时好时坏，先查复现条件。</p>
 <div class="delivery-credit">资料　<a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md" target="_blank" rel="noopener">diagnosing-bugs</a> · <a href="https://git-scm.com/docs/git-bisect" target="_blank" rel="noopener">git bisect</a></div>
 </div>
 
 <!--
-可执行脚本放在工作区外，先在好坏两端试跑。仅当前修订不可测时返回 125。命令缺失或权限不足时，让脚本返回 128 中止自动二分，直接传回 127 或 126 可能把脚本故障算作产品回归。跳过临界提交可能只得到候选集合。
+试跑前把可执行脚本放到工作区外。跳过临界提交可能只得到候选集合。命令缺失或权限不足属于脚本故障，直接传回 127 或 126 可能被误判为产品回归，应由脚本改为返回 128。
 
 资料　[diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) · [git bisect](https://git-scm.com/docs/git-bisect)
 -->
@@ -1025,7 +1029,7 @@ title: "调查结论的分流"
 </div>
 
 <!--
-实现偏差按规格修复，环境偏差校正配置，漏检交给 Harness 维护者。修复和补查可以并行，分别登记决定人、复验对象与关闭依据。若规格责任人修订了条款，之前的验收结论还适用吗？
+线上止损不必等二分查出具体提交。调查后，实现偏差按规格修复，环境偏差校正配置，漏检交给 Harness 维护者。修复和补查可以并行，分别登记决定人、复验对象与关闭依据。若规格修订，之前的验收结论还适用吗？
 -->
 
 ---
@@ -1048,7 +1052,7 @@ title: "规格变化后复核哪些证据"
 </div>
 
 <!--
-条款变化时，追查关联计划、受检候选和发布记录。判断哪些结果仍有效，哪些必须重跑。再看改进前后的返工、交付时间、失败率和恢复时间。任务范围不同，不能只用往返次数评价质量。
+对照新旧条款和发布记录，判断哪些结果仍有效，哪些检查必须重跑。再看改进前后的返工、交付时间、失败率和恢复时间。任务范围不同，不能只用往返次数评价质量。
 
 资料　[Anthropic · 跨阶段产物](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
 -->
@@ -1116,5 +1120,5 @@ title: "上线后的实际行为符合规格吗？"
 <div class="recap-links">回看本课　<Link :to="31">候选组合（第 31 页）</Link>　·　<Link :to="32">运行版本（第 32 页）</Link>　·　<Link :to="33">灰度对照（第 33 页）</Link>　·　<Link :to="36">异常分流（第 36 页）</Link></div>
 
 <!--
-从受检提交追到实际制品，按同一条验收条件查线上结果。观察不足就维持当前范围，触发停止条件先控制影响。行为符合规格但目标未达，回查意图。第四课接着问，换人或换会话后，怎样判断工单里哪次结果仍然有效？
+审批针对受审改动，合入队列还要验证新组合。从受检提交追到实际制品，按原验收条件查线上结果。触发停止条件先控制影响，样本不足不放量。行为达标但目标未达，回查意图。第四课接着问，换人或换会话后，工单上哪次结果仍然有效？
 -->

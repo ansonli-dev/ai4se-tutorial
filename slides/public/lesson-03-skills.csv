@@ -69,10 +69,10 @@
 构建,实施与测试,外装,Spec Kit,Skill,/speckit-converge,追加尚未完成的工作,复核新增任务与原规格的关系,https://github.github.com/spec-kit/reference/agentic-sdd.html
 构建,实施与测试,外装,OpenSpec,Skill,/openspec-apply-change,实施增量并记录进度,逐项留实测结果,https://openspec.dev/docs/skills
 构建,实施与测试,外装,BMad Method,Skill,bmad-qa-generate-e2e-tests,为已有行为补充验证,复查 API 或端到端断言,https://docs.bmad-method.org/reference/skills-and-agents/
-构建,并行与隔离,内置,Claude Code,命令,/tasks,管理后台任务,确认任务归属、依赖和写入范围,https://code.claude.com/docs/en/commands
-构建,并行与隔离,内置,Codex CLI,命令,/agents,切换目标会话,确认任务归属、依赖和写入范围,https://developers.openai.com/codex/cli/slash-commands/
-构建,并行与隔离,内置,Codex CLI,命令,/subagents,查看子线程,确认任务归属、依赖和写入范围,https://developers.openai.com/codex/cli/slash-commands/
-构建,并行与隔离,内置,Oh My Pi,命令,/jobs,查看后台工作,确认任务归属、依赖和写入范围,https://omp.sh/docs/slash
+构建,并行与隔离,内置,Claude Code,命令,/tasks,管理后台任务,调整后台任务前，先查归属和下游依赖,https://code.claude.com/docs/en/commands
+构建,并行与隔离,内置,Codex CLI,命令,/agents,切换目标会话,切换后核对目标工单与可写范围,https://developers.openai.com/codex/cli/slash-commands/
+构建,并行与隔离,内置,Codex CLI,命令,/subagents,查看子线程,对照各线程分工，检查是否改动同一文件,https://developers.openai.com/codex/cli/slash-commands/
+构建,并行与隔离,内置,Oh My Pi,命令,/jobs,查看后台工作,汇总前查哪些任务仍在运行或缺少结果,https://omp.sh/docs/slash
 构建,并行与隔离,内置,Claude Code,Skill,/batch,将同类改动分到不同工作区,批准拆分后可修改、测试和开 PR,https://code.claude.com/docs/en/commands
 构建,并行与隔离,外装,Matt Pocock,Skill,implement-spec,按整份规格的任务图分派,会创建 PR、合并或更新工单，先核对权限,https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md
 构建,并行与隔离,外装,pstack,Skill,/arena,比较同一个问题的多种解法,先固定共同的评判标准,https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md
@@ -111,16 +111,16 @@
 维护,复现故障,内置,Claude Code,Skill,/debug,读取会话调试日志,排查宿主自身，临时记录从开启时开始,https://code.claude.com/docs/en/skills#bundled-skills
 维护,复现故障,外装,Matt Pocock,Skill,diagnosing-bugs,稳定复现并缩小故障范围,先保留原入口、输入和失败信号,https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md
 维护,复现故障,外装,pstack,操作手册,bug-fix,按复现、定位、修复和复测排障,先排除不同解释，再写回归检查,https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md
-维护,交接与恢复,内置,Claude Code,命令,/context,查上下文占用,接手后复核授权、当前提交和原始记录,https://code.claude.com/docs/en/commands
-维护,交接与恢复,内置,Claude Code,命令,/compact,压缩会话内容,接手后复核授权、当前提交和原始记录,https://code.claude.com/docs/en/commands
-维护,交接与恢复,内置,Codex CLI,命令,/compact,压缩会话内容,接手后复核授权、当前提交和原始记录,https://developers.openai.com/codex/cli/slash-commands/
-维护,交接与恢复,内置,Claude Code,命令,/resume,恢复对话,接手后复核授权、当前提交和原始记录,https://code.claude.com/docs/en/commands
-维护,交接与恢复,内置,Codex CLI,命令,/resume,恢复对话,接手后复核授权、当前提交和原始记录,https://developers.openai.com/codex/cli/slash-commands/
-维护,交接与恢复,内置,OpenCode,命令,/sessions,选择会话,接手后复核授权、当前提交和原始记录,https://opencode.ai/docs/cli/tui
-维护,交接与恢复,内置,OpenCode,命令,/new,新建会话,接手后复核授权、当前提交和原始记录,https://opencode.ai/docs/cli/tui
-维护,交接与恢复,内置,Oh My Pi,命令,/tree,切换会话分支,接手后复核授权、当前提交和原始记录,https://omp.sh/docs/slash
-维护,交接与恢复,内置,Oh My Pi,命令,/fork,复制会话,接手后复核授权、当前提交和原始记录,https://omp.sh/docs/slash
-维护,交接与恢复,内置,Oh My Pi,命令,/handoff,生成交接摘要并压缩,接手后复核授权、当前提交和原始记录,https://omp.sh/docs/slash
+维护,交接与恢复,内置,Claude Code,命令,/context,查上下文占用,按剩余空间决定是否分批读取资料,https://code.claude.com/docs/en/commands
+维护,交接与恢复,内置,Claude Code,命令,/compact,压缩会话内容,另存原始输出，压缩后核对未决项,https://code.claude.com/docs/en/commands
+维护,交接与恢复,内置,Codex CLI,命令,/compact,压缩会话内容,另存原始输出，压缩后核对未决项,https://developers.openai.com/codex/cli/slash-commands/
+维护,交接与恢复,内置,Claude Code,命令,/resume,恢复对话,按当前提交和授权复核上次结论,https://code.claude.com/docs/en/commands
+维护,交接与恢复,内置,Codex CLI,命令,/resume,恢复对话,按当前提交和授权复核上次结论,https://developers.openai.com/codex/cli/slash-commands/
+维护,交接与恢复,内置,OpenCode,命令,/sessions,选择会话,用工单标识和工作目录核对目标会话,https://opencode.ai/docs/cli/tui
+维护,交接与恢复,内置,OpenCode,命令,/new,新建会话,重新提供有效规格、当前提交和授权范围,https://opencode.ai/docs/cli/tui
+维护,交接与恢复,内置,Oh My Pi,命令,/tree,切换会话分支,切换后核对哪些决定仍适用于当前代码,https://omp.sh/docs/slash
+维护,交接与恢复,内置,Oh My Pi,命令,/fork,复制会话,并行修改前另查工作区是否隔离,https://omp.sh/docs/slash
+维护,交接与恢复,内置,Oh My Pi,命令,/handoff,生成交接摘要并压缩,按原始记录复核摘要，标出待办与授权边界,https://omp.sh/docs/slash
 维护,更新规格,外装,OpenSpec,Skill,/openspec-sync-specs,将增量同步到现行规格,变更仍在进行中时可只同步,https://openspec.dev/docs/skills
 维护,更新规格,外装,OpenSpec,Skill,/openspec-archive-change,归档已验收的变更,确认是否同步，核对现行规格和归档差异,https://github.com/Fission-AI/OpenSpec/blob/main/skills/openspec-archive-change/SKILL.md
 维护,复盘与改进,内置,Codex CLI,Skill,$skill-creator,创建或更新技能,先确定失败标准和复测范围,https://developers.openai.com/codex/skills/

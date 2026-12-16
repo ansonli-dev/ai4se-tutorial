@@ -30,11 +30,11 @@ const paths: Record<typeof props.path, Route> = {
       { action: '修复后复验', icon: 'i-ph-play-circle', evidence: '新提交与复测结果', check: '原反例还成立吗？有回归吗？' },
     ],
     retry: '偏差仍能复现，带着失败记录退回实现，修复后重审改动',
-    proceed: '必需检查通过、阻塞项逐一关闭后，把受检提交和复测结果交给审批人。',
+    proceed: '当前提交通过必需检查、阻塞项逐一关闭后，把提交标识和复测结果交给审批人。',
   },
   release: {
     steps: [
-      { action: '核准合入', icon: 'i-ph-git-pull-request', evidence: '候选组合与审批记录', check: '检查和批准针对同一版本吗？' },
+      { action: '核对合入条件', icon: 'i-ph-git-pull-request', evidence: '审批记录与组合检查结果', check: '新组合通过必需检查了吗？' },
       { action: '按授权部署', icon: 'i-ph-cloud-arrow-up', evidence: '制品摘要与运行版本', check: '实际运行的是获批制品吗？' },
       { action: '核验线上行为', icon: 'i-ph-checks', evidence: '验收条件与线上记录', check: '实际结果符合预期吗？' },
       { action: '决定放量范围', icon: 'i-ph-chart-line-up', evidence: '灰度组与对照组的指标', check: '两组可比吗？样本够吗？' },

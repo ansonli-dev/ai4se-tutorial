@@ -10,16 +10,16 @@
 | 02 | P1 | 分别查模型提请、授权执行和宿主选入的记录。 | [01·22](../slides/lesson-01.md#L498)、[01·31](../slides/lesson-01.md#L724)、[04·03](../slides/lesson-04.md#L54)、[04·04](../slides/lesson-04.md#L77) |
 | 03 | P1 | 两课共用沙箱部署图，图中明确网关在外部持有凭证。 | [01·37](../slides/lesson-01.md#L866)、[02·52](../slides/lesson-02.md#L1231) |
 | 04 | P2 | 明确直接允许、另行审批与拒绝的边界。 | [01·39](../slides/lesson-01.md#L915)、[02·37](../slides/lesson-02.md#L868) |
-| 05 | P2 | 提交标识追源码，制品摘要追部署内容。 | [02·13](../slides/lesson-02.md#L292)、[02·15](../slides/lesson-02.md#L342)、[03·32](../slides/lesson-03.md#L888)、[04·36](../slides/lesson-04.md#L826) |
+| 05 | P2 | 提交标识追源码，制品摘要追部署内容。 | [02·13](../slides/lesson-02.md#L292)、[02·15](../slides/lesson-02.md#L342)、[03·32](../slides/lesson-03.md#L891)、[04·36](../slides/lesson-04.md#L826) |
 | 06 | P2 | 先说明 C4 四层包含关系，再按问题选择视图。 | [02·21](../slides/lesson-02.md#L485)、[02·22](../slides/lesson-02.md#L510) |
-| 07 | P2 | 补齐有效分母、零预算、观察窗口与可比性条件。 | [02·32](../slides/lesson-02.md#L748)、[02·33](../slides/lesson-02.md#L773)、[02·34](../slides/lesson-02.md#L798)、[03·33](../slides/lesson-03.md#L923) |
+| 07 | P2 | 补齐有效分母、零预算、观察窗口与可比性条件。 | [02·32](../slides/lesson-02.md#L748)、[02·33](../slides/lesson-02.md#L773)、[02·34](../slides/lesson-02.md#L798)、[03·33](../slides/lesson-03.md#L927) |
 | 08 | P2 | 先讲两组设计、计数与验收，再解释成本和归因。 | [02·46](../slides/lesson-02.md#L1086)、[02·54](../slides/lesson-02.md#L1279)、[02·60](../slides/lesson-02.md#L1420) |
 | 09 | P2 | 事前约定目标与约束，未交付尝试保留在分母与成本中。 | [02·60](../slides/lesson-02.md#L1420)、[02·61](../slides/lesson-02.md#L1445)、[02·62](../slides/lesson-02.md#L1470)、[05·42](../slides/lesson-05.md#L1012) |
 | 10 | P1 | 先排查迟到生效，分开判断事件去重、目标端防重与授权。 | [01·35](../slides/lesson-01.md#L815)、[03·07](../slides/lesson-03.md#L144)、[04·25](../slides/lesson-04.md#L567)、[04·28](../slides/lesson-04.md#L636)、[05·34](../slides/lesson-05.md#L822) |
-| 11 | P1 | 缺证先查、阻塞先解除，确认偏差再返修。 | [02·41](../slides/lesson-02.md#L968)、[02·42](../slides/lesson-02.md#L991)、[02·43](../slides/lesson-02.md#L1016)、[02·51](../slides/lesson-02.md#L1206)、[03·31](../slides/lesson-03.md#L863)、[04·08](../slides/lesson-04.md#L169)、[04·10](../slides/lesson-04.md#L215)、[05·39](../slides/lesson-05.md#L943)、[05·41](../slides/lesson-05.md#L989) |
-| 12 | P2 | 先核制品身份，冒烟检查只确认基本可用性。 | [03·32](../slides/lesson-03.md#L888) |
-| 13 | P1 | 先核已能判定的停止条件，再核扩大流量的证据。 | [03·33](../slides/lesson-03.md#L923) |
-| 14 | P1 | 改由规格责任人确认规则并更新版本，复查受影响证据。 | [03·36](../slides/lesson-03.md#L1008) |
+| 11 | P1 | 缺证先查、阻塞先解除，确认偏差再返修。 | [02·41](../slides/lesson-02.md#L968)、[02·42](../slides/lesson-02.md#L991)、[02·43](../slides/lesson-02.md#L1016)、[02·51](../slides/lesson-02.md#L1206)、[03·31](../slides/lesson-03.md#L866)、[04·08](../slides/lesson-04.md#L169)、[04·10](../slides/lesson-04.md#L215)、[05·39](../slides/lesson-05.md#L943)、[05·41](../slides/lesson-05.md#L989) |
+| 12 | P2 | 先核制品身份，冒烟检查只确认基本可用性。 | [03·32](../slides/lesson-03.md#L891) |
+| 13 | P1 | 先核已能判定的停止条件，再核扩大流量的证据。 | [03·33](../slides/lesson-03.md#L927) |
+| 14 | P1 | 改由规格责任人确认规则并更新版本，复查受影响证据。 | [03·36](../slides/lesson-03.md#L1012) |
 | 15 | P2 | 先讲工作项和尝试，再分开校验回执归属和写入权限。 | [04·15](../slides/lesson-04.md#L331)、[04·16](../slides/lesson-04.md#L354) |
 | 16 | P1 | 先匹配工作项，再判断能否恢复会话或另行派工。 | [04·24](../slides/lesson-04.md#L544)、[05·34](../slides/lesson-05.md#L822) |
 | 17 | P2 | 分别核算积压、窗口吞吐和逐项等待。 | [04·41](../slides/lesson-04.md#L942) |
@@ -28,8 +28,8 @@
 | 20 | P3 | 替代文本保留不同分支的评审回路与共同合入点。 | [05·40](../slides/lesson-05.md#L966) |
 | 21 | P3 | 按周说明合入占比、统计窗口和证据限制。 | [05·42](../slides/lesson-05.md#L1012) |
 | 22 | P3 | 单项委托的条件文字与页码均回指第 38 页。 | [05·43](../slides/lesson-05.md#L1035)、[05·38](../slides/lesson-05.md#L920) |
-| 23 | P1 | 优先使用原文配图，完整保留图中示例，把中文读图提示和课程补充放在图外。 | [01·12](../slides/lesson-01.md#L267)、[01·19](../slides/lesson-01.md#L430)、[01·20](../slides/lesson-01.md#L453)、[02·57](../slides/lesson-02.md#L1349)、[02·60](../slides/lesson-02.md#L1420)、[03·37](../slides/lesson-03.md#L1031)、[04·11](../slides/lesson-04.md#L238)、[04·24](../slides/lesson-04.md#L544)、[04·25](../slides/lesson-04.md#L567)、[04·26](../slides/lesson-04.md#L590)、[04·27](../slides/lesson-04.md#L613)、[05·13](../slides/lesson-05.md#L298)、[05·27](../slides/lesson-05.md#L634)、[05·39](../slides/lesson-05.md#L943) |
-| 24 | P2 | 合并重复讲解，核心判断和限定条件都在备注首屏。 | [01·12](../slides/lesson-01.md#L267)、[02·60](../slides/lesson-02.md#L1420)、[03·14](../slides/lesson-03.md#L341)、[04·23](../slides/lesson-04.md#L521)、[04·38](../slides/lesson-04.md#L872)、[05·19](../slides/lesson-05.md#L439)、[05·44](../slides/lesson-05.md#L1055) |
+| 23 | P1 | 优先使用原文配图，完整保留图中示例，把中文读图提示和课程补充放在图外。 | [01·12](../slides/lesson-01.md#L267)、[01·19](../slides/lesson-01.md#L430)、[01·20](../slides/lesson-01.md#L453)、[02·57](../slides/lesson-02.md#L1349)、[02·60](../slides/lesson-02.md#L1420)、[03·37](../slides/lesson-03.md#L1035)、[04·11](../slides/lesson-04.md#L238)、[04·24](../slides/lesson-04.md#L544)、[04·25](../slides/lesson-04.md#L567)、[04·26](../slides/lesson-04.md#L590)、[04·27](../slides/lesson-04.md#L613)、[05·13](../slides/lesson-05.md#L298)、[05·27](../slides/lesson-05.md#L634)、[05·39](../slides/lesson-05.md#L943) |
+| 24 | P2 | 合并重复讲解，核心判断和限定条件都在备注首屏。 | [01·12](../slides/lesson-01.md#L267)、[02·60](../slides/lesson-02.md#L1420)、[03·14](../slides/lesson-03.md#L343)、[04·23](../slides/lesson-04.md#L521)、[04·38](../slides/lesson-04.md#L872)、[05·19](../slides/lesson-05.md#L439)、[05·44](../slides/lesson-05.md#L1055) |
 | 25 | P3 | 六张对照表的 23 处引文均可按页回查，涉及 13 个网址。 | [05·19](../slides/lesson-05.md#L439)、[05·23](../slides/lesson-05.md#L534)、[05·25](../slides/lesson-05.md#L589)、[05·32](../slides/lesson-05.md#L767)、[05·35](../slides/lesson-05.md#L845)、[05·44](../slides/lesson-05.md#L1055) |
 
 ## 原图与读图提示复核
