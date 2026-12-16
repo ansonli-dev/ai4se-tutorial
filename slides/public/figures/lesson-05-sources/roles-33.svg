@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 608" width="824" height="608" role="img" aria-labelledby="roles-33-title roles-33-desc">
+  <title id="roles-33-title">从当前候选核对验收依据</title>
+  <desc id="roles-33-desc">验收人把工单中的完成条件与当前候选的差异、独立检查和原始报告核对，证据未齐时暂停放行。</desc>
+  <rect width="824" height="608" fill="#fff"/>
+  <defs>
+    <marker id="roles-33-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="roles-33-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <rect x="12" y="12" width="800" height="392" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M340 152H428" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-33-arrow-475569)"/>
+    <path d="M604 208V260" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-33-arrow-475569)"/>
+    <path d="M192 344V456" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#roles-33-arrow-7e22ce)"/>
+    <path d="M604 376V456" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#roles-33-arrow-7e22ce)"/>
+    <rect x="44" y="104" width="296" height="240" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="432" y="96" width="344" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="432" y="264" width="344" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="44" y="460" width="732" height="132" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="44" y="64" font-size="28" font-weight="600" fill="#111827" text-anchor="start">按工作项和提交标识关联</text>
+    <text x="192" y="216" font-size="28" font-weight="600" fill="#1d4ed8">工单</text>
+    <text x="192" y="256" font-size="24" font-weight="500" fill="#475569">目标与完成条件</text>
+    <text x="604" y="144" font-size="28" font-weight="600" fill="#111827">当前候选</text>
+    <text x="604" y="184" font-size="24" font-weight="500" fill="#475569">提交标识与差异</text>
+    <text x="604" y="312" font-size="28" font-weight="600" fill="#111827">独立检查</text>
+    <text x="604" y="352" font-size="24" font-weight="500" fill="#475569">受检标识与原始报告</text>
+    <text x="410" y="518" font-size="28" font-weight="600" fill="#7e22ce">获授权者核对完成条件与证据</text>
+    <text x="410" y="558" font-size="24" font-weight="500" fill="#475569">证据不齐或条件未满足，暂停放行</text>
+  </g>
+</svg>

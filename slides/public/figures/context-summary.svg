@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 432" width="620" height="432" role="img" aria-labelledby="context-summary-title context-summary-desc">
+  <title id="context-summary-title">摘要保留的内容</title>
+  <desc id="context-summary-desc">应用将早期消息提炼成摘要，放在近期消息之前，并保留原始记录供复核。</desc>
+  <rect width="620" height="432" fill="#fff"/>
+  <defs>
+    <marker id="context-summary-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M244 106H372" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#context-summary-arrow-7e22ce)"/>
+    <path d="M244 222H372" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#context-summary-arrow-7e22ce)"/>
+    <path d="M244 354H372" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#context-summary-arrow-7e22ce)"/>
+    <rect x="12" y="68" width="232" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="376" y="68" width="232" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="12" y="160" width="232" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="376" y="176" width="232" height="92" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+    <rect x="12" y="300" width="232" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="376" y="300" width="232" height="108" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="128" y="40" font-size="28" font-weight="600" fill="#475569">会话记录</text>
+    <text x="492" y="40" font-size="28" font-weight="600" fill="#7e22ce">本轮输入</text>
+    <text x="128" y="116" font-size="28" font-weight="600" fill="#111827">现行指令</text>
+    <text x="492" y="116" font-size="28" font-weight="600" fill="#111827">现行指令</text>
+    <text x="128" y="232" font-size="27" font-weight="600" fill="#475569">早期消息</text>
+    <text x="492" y="232" font-size="27" font-weight="600" fill="#7e22ce">内容摘要</text>
+    <text x="310" y="210" font-size="23" font-weight="500" fill="#7e22ce">提炼</text>
+    <text x="128" y="364" font-size="27" font-weight="600" fill="#111827">近期消息</text>
+    <text x="492" y="364" font-size="27" font-weight="600" fill="#7e22ce">近期消息</text>
+    <text x="310" y="340" font-size="23" font-weight="500" fill="#7e22ce">保序</text>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 504" width="864" height="504" role="img" aria-labelledby="roles-31-title roles-31-desc">
+  <title id="roles-31-title">逐轮协作中的决定与反馈</title>
+  <desc id="roles-31-desc">人明确本轮目标，执行方交回差异和检查结果，人据此调整下一轮要求、接手编辑或接受本轮修改。</desc>
+  <rect width="864" height="504" fill="#fff"/>
+  <defs>
+    <marker id="roles-31-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="roles-31-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+    <marker id="roles-31-arrow-1d4ed8" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#1d4ed8"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M320 92H488" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-31-arrow-475569)"/>
+    <path d="M670 164V284" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-31-arrow-475569)"/>
+    <path d="M492 372H324" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#roles-31-arrow-7e22ce)"/>
+    <path d="M168 288V168" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#roles-31-arrow-1d4ed8)"/>
+    <rect x="16" y="20" width="304" height="144" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="492" y="20" width="356" height="144" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="492" y="288" width="356" height="168" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="16" y="288" width="304" height="168" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="168" y="84" font-size="28" font-weight="600" fill="#1d4ed8">人确定方向</text>
+    <text x="168" y="124" font-size="24" font-weight="500" fill="#475569">明确本轮目标</text>
+    <text x="670" y="84" font-size="28" font-weight="600" fill="#111827">Agent 执行</text>
+    <text x="670" y="124" font-size="24" font-weight="500" fill="#475569">读写工作区并运行检查</text>
+    <text x="670" y="364" font-size="28" font-weight="600" fill="#111827">本轮反馈</text>
+    <text x="670" y="404" font-size="24" font-weight="500" fill="#475569">版本、差异与检查结果</text>
+    <text x="168" y="364" font-size="28" font-weight="600" fill="#7e22ce">人判断结果</text>
+    <text x="168" y="404" font-size="24" font-weight="500" fill="#475569">接手编辑或接受修改</text>
+    <text x="188" y="234" font-size="24" font-weight="500" fill="#1d4ed8" text-anchor="start">调整下一轮要求</text>
+  </g>
+</svg>

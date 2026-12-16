@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 456" width="848" height="456" role="img" aria-labelledby="memory-evidence-title memory-evidence-desc">
+  <title id="memory-evidence-title">沿记忆索引查证</title>
+  <desc id="memory-evidence-desc">原始事件经整理成为笔记，索引帮助定位笔记，使用前回查来源，确认版本、适用范围和本轮是否需要。</desc>
+  <rect width="848" height="456" fill="#fff"/>
+  <defs>
+    <marker id="memory-evidence-arrow-1d4ed8" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#1d4ed8"/></marker>
+    <marker id="memory-evidence-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+    <marker id="memory-evidence-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M336 64H504" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#memory-evidence-arrow-1d4ed8)"/>
+    <path d="M508 124H340" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#memory-evidence-arrow-7e22ce)"/>
+    <path d="M672 304V156" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#memory-evidence-arrow-475569)"/>
+    <path d="M174 152V300" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#memory-evidence-arrow-7e22ce)"/>
+    <rect x="12" y="20" width="324" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="508" y="20" width="328" height="132" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="508" y="304" width="328" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="12" y="304" width="324" height="132" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="174" y="78" font-size="28" font-weight="600" fill="#111827">原始事件</text>
+    <text x="174" y="118" font-size="24" font-weight="500" fill="#475569">保存原文与版本</text>
+    <text x="672" y="78" font-size="28" font-weight="600" fill="#1d4ed8">记忆笔记</text>
+    <text x="672" y="118" font-size="24" font-weight="500" fill="#475569">结论、范围与来源</text>
+    <text x="422" y="50" font-size="23" font-weight="500" fill="#1d4ed8">整理</text>
+    <text x="422" y="110" font-size="23" font-weight="500" fill="#7e22ce">回查</text>
+    <text x="672" y="362" font-size="28" font-weight="600" fill="#111827">记忆索引</text>
+    <text x="672" y="402" font-size="24" font-weight="500" fill="#475569">按当前问题定位</text>
+    <text x="696" y="234" font-size="23" font-weight="500" fill="#475569" text-anchor="start">检索</text>
+    <text x="174" y="362" font-size="28" font-weight="600" fill="#7e22ce">本轮输入</text>
+    <text x="174" y="402" font-size="24" font-weight="500" fill="#475569">按需选入核实的内容</text>
+    <text x="198" y="234" font-size="23" font-weight="500" fill="#7e22ce" text-anchor="start">核对适用性</text>
+  </g>
+</svg>

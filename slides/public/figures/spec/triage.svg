@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-labelledby="name">
-<title id="name">目标、规格、实现、环境和检查偏差各有对应的复核环节，可同时修复与补查。</title>
+<title id="name">目标未达时回查意图。规格有误时退回设计，由规格责任人确认规则。实现、环境和检查偏差分别处理。</title>
 <defs></defs>
 <rect width="900" height="480" fill="#ffffff"/>
 <g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
@@ -14,7 +14,7 @@
 <text x="115.0" y="155" font-size="27" font-weight="600" text-anchor="start" fill="#111827">规格有误</text>
 <path d="M269 146H403" stroke="#9333ea" fill="none" stroke-width="3"/>
 <circle cx="403" cy="146" r="6" stroke="#9333ea" stroke-width="3" fill="#9333ea"/>
-<text x="458" y="155" font-size="26" font-weight="550" text-anchor="start" fill="#111827">由设计责任人确认规则</text>
+<text x="458" y="155" font-size="26" font-weight="550" text-anchor="start" fill="#111827">由规格责任人确认规则</text>
 <rect x="30.0" y="205.0" width="68" height="68" rx="13.6" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
 <g transform="translate(37.48 212.48) scale(0.207187)" color="#0e7490"><g fill="currentColor"><path d="m240 128l-48 40H64l-48-40l48-40h128Z" opacity=".2"/><path d="M69.12 94.15L28.5 128l40.62 33.85a8 8 0 1 1-10.24 12.29l-48-40a8 8 0 0 1 0-12.29l48-40a8 8 0 0 1 10.24 12.3m176 27.7l-48-40a8 8 0 1 0-10.24 12.3L227.5 128l-40.62 33.85a8 8 0 1 0 10.24 12.29l48-40a8 8 0 0 0 0-12.29m-82.39-89.37a8 8 0 0 0-10.25 4.79l-64 176a8 8 0 0 0 4.79 10.26A8.1 8.1 0 0 0 96 224a8 8 0 0 0 7.52-5.27l64-176a8 8 0 0 0-4.79-10.25"/></g></g>
 <text x="115.0" y="248" font-size="27" font-weight="600" text-anchor="start" fill="#111827">实现偏离</text>

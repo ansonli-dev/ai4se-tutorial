@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 364" width="1320" height="364" role="img" aria-labelledby="title desc">
+  <title id="title">四种工作台查询入口</title>
+  <desc id="desc">终端看进程状态，窗格看会话和目录，分支看送审改动，话题看委派和回传。每款工具只标出一项查询入口。</desc>
+  <rect width="1320" height="364" fill="white"/>
+  <path d="M330 38V328 M660 38V328 M990 38V328" stroke="#d9e1ed" stroke-width="2"/>
+  <g stroke="#1d4ed8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="#eff6ff">
+    <!-- Terminal with three sessions -->
+    <rect x="55" y="36" width="220" height="146" rx="10"/>
+    <path d="M55 68H275 M74 52h1m14 0h1m14 0h1 M82 93l10 8-10 8 M108 108h48 M82 139l10 8-10 8 M108 154h70" fill="none"/>
+    <circle cx="247" cy="101" r="7" fill="#2563eb"/>
+    <circle cx="247" cy="147" r="7" fill="white"/>
+    <!-- Grouped panes and a work directory -->
+    <rect x="385" y="36" width="220" height="146" rx="10" fill="white"/>
+    <path d="M395 36H461V182H395Q385 182 385 172V46Q385 36 395 36Z"/>
+    <path d="M401 60H445 M401 85H433 M401 110H440 M461 111H605 M482 135H563 M482 154H543" fill="none"/>
+    <path d="M502 56h23l8 8h30v28h-61Z"/>
+  </g>
+  <g stroke="#7e22ce" stroke-width="4.5" fill="white" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Branch and diff -->
+    <path d="M720 55V167 M720 140Q720 116 749 111T778 62" fill="none"/>
+    <circle cx="720" cy="53" r="11"/><circle cx="720" cy="165" r="11"/><circle cx="778" cy="53" r="11" fill="#9333ea"/>
+    <rect x="817" y="39" width="110" height="140" rx="8" fill="#faf5ff"/>
+    <path d="M835 66H904 M835 95h16 M843 87v16 M872 95h32 M835 124h16 M872 124h32 M835 153H886"/>
+    <!-- Two participants, request and reply -->
+    <path d="M1052 34h126q10 0 10 10v53q0 10-10 10h-92l-25 19v-19h-9q-10 0-10-10V44q0-10 10-10Z" fill="#faf5ff"/>
+    <path d="M1063 59h64 M1063 81h43"/>
+    <path d="M1142 101h112q10 0 10 10v47q0 10-10 10h-9v19l-23-19h-80q-10 0-10-10v-47q0-10 10-10Z"/>
+    <path d="M1181 120l-15 13 15 13 M1167 133h43q17 0 17 16" fill="none"/>
+  </g>
+  <g text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif">
+    <g font-size="34" font-weight="650" fill="#111827">
+      <text x="165" y="245">Herdr</text><text x="495" y="245">Mira</text><text x="825" y="245">Paradev<tspan font-size="21" font-weight="500" fill="#475569">（原 Superset）</tspan></text><text x="1155" y="245">TaroBird</text>
+    </g>
+    <g font-size="28" font-weight="600" fill="#1d4ed8">
+      <text x="165" y="292">终端 · 进程状态</text><text x="495" y="292">窗格 · 会话分组</text>
+      <text x="825" y="292" fill="#7e22ce">分支 · 送审差异</text><text x="1155" y="292" fill="#7e22ce">话题 · 跨机委派</text>
+    </g>
+    <g font-size="25" fill="#475569">
+      <text x="165" y="337">谁还在运行？</text><text x="495" y="337">改的是哪个目录？</text>
+      <text x="825" y="337">哪份改动已送审？</text><text x="1155" y="337">结果由谁回传？</text>
+    </g>
+  </g>
+</svg>

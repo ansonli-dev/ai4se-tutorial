@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 868 500" width="868" height="500" role="img" aria-labelledby="roles-10-title roles-10-desc">
+  <title id="roles-10-title">Orca 的任务与派发</title>
+  <desc id="roles-10-desc">同一任务可以有多次派发，协调者按依赖和既有结果决定能否继续，重新派发时保留任务身份并另记执行尝试。</desc>
+  <rect width="868" height="500" fill="#fff"/>
+  <defs>
+    <marker id="roles-10-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="roles-10-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <rect x="12" y="12" width="844" height="476" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M348 192H400Q408 192 408 184V166Q408 158 416 158H464" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-10-arrow-475569)"/>
+    <path d="M348 300H400Q408 300 408 308V326Q408 334 416 334H464" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#roles-10-arrow-7e22ce)"/>
+    <rect x="48" y="112" width="300" height="268" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="468" y="92" width="352" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="468" y="268" width="352" height="132" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="48" y="64" font-size="31" font-weight="650" fill="#111827" text-anchor="start">Run</text>
+    <text x="136" y="64" font-size="25" font-weight="500" fill="#475569" text-anchor="start">归集任务、消息与协调决定</text>
+    <text x="198" y="238" font-size="28" font-weight="600" fill="#1d4ed8">Task　同一任务</text>
+    <text x="198" y="278" font-size="24" font-weight="500" fill="#475569">目标、依赖、状态</text>
+    <text x="644" y="150" font-size="28" font-weight="600" fill="#111827">首次派发</text>
+    <text x="644" y="190" font-size="24" font-weight="500" fill="#475569">Dispatch · 记录执行结果</text>
+    <text x="644" y="326" font-size="28" font-weight="600" fill="#7e22ce">获准后重新派发</text>
+    <text x="644" y="366" font-size="24" font-weight="500" fill="#475569">Dispatch · 另记一次尝试</text>
+    <text x="434" y="458" font-size="25" font-weight="500" fill="#111827">协调者核对前置结果与已有影响，再决定能否派发。</text>
+  </g>
+</svg>

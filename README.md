@@ -1,6 +1,6 @@
 # AI4SE · AI 与软件工程
 
-五节中文课程，从大语言模型与单个 Agent 的工作原理，讲到如何把 Agent 接入软件工程流程。课件使用 [Slidev](https://sli.dev/) 制作，共 **223 页，建议授课时间 4 小时 20 分钟**。每页都附有讲者备注。
+五节中文课程，从大语言模型与单个 Agent 的工作原理，讲到如何把 Agent 接入软件工程流程。课件使用 [Slidev](https://sli.dev/) 制作，共 **229 页，建议授课时间 4 小时 30 分钟**。每页都附有讲者备注。
 
 ## 在线放映
 
@@ -12,7 +12,9 @@
 | 02 | [Agent 与项目 Harness](https://ansonli-dev.github.io/ai4se-tutorial/lesson-02/) | 63 | 60 分钟 | [源码](slides/lesson-02.md) | `npm run dev:lesson-02` |
 | 03 | [用 Agent 做规格驱动开发](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/) | 34 | 45 分钟 | [源码](slides/lesson-03.md) | `npm run dev:lesson-03` |
 | 04 | [Agent 编排与运行](https://ansonli-dev.github.io/ai4se-tutorial/lesson-04/) | 40 | 50 分钟 | [源码](slides/lesson-04.md) | `npm run dev:lesson-04` |
-| 05 | [Agent 的演进与选型](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/) | 38 | 45 分钟 | [源码](slides/lesson-05.md) | `npm run dev:lesson-05` |
+| 05 | [Agent 的演进与选型](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/) | 44 | 55 分钟 | [源码](slides/lesson-05.md) | `npm run dev:lesson-05` |
+
+第五课从 [ADE 工作台](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/#/9) 讲到[八项能力对照](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/#/12)。[接手任务](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/#/14)可回查前四课的会话、检查、规格和推进权。[选型方法](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/#/29)说明准入条件与评分依据。
 
 ## 本机放映
 
@@ -26,7 +28,7 @@ npm run build
 npm run preview
 ```
 
-打开 [本机课程目录](http://127.0.0.1:8138/)，选择课次。点击正文主图可查看本地原图。完成安装和构建后，放映所需的图片、字体均由本地提供，访问外部参考资料需要联网。
+打开 [本机课程目录](http://127.0.0.1:8138/)，选择课次。点击封面、章节页或正文主图可查看本地完整图件。完成安装和构建后，放映所需的图片、字体均由本地提供，访问外部参考资料需要联网。
 
 - **讲者备注**可在演讲者视图中阅读。打开[第一课演讲者视图](http://127.0.0.1:8138/lesson-01/#/presenter/1)，或将当前课件地址的 `#/页码` 改成 `#/presenter/页码`。
 - **单课预览**可在安装依赖后直接运行目录中的启动命令。五课分别使用本机端口 3031 至 3035，`npm run dev` 默认打开第一课。
@@ -37,9 +39,10 @@ npm run preview
 | 路径 | 内容 |
 | --- | --- |
 | [slides/](slides/) | 五份课件源码、逐页备注和课程导航 |
-| [slides/components/](slides/components/) | 原图阅读、对照表与课内跳转组件 |
+| [slides/components/](slides/components/) | 原图阅读、对照表与课程跳转组件 |
 | [slides/theme/](slides/theme/) | 共用主题、页面布局和字体设置 |
 | [slides/public/figures/](slides/public/figures/) | 课件引用的图件与相关许可文本 |
+| [逐页配图核查](docs/figure-review.md) | 76 页的原文、完整图件与选图理由 |
 | [scripts/](scripts/) | 课件构建和资源路径检查 |
 | [GitHub Actions](.github/workflows/ci.yml) | 主分支构建和检查通过后自动发布到 GitHub Pages |
 

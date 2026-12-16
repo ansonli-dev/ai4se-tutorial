@@ -23,7 +23,7 @@ title: "LLM 与单个 Agent 的运行原理"
 
 <div class="cover-copy"><p>模型提出动作，<br>应用执行并核验。</p><p>从一次调用开始，核对模型实际收到的输入、获准执行的动作和交付后的外部状态。</p></div>
 
-<img class="chapter-sketch" src="/figures/chapters/1-1.svg" alt="运行层核对授权后执行请求，环境反馈进入下一轮判断。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-codex-loop.svg" alt="从用户输入到模型推理，向左生成答复，向右调用工具并把结果带回推理。" /><figcaption><span>先看右侧工具回路，再看左侧答复出口。</span><a href="https://openai.com/index/unrolling-the-codex-agent-loop/#the-agent-loop" target="_blank" rel="noopener">原图 · OpenAI</a></figcaption></figure>
 
 <!--
 从一次推理开始，逐步加入反馈、历史和执行环境。最后用同一条运行记录区分停止、达标与失败原因。
@@ -63,7 +63,7 @@ title: "模型与工具"
 
 <p class="course-lead">从模型生成的请求，到工具执行后可以观察的结果。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/1-3.svg" alt="模型请求与工具结果在两个方向上传递。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-function-calling.png" alt="开发者侧和模型侧之间依次传递工具定义、请求、结果与最终答复，第 3 步在应用侧执行函数。" /><figcaption><span>看第 3 步，执行函数的是应用。</span><a href="https://developers.openai.com/api/docs/guides/function-calling#the-tool-calling-flow" target="_blank" rel="noopener">原图 · OpenAI · Function calling</a></figcaption></figure>
 
 <!--
 先界定模型可以生成的输出，再看应用如何提供资料并执行工具请求。
@@ -71,7 +71,7 @@ title: "模型与工具"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "模型推理与输出"
 ---
 
@@ -83,15 +83,15 @@ title: "模型推理与输出"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/autoregressive-prefix.svg" alt="模型依据当前序列给出下一词元分布，解码选取一个词元，追加到原前缀。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><p>常见自回归模型将本轮输入转为上下文表示，预测下一词元的概率分布；选出并追加词元后继续生成。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-01-sources/hf-greedy-search.png" alt="从 The 出发，红线先选概率 0.5 的 nice，再选条件概率 0.4 的 woman。" /><figcaption><a href="https://huggingface.co/blog/how-to-generate#greedy-search" target="_blank" rel="noopener">原图 · Patrick von Platen / Hugging Face · 贪心解码</a></figcaption></figure>
+<aside><p><b>沿红线读两次选择</b>从 The 出发，先选 nice（0.5）。把它追加到前缀后，再选 woman（0.4）。</p><p><b>从单词到词元</b>原图用单词说明贪心解码。实际模型逐个预测词元，一个词可以拆成多个词元。</p></aside>
 </div>
 
 <!--
-常见自回归语言模型将输入转成上下文表示，预测下一个 Token 的概率分布。解码策略选取 Token 并追加到序列，模型据此继续预测，直到满足停止条件。
+文本经分词编码成词元（Token）。模型根据当前序列预测下一词元的概率分布。贪心解码每步取概率最高的词元，采样可以选择其他词元。
 
-自回归生成中的“下一步”首先是序列中的下一个 Token。解码结束后，应用解析输出并决定是否调度工具，因此推理记录和执行记录要分开读取。
+应用在生成后解析输出，再决定是否调用工具。生成与执行分别留证。
 -->
 
 ---
@@ -134,12 +134,14 @@ title: "工具调用与结果回传"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/anthropic-autonomous-agent-loop.webp" alt="模型行动和环境反馈形成循环，停止是单独出口" /><figcaption><a href="https://www.anthropic.com/research/building-effective-agents#agents" target="_blank" rel="noopener">原图来源 · Anthropic · Agents</a></figcaption></figure>
-<aside><p>Agent 围绕目标组织模型判断、工具执行和反馈。沿 Action 与 Feedback 两个方向分别核对请求和实际返回。</p>
-<p>宿主授权后才执行。界面操作须限定范围，取得新画面后再按外部状态验收。</p></aside>
+<aside><p>Agent 围绕目标组织模型判断、工具执行和反馈。模型提出请求，宿主核验授权后调度工具。</p>
+<p>工具返回后，宿主再选择哪些内容进入下一轮输入。</p></aside>
 </div>
 
 <!--
-图中的 Action 表示选定动作，Feedback 表示环境反馈。请求参数只能证明尝试做什么，执行记录和动作后的观察才说明发生了什么。最后需核对宿主究竟把哪一部分结果送入下次请求。
+图中 Action 表示选定动作，Feedback 表示环境反馈。请求参数说明拟做什么，执行记录和动作后的观察说明实际发生了什么。界面操作须限定范围，取得新画面后再核对外部状态。
+
+核对下一次模型请求，才能确定哪些反馈送到了模型。
 -->
 
 ---
@@ -180,10 +182,10 @@ title: "本轮上下文"
 
 <p class="course-lead">工具返回成为可用资料，应用决定哪些内容进入下一轮请求。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/1-8.svg" alt="本轮只接收应用选入的历史。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-context-window.png" alt="随着前轮输入和输出带入下一轮，绿色输入部分增大。第三轮输出超出窗口的部分被截断。" /><figcaption><span>沿三轮输入往右读，再看窗口下方的截断。</span><a href="https://developers.openai.com/api/docs/guides/conversation-state#managing-context-for-text-generation" target="_blank" rel="noopener">原图 · OpenAI · Conversation state</a></figcaption></figure>
 
 <!--
-执行反馈只有被应用选中并送入请求才会影响这次推理。
+同一会话可以留下多轮记录。接下来要区分可查的历史、本轮的输入和为输出预留的空间。截断只是原图展示的一种情况，超出窗口的实际处理取决于产品配置。
 -->
 
 ---
@@ -207,9 +209,9 @@ title: "本轮上下文的边界"
 </div>
 
 <!--
-上下文是本次调用实际收到的指令、任务资料、历史片段和工具结果。核对请求记录中的内容、顺序与版本。模型提到某个来源时，回到原文核实。
+上下文是本次调用实际收到的指令、任务资料、历史片段和工具结果。
 
-记录若只保存摘要，就只能确认摘要可见。运行库里可查到的内容与模型实收的内容要分别取证。
+记录若只保存摘要，就只能确认摘要可见。要判断模型引用的结论是否有依据，还需对照原文，检查摘要是否遗漏了适用条件。
 -->
 
 ---
@@ -228,16 +230,18 @@ title: "逐轮组装上下文"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/anthropic-context-engineering.webp" alt="常驻指令与动态资料共同进入本轮输入" /><figcaption><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents#context-engineering-vs-prompt-engineering" target="_blank" rel="noopener">原图 · Anthropic</a></figcaption></figure>
-<aside><p><b>相对稳定</b>系统指令给出任务边界和优先级。</p><p><b>逐轮变化</b>按当前目标选入历史、资料和工具反馈，核对来源和版本。</p></aside>
+<aside><p><b>左图 · 单轮输入</b>系统指令给出边界和优先级，与用户消息一起送入模型。</p><p><b>右图 · 逐轮筛选</b>工具结果沿底部回到历史。按目标选入资料和历史，给输出留出空间。</p></aside>
 </div>
 
 <!--
-同一会话的两次调用可能收到不同资料。定位偏差时应比较各轮请求，而非只读最终会话。
+会话保存的消息可以超过一次调用的容量。指令、资料和历史共同占用窗口，组装输入时还要为输出预留词元。
+
+同一会话的不同调用可能收到不同资料。定位偏差时，逐轮比较实际请求中的内容、来源和版本。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "指令的粒度"
 ---
 
@@ -249,9 +253,9 @@ title: "指令的粒度"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-01-sources/prompt-spectrum.svg" alt="从方法约束过细，经边界清楚且方法可选，到关键要求过于模糊。" /><figcaption><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents#the-anatomy-of-effective-context" target="_blank" rel="noopener">AI4SE 教案图 · 据 Anthropic 的指令粒度区间重绘</a></figcaption></figure>
-<aside><p>把边界与验收标准写清，给实施方法留出选择空间。</p><p>提示影响生成。权限由执行端落实，结果靠独立观察确认。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage :labels="['步骤过细', '边界清楚，方法可选', '要求过泛']" src="/figures/lesson-01-sources/anthropic-instructions.webp" alt="左侧规定大量操作细节，右侧缺少明确指引，中间说明职责、可用资源和行动原则。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents#the-anatomy-of-effective-context" target="_blank" rel="noopener">Anthropic · 指令粒度</a></figcaption></figure>
+<aside><p><b>先看两端</b>左侧把步骤写死，右侧又缺少判断依据。</p><p><b>再看绿色区间</b>写清边界与验收标准，给方法留出选择。权限由执行端落实。</p></aside>
 </div>
 
 <!--
@@ -277,11 +281,9 @@ title: "长上下文的取舍"
 <ContextReduction />
 
 <!--
-裁剪按策略移除内容，摘要用较短的表述保留选定信息。优先保留现行约束、关键决定与未决事项。省略部分应保留可回查的位置。
+窗口有限时，裁剪会移除部分消息，摘要会压缩选中的信息。两者都应优先保留现行约束、关键决定和未决事项。
 
-近期信息未必最重要。摘要还可能丢失限定条件，因此需同时保存原文及其版本。
-
-裁剪与摘要都应保留有效约束、关键决定和未决事项。被压缩的资料仍须能回到原始版本。
+近期信息未必最重要，摘要也可能丢失限定条件。保留原文、版本和回查位置。
 -->
 
 ---
@@ -322,10 +324,10 @@ title: "会话、记忆与检索"
 
 <p class="course-lead">从本轮实收内容，转向下一轮还能找到哪些资料。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/1-14.svg" alt="从保存的记录中检索当前需要的片段。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-agent-memory.jpg" alt="两列对比同一段后续对话。左侧重新询问背景，右侧利用先前保存的设备与问题信息接续。" /><figcaption><span>对照两列最后一条回复，看哪些信息被沿用。</span><a href="https://developers.openai.com/cookbook/examples/agents_sdk/session_memory#why-context-management-matters" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Session Memory</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
 
 <!--
-会话保存事件，长期记忆保存经选择的事实，检索为当前问题寻找相关资料。
+会话保存事件，长期记忆保存经选择的事实，检索为当前问题寻找相关资料。两列对照说明可见回复的差异，具体读取了哪些记录要查实际输入。
 -->
 
 ---
@@ -402,7 +404,7 @@ title: "值得长期保留的信息"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "从记忆索引回到原始证据"
 ---
 
@@ -410,19 +412,19 @@ title: "从记忆索引回到原始证据"
 
 <p class="course-topic">第 01 课　/　会话、记忆与检索</p>
 
-# 从记忆索引回到原始证据
+# 从记忆索引<br>回到原始证据
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage annotation="memory" src="/figures/anthropic-agent-memory.webp" alt="由原始事件提炼笔记、整理记忆并注入后续会话。" /><figcaption><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">Anthropic · Components of agent memory · 记忆表征副注改为中文</a> · 右侧回读箭头为课程补充</figcaption></figure>
-<aside><p>图中从事件记录提炼笔记。复核时，沿来源索引反向查证。</p><p><span class="recall">记忆笔记 <span>⟶</span> 原始事件</span>核对出处、版本和范围，再决定是否送入本轮请求。</p></aside>
+<figure><ProjectionImage src="/figures/anthropic-agent-memory.webp" alt="底部是可检索的事件记录，向上依次是记忆笔记、整理后的记忆和注入会话的上下文。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">Anthropic · 记忆层次</a></figcaption></figure>
+<aside><p><b>图中从下往上读</b>事件记录可以提炼成笔记，再整理成供后续会话使用的资料。</p><p><b>复核时反向查证</b>沿索引回到原始记录，核对出处、版本和适用范围。</p></aside>
 </div>
 
 <!--
-索引指向知识条目，条目保存带范围的结论，并链接到支持它的原始记录。召回后先核对版本与适用性，再决定是否纳入当前上下文。
+原图底部的记录能直接用于生成不同层次的记忆。最上方是每次会话都会加载的内容。写入记忆与送入模型发生在不同阶段。
 
-索引支持定位，原始证据支持复核。写入记忆和实际读入模型分别发生在不同阶段。
+复核时，为知识条目保留指向原始记录的索引。召回后先核对版本与适用性，再决定是否纳入当前上下文。
 -->
 
 ---
@@ -440,12 +442,12 @@ title: "检索增强生成（RAG）"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/references/microsoft-standard-rag.svg" alt="编排器协调检索、提示组装与模型调用。检索器访问索引，相关资料与指令一同送入模型。" annotation="query" /><figcaption><a href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-agentic#architecture" target="_blank" rel="noopener">原图 · Microsoft Learn · Standard RAG</a> · 问答标签中文概括 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>检索</b>编排器按问题查询索引，取得相关片段。核对资料来源、版本和使用权限。</p><p><b>生成</b>应用把片段和指令组装成模型输入。核对本轮实际输入能否支持回答。</p></aside>
+<figure><ProjectionImage :labels="['提出问题', '问题向量化', '召回片段', '补充上下文', '返回回答']" src="/figures/references/aws-rag-runtime.png" alt="问题先转成向量，再从向量库检索相关文档。应用把文档与问题一同送给文本模型，返回回答。" /><figcaption>原图 · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html" target="_blank" rel="noopener">Amazon Bedrock · 运行时检索与生成</a> · <a href="./figures/references/AWS-CC-BY-SA-4.0.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<aside><p><b>检索</b>图中用问题向量查找相似片段。应用按权限筛选，核对来源和版本。</p><p><b>生成</b>应用把问题、指令和选定片段送入文本模型。回答中的结论应有原文支持。</p></aside>
 </div>
 
 <!--
-召回相关资料只解决可获得性问题。还要确认被选片段包含必要限定，生成内容得到这些片段支持。
+这张图用向量相似度检索资料。RAG 也可以使用关键词检索。先对照检索结果和本轮输入，确认哪些片段送到了模型，再核对原文的限定条件是否保留。
 -->
 
 ---
@@ -462,15 +464,15 @@ title: "排查 RAG 的回答偏差"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/references/google-rag-engine.png" alt="上排从文档解析、转换和索引到向量库，下排从查询准备、检索和排序到模型输入。" annotation="transform" /><figcaption><a href="https://docs.cloud.google.com/gemini/platform/build/rag-engine/rag-overview#overview" target="_blank" rel="noopener">原图 · Google Cloud · RAG Engine</a> · 转换标签中文概括 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>沿上排查入库</b>确认资料经过解析、转换和索引，检查目标片段是否入库。</p><p><b>沿下排查回答</b>对照召回、排序和模型实收片段，再判断回答有无依据。缺失记录的环节标为未知。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage :labels="['数据源', '切分文档', '片段向量化', '写入向量库']" src="/figures/references/aws-rag-preprocess.png" alt="从数据源读取文档，切分为片段，通过嵌入模型生成向量，再写入向量库。" /><figcaption>原图 · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html" target="_blank" rel="noopener">Amazon Bedrock · 入库前的文档处理</a> · <a href="./figures/references/AWS-CC-BY-SA-4.0.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<aside><p><b>先查入库</b>核对原文版本、切分边界和索引记录，确认目标片段已入库。</p><p><b>再查检索与生成</b>比对召回结果和模型实际输入，再查原文能否支持回答。无记录的环节标为未知。</p></aside>
 </div>
 
 <!--
-沿来源库、检索返回、本轮实收片段、生成结果依次比对。分别确认资料已收录、相关片段被召回、片段送达模型、回答忠实于证据。
+入库时，嵌入模型把片段转成向量。检索时，问题向量和片段向量须处在可比较的向量空间。先查来源和入库记录，再查上一页的运行记录。
 
-找到最早出现差异的位置，可以缩小排查范围。没有保存中间记录时，应标记该环节未知。
+若召回后还有重排或截断，对照处理前后的片段，找出最早丢失依据的环节。没有保存记录的环节标为未知。
 -->
 
 ---
@@ -487,7 +489,7 @@ title: "运行层与扩展"
 
 <p class="course-lead">运行层将模型、资料、执行环境和工具连接起来。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/1-21.svg" alt="运行层协调模型、资料、工具和环境。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/langchain-agent-model-harness.svg" alt="模型居中，技能、工具、上下文、子 Agent、系统提示和记忆共同组成外围运行能力。" /><figcaption><span>从中心模型向外看，工具和记忆各在什么位置？</span><a href="https://docs.langchain.com/oss/python/langchain/agents#core-components" target="_blank" rel="noopener">原图 · LangChain · Agents</a> · <a href="./figures/LANGCHAIN-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
 
 <!--
 先定位会话、调度和执行环境，再把规则、扩展与权限放回各自的生效位置。
@@ -514,14 +516,14 @@ title: "Harness 协调一次运行"
 </div>
 
 <!--
-运行层组装输入，将模型提出的请求交给策略检查，调度获准工具。保存请求、返回与运行状态，为下一次调用或暂停恢复提供依据。
+沿图追踪一次调用。模型依赖运行层选入的资料，工具依赖运行层核准的请求。
 
-Harness 是协调这些职责的运行机制。工具实际改变了什么，还要查执行环境和目标状态。
+回程也有一次选择。宿主可以保留完整返回，只将其中一部分送入后续输入。排查偏差时，把目标侧状态、工具原始返回和模型实收内容放在一起比对。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "会话、运行层与执行环境"
 ---
 
@@ -533,10 +535,10 @@ title: "会话、运行层与执行环境"
 
 ::default::
 
-<div class="atlas tall">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-managed-interfaces.webp" alt="运行层分别连接会话、沙箱、工具和调度服务" /><figcaption><a href="https://www.anthropic.com/research/managed-agents#decouple-the-brain-from-the-hands" target="_blank" rel="noopener">原图 · Anthropic · Scaling Managed Agents with stable interfaces</a></figcaption></figure>
-<aside><p>模型提出动作；中央 Harness 核验并调度，Sandbox 实施获准动作。</p>
-<p>Session 记录请求与返回。定位一次操作时，分别查提案、执行端状态与会话事件。</p></aside>
+<aside><p><b>中央 · 运行层</b>模型提出动作，Harness 核验并调度。上方是工具接口，下方是编排层。</p>
+<p><b>两侧 · 记录与执行</b>左侧会话记录请求和返回，右侧沙箱执行获准的操作。排查时对照提案、执行状态与会话事件。</p></aside>
 </div>
 
 <!--
@@ -558,8 +560,8 @@ title: "应用可配置的运行规则"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-01-sources/codex-platform-agent-stack.webp" alt="应用与 Codex App Server 交换上下文和事件，授权的业务动作经 MCP 执行并更新产品状态。" /><figcaption><a href="https://developers.openai.com/blog/codex-as-a-platform#build-software-around-the-workflow" target="_blank" rel="noopener">原图 · OpenAI · Codex as a platform</a></figcaption></figure>
-<aside><p>应用确定规则和授权，运行层限制文件与网络访问。</p><p>外部工具按授权执行。沿返回路径核对输入、结果和停止原因。</p></aside>
+<figure><ProjectionImage :labels="['应用与授权', '运行层与沙箱', '外部数据与操作']" src="/figures/lesson-01-sources/codex-platform-agent-stack.webp" alt="应用与 Codex App Server 交换上下文和事件，授权的业务动作经 MCP 执行并更新产品状态。" /><figcaption><a href="https://developers.openai.com/blog/codex-as-a-platform#build-software-around-the-workflow" target="_blank" rel="noopener">原图 · OpenAI · Codex as a platform</a></figcaption></figure>
+<aside><p>应用确定规则和授权，运行层限制文件与网络访问。</p><p>外部工具按授权执行。下方红线表示已批准的变更回到应用。</p></aside>
 </div>
 
 <!--
@@ -582,14 +584,14 @@ title: "项目说明中的共用规则"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-01-sources/instruction-scope.svg" alt="从仓库根目录沿祖先路径查找当前工作目录适用的说明，旁支目录不在此路径上。" /><figcaption><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance" target="_blank" rel="noopener">AI4SE 教案图 · 依据OpenAI · Custom instructions with AGENTS.md</a></figcaption></figure>
-<aside><p>Codex 从项目根沿祖先路径读取到当前目录。越靠近当前目录，说明的适用范围越具体。</p>
-<p>共用规则写明日常约定、权威资料与检查入口；按宿主加载记录确认哪些说明生效。</p></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/lesson-01-sources/openai-project-rules.png" alt="OpenAI 文档中的项目说明列出提交拉取请求前的检查命令，以及行为变更时需同步更新的文档目录。" /><figcaption><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md#layer-project-instructions" target="_blank" rel="noopener">原文截图 · OpenAI · 仓库根目录的 AGENTS.md</a></figcaption></figure>
+<aside><p><b>第一条 · 检查入口</b>发起拉取请求前运行 npm run lint。是否通过，要查执行记录。</p>
+<p><b>第二条 · 文档责任</b>公共工具的行为有变，就在 docs/ 更新相应说明。</p></aside>
 </div>
 
 <!--
-说明中的链接提供按需查阅的入口。正文只放对当前范围持续有效的要求，降低规则冲突。
+项目说明只放在适用范围内持续有效的要求，细节链接到权威资料。Codex 从项目根目录沿路径读取到当前目录，离工作位置更近的说明可覆盖冲突要求。实际加载范围还须核对宿主记录。
 -->
 
 ---
@@ -608,21 +610,19 @@ title: "Skill 的组成"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/anthropic-skill-levels.webp" alt="技能的发现信息、主说明和附带资源分层加载" /><figcaption><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">原图来源 · Anthropic · The anatomy of a skill</a></figcaption></figure>
-<aside><p>沿 File 与 Context Window 两列，区分常驻发现信息、触发后读取的主说明、按需取用的资源。</p>
+<aside><p>看 File 列。名称与描述标明用途，主说明写步骤与边界，附带资源提供资料或脚本。</p>
 <p>图中 unlimited* 指可捆绑的资源总量，本轮上下文仍有限。具体加载时机由宿主决定。</p></aside>
 </div>
 
 <!--
-Skill 把发现信息、主说明和附带资源组织成可复用能力。名称与描述帮助匹配任务，主说明给出步骤和边界，资源提供所需资料或脚本。
+对照 Context Window 和词元数两列。图中实现常驻加载元数据，主说明在技能触发时才占用上下文。
 
-发现信息应足以判断适用范围。资源的存在不能证明已被使用，下一步要看运行时加载过程。
-
-图中词元量是作者对该实现的描述。适用范围、发现机制和加载时机需按所用宿主核对。
+前两行的词元量只描述这一实现。要确定本轮的实际用量，还要查哪些内容进入了请求。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "Skill 的按需加载"
 ---
 
@@ -634,10 +634,10 @@ title: "Skill 的按需加载"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-01-sources/skill-disclosure.svg" alt="名称与描述在发现阶段可见，启用后读取主说明，其余资源按需读取。" /><figcaption><a href="https://agentskills.io/home#how-do-agent-skills-work" target="_blank" rel="noopener">AI4SE 教案图 · 依据Agent Skills · Progressive disclosure</a></figcaption></figure>
-<aside><p>发现信息用于匹配；选中后读取主说明。附带资源在需要时才取用。</p>
-<p>图中横向位置表示加载先后。是否实际进入某轮请求，要核对读取和上下文记录。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-skill-context.webp" alt="上方是可发现的技能摘要。选中技能后，先读取主说明，再按其中的引用读取附带资源。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills#skills-and-the-context-window" target="_blank" rel="noopener">Anthropic · Skill 与上下文</a> · <a href="https://agentskills.io/home#how-do-agent-skills-work" target="_blank" rel="noopener">Agent Skills · 渐进式披露</a></figcaption></figure>
+<aside><p><b>上方 · 发现与匹配</b>宿主提供名称和描述，供模型匹配当前请求。</p>
+<p><b>右侧 · 按需读取</b>先读主说明，再读所需资源。核对返回内容是否进入本轮输入。</p></aside>
 </div>
 
 <!--
@@ -646,7 +646,7 @@ title: "Skill 的按需加载"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "把固定检查交给脚本"
 ---
 
@@ -658,10 +658,10 @@ title: "把固定检查交给脚本"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-01-sources/script-evidence.svg" alt="受检版本和起始状态交给脚本，在限定权限下执行并留下退出状态与原始记录。" /><figcaption><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills#skills-and-code-execution" target="_blank" rel="noopener">AI4SE 教案图 · 依据Anthropic · Skills and code execution</a></figcaption></figure>
-<aside><p>固定逻辑适合交给脚本。记录受检版本、依赖、权限和起始状态，保留检查的原始输出。</p>
-<p>区分通过、失败和阻塞。必要输入缺失时记录阻塞原因，补齐后再复跑。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-skill-code.webp" alt="左侧指令引用右侧的可执行脚本。指令说明调用条件，脚本实现具体逻辑。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills#skills-and-code-execution" target="_blank" rel="noopener">Anthropic · Skill 与脚本</a></figcaption></figure>
+<aside><p><b>沿紫色箭头读</b>左侧说明何时调用，右侧脚本执行固定逻辑。</p>
+<p><b>用脚本做检查时</b>记录受检版本、依赖和原始输出，区分通过、失败与环境阻塞。</p></aside>
 </div>
 
 <!--
@@ -686,14 +686,14 @@ title: "Hook 与 Plugin 的职责"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/adk-plugin-hooks.svg" alt="ADK 在运行、模型调用、工具执行和错误处开放回调" /><figcaption><a href="https://adk.dev/plugins/#plugin-callback-hooks" target="_blank" rel="noopener">原图来源 · Google ADK · Plugin callback hooks</a> · <a href="./figures/APACHE-2.0.txt" target="_blank" rel="noopener">Apache-2.0</a></figcaption></figure>
-<aside><p>图中黄色标记位于运行、模型调用与工具执行的前后；红色标记对应异常回调。Hook 的作用取决于具体触发点。</p>
+<aside><p>黄色标记包括消息、事件及运行、模型与工具调用前后的回调，红色标记对应异常回调。Hook 的作用取决于具体触发点。</p>
 <p>Plugin 由宿主定义打包和注册方式。<a href="https://code.claude.com/docs/en/plugins">Claude Code</a> 还支持将技能和连接组织为插件。</p></aside>
 </div>
 
 <!--
-Hook 把处理逻辑接到宿主公开的生命周期事件。Plugin 按宿主约定扩展能力。ADK 支持生命周期回调，Claude Code 的插件还可组织技能和连接。
+ADK 的生命周期回调说明处理逻辑在何时触发。插件说明能力如何注册和分发，一个插件可以包含多种能力。
 
-核对宿主文档中的注册入口和回调时机。打包方式、分发形式和可阻断的事件取决于宿主。
+核对宿主是否允许该回调阻断动作。动作完成后才触发的回调，无法在执行前拦下这次请求。
 -->
 
 ---
@@ -711,19 +711,19 @@ title: "MCP 接入的外部能力"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/references/mcp-host-clients.svg" alt="宿主中的四个客户端各自保持一条连接。右侧两个客户端连向同一个远程服务端。" annotation="mcp" /><figcaption><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">源图定义 · MCP 官方架构 · Mermaid 排版</a> · 服务端副注中文概括</figcaption></figure>
-<aside><p><b>先看宿主内部</b>每个 MCP 客户端分别连接一个服务端。右侧两条连接可以指向同一服务端。</p><p><b>再看可用能力</b>宿主发现工具、资源和提示模板后，还需按能力范围与实际授权选用。</p></aside>
+<figure><ProjectionImage src="/figures/references/mcp-host-clients.svg" alt="同一宿主内有四个客户端。前两个分别连接本地服务端，后两个各自连接同一远程服务端。" /><figcaption>官方 Mermaid 图源排版 · <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP · 协议架构</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>从上往下看连接</b>每个客户端连接一个服务端。右侧两个客户端分别连接同一远程服务端。</p><p><b>再核对可用能力</b>服务端可提供工具、资源和提示模板。宿主按发现结果和授权选用。</p></aside>
 </div>
 
 <!--
-模型上下文协议（MCP）连接宿主与服务端。宿主为每个所连服务端分别建立客户端。服务端可提供工具、资源与提示模板，宿主根据发现结果和授权选择可用能力。
+模型上下文协议（MCP）约定客户端和服务端如何通信。从宿主内的四个客户端沿线向下看，连接数可以多于服务端数。
 
-客户端面对特定服务端管理通信。工具被列出以后，实际调用仍须经过宿主与服务端各自适用的权限控制。
+工具被列出后，实际调用仍需通过宿主和服务端各自的权限检查。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "MCP 工具请求与返回"
 ---
 
@@ -735,15 +735,13 @@ title: "MCP 工具请求与返回"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/mcp-call-lifelines.svg" alt="宿主将获准请求交给对应客户端，服务端执行并经客户端向宿主返回结果或错误。" /><figcaption>AI4SE 教案图 · 延伸阅读　<a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP · 协议架构</a></figcaption></figure>
-<aside><p>宿主核对返回来源与执行状态，再选择哪些内容进入下一轮请求。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-01-sources/mcp-tools-message-flow.svg" alt="上方列出工具，中段客户端向服务端发出 tools/call 并收到结果，下方为可选的工具清单变更订阅。" /><figcaption><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#message-flow" target="_blank" rel="noopener">官方 Mermaid 图源排版 · MCP · 工具消息流（2026-07-28）</a> · <a href="./figures/lesson-01-sources/MCP-SPEC-LICENSE.txt" target="_blank" rel="noopener">许可说明</a></figcaption></figure>
+<aside><p><b>看中段 Invocation</b>客户端发出 tools/call，服务端通过虚线返回结果。左向箭头表示结果送给模型处理。</p><p><b>课程补充 · 核对实收</b>宿主核对来源与状态，选择送入下一轮的内容。要确认模型看到了什么，还要查本轮输入。</p></aside>
 </div>
 
 <!--
-宿主经对应客户端发出工具名和参数，服务端处理请求并返回结果或错误。宿主核对返回来源和状态，选择哪些内容进入下一轮上下文。
-
-查证一次调用应对照客户端发出的请求和服务端返回。证明模型看到结果还需要本轮输入记录。
+先列出工具，模型选择后由宿主核对授权，客户端发送工具名和参数。服务端可能返回结果或错误。对照请求与返回，再查下一轮实际输入。下方虚线框是可选的工具清单变更订阅。
 -->
 
 ---
@@ -761,12 +759,12 @@ title: "为任务配置资料、能力与权限"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/references/claude-sdk-permissions.svg" alt="工具请求按顺序检查钩子、拒绝规则、询问规则、权限模式、允许规则和应用回调，最终执行或阻止。" /><figcaption><a href="https://code.claude.com/docs/en/agent-sdk/permissions" target="_blank" rel="noopener">原图 · Anthropic · Claude Agent SDK 权限流程</a></figcaption></figure>
-<aside><p><b>先列所需能力</b>Skill 说明方法，资料提供判断依据。列出读写动作与验收条件，核对实际授权。</p><p><b>再查放行位置</b>在 Claude Agent SDK 中，请求可能被直接拒绝、允许或交给应用裁决。缺少授权时标明未验证范围。</p></aside>
+<figure><ProjectionImage :labels="['请求', '钩子', '拒绝规则', '询问规则', '权限模式', '允许规则', '应用裁决']" src="/figures/references/claude-sdk-permissions.svg" alt="钩子或拒绝规则可拦截请求。命中询问规则时直达应用回调，否则继续检查权限模式和允许规则，尚未放行才交应用裁决。" /><figcaption><a href="https://code.claude.com/docs/en/agent-sdk/permissions" target="_blank" rel="noopener">原图 · Anthropic · Claude Agent SDK 权限流程</a></figcaption></figure>
+<aside><p><b>先列所需能力</b>按验收条件列出资料、Skill 和读写动作，逐项核对授权。</p><p><b>再查放行位置</b>请求可能被拒绝、放行或交给应用裁决。缺少授权时标明未验证范围。</p></aside>
 </div>
 
 <!--
-方法要求的动作必须有相应授权。若检查需要当前无法取得的资料，应在开始前标明未验证范围。
+沿 Claude Agent SDK 权限图的中间一行从左向右读。命中拒绝规则会下行至阻止分支。命中询问规则则沿蓝线直达应用回调。应用没有收到裁决请求时，先查宿主的判定记录。
 -->
 
 ---
@@ -783,7 +781,7 @@ title: "启动、暂停与结束"
 
 <p class="course-lead">配置就绪后，明确谁启动、何时暂停、怎样结束。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/1-33.svg" alt="暂停时保留状态，满足恢复条件后继续执行。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/langgraph-static-interrupt.png" alt="图中从开始经 call_model 到结束，右侧 Interrupt After 已勾选，在模型步骤后设置暂停点。" /><figcaption><span>右侧选择在模型调用结束后暂停。</span><a href="https://docs.langchain.com/oss/python/langgraph/interrupts#using-langsmith-studio" target="_blank" rel="noopener">原图 · LangGraph · Interrupts</a> · <a href="./figures/LANGCHAIN-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
 
 <!--
 从运行的触发方式进入执行层的约束，最后区分停止原因和验收结论。
@@ -803,14 +801,15 @@ title: "触发、后台执行与自主程度"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-01-sources/run-dimensions.svg" alt="触发来源、是否依赖交互和授权范围由三个独立条件决定。" /><figcaption><a href="https://www.anthropic.com/research/building-effective-agents#agents" target="_blank" rel="noopener">AI4SE 教案图 · 依据Anthropic · Building effective agents</a></figcaption></figure>
-<aside><p>请求、事件或计划决定启动时机；前台或后台决定运行是否依赖当前交互。</p>
-<p>可自行选择的动作、预算、审批点与退出条件决定自主程度。后台运行也可严格受限。</p></aside>
+<div class="atlas wide paired-charts">
+<figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-auto-approval.png" alt="横轴是先前会话数，纵轴是全自动批准的会话占比，整体上升。" /><figcaption><a href="https://www.anthropic.com/research/measuring-agent-autonomy#experienced-users-in-claude-code-auto-approve-more-frequently-but-interrupt-more-often" target="_blank" rel="noopener">原图 · Anthropic · 图 2　自动批准的会话占比</a></figcaption></figure><figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-interruptions.png" alt="横轴同为先前会话数，纵轴是用户中断的轮次占比，整体上升。" /><figcaption><a href="https://www.anthropic.com/research/measuring-agent-autonomy#experienced-users-in-claude-code-auto-approve-more-frequently-but-interrupt-more-often" target="_blank" rel="noopener">原图 · Anthropic · 图 3　被中断的轮次占比</a></figcaption></figure>
+<aside><p><b>先看横轴</b>过往会话越多，自动批准和主动中断都更常见。左图按会话计，右图按轮次计。</p><p><b>课程补充</b>请求、事件或计划决定何时启动。后台也能等待审批，自主程度取决于授权和限制。</p></aside>
 </div>
 
 <!--
-后台运行也能受严格授权约束。常驻服务可以发起多次有起止的运行，二者寿命不同。
+两图来自 2025 年 9 月 19 日后注册用户的 Claude Code 交互记录。横轴是对数刻度，两项比例各有分母，只说明相关性。
+
+后台能否脱离交互与动作权限分开核实。另查预算、审批点和退出条件。常驻服务可发起多次运行。
 -->
 
 ---
@@ -828,17 +827,19 @@ title: "工作流的失败分支"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-01-sources/failure-transitions.svg" alt="通过则继续。核实效果后有限重试，耗尽暂停移交，不可恢复则终止留证。" /><figcaption><a href="https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html#concepts-error-handling-retrying-after-an-error" target="_blank" rel="noopener">AI4SE 教案图 · 重试筛选与次数上限参见 AWS Step Functions</a></figcaption></figure>
-<aside><p>错误可恢复时，先核对实际效果。仍有额度且重试安全，才可重新执行。</p><p>额度耗尽就暂停并交授权人裁定。不可恢复时终止，保留错误、版本和停止原因。</p></aside>
+<figure><ProjectionImage src="/figures/lesson-01-sources/aws-retry-catch.png" alt="右侧列出最初失败、两次重试失败和捕获错误的记录。左侧高亮的是 CustomErrorFallback 分支。" /><figcaption><a href="https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-handling-error-conditions.html" target="_blank" rel="noopener">原图 · AWS Step Functions · 错误与回退</a> · <a href="./figures/references/AWS-CC-BY-SA-4.0.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<aside><p><b>右侧记录，左侧分支</b>初次执行和两次重试都失败，随后捕获错误，进入绿色的 CustomErrorFallback。</p><p><b>课程补充 · 重试前</b>查目标端是否已生效。已生效就补记，效果未知且无法防重时暂停查证。</p></aside>
 </div>
 
 <!--
-恢复前应核对版本与副作用。AWS 文档说明按错误类型选择重试及次数上限；超限后暂停移交、不可恢复时终止留证，是本页采用的运行策略。执行层落实检查、计数与状态保存。显式路由另见 Google ADK 图工作流。
+能排除原请求生效或能防重时，才核对版本、可恢复性、授权和重试额度。额度耗尽就暂停并交授权人裁定。不可恢复则终止，留存错误、版本和停止原因。
+
+图中回退成功仅说明错误得到处理。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "沙箱限制工具访问"
 ---
 
@@ -851,9 +852,9 @@ title: "沙箱限制工具访问"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-01-sources/sandbox-access.svg" alt="进程仅访问授权挂载，出站请求经边界外代理到达获准目标。" /><figcaption><a href="https://www.anthropic.com/engineering/claude-code-sandboxing" target="_blank" rel="noopener">AI4SE 依据 Anthropic 的 Claude Code 沙箱架构绘制</a></figcaption></figure>
-<aside><p>分别看文件挂载和网络出口。图中的代理在沙箱外核对请求的目标。</p>
-<p>还要核对宿主授予的进程权限和外部工具能力。超界时记录拒绝原因，交授权人处理。</p></aside>
+<figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-sandbox.webp" alt="右上显示沙箱内获准和被拒的操作。网络请求经套接字交给代理，按目标和权限放行、拒绝或提请确认。" /><figcaption>原图 · <a href="https://www.anthropic.com/engineering/claude-code-sandboxing" target="_blank" rel="noopener">Anthropic · Claude Code 沙箱</a></figcaption></figure>
+<aside><p><b>右上 · 文件访问</b>写入能否成功取决于沙箱允许访问的路径。</p>
+<p><b>下方 · 网络出口</b>沿箭头看请求如何到达代理，再看左侧的放行、拒绝和询问分支。</p></aside>
 </div>
 
 <!--
@@ -864,7 +865,7 @@ title: "沙箱限制工具访问"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "凭证与外部请求"
 ---
 
@@ -876,19 +877,19 @@ title: "凭证与外部请求"
 
 ::default::
 
-<div class="atlas tall">
-<figure><ProjectionImage src="/figures/openai-harness-sandbox.png" alt="网关处在沙箱外并代持凭证，代理对外请求" /><figcaption><a href="https://openai.github.io/openai-agents-python/sandbox/guide/#how-the-pieces-fit-together" target="_blank" rel="noopener">原图来源 · OpenAI Agents SDK · Sandbox concepts</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><p>在此 SDK 架构中，沙箱内的工具请求经过网关；凭证放在边界外，由网关代理获准访问。</p>
-<p>核对凭证持有者、目的地、允许返回的字段和审计记录。目标服务仍按实际身份核验授权。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/openai-harness-sandbox.png" alt="右上沙箱内的 Harness 运行 Agent 循环。右下网关持有凭证，代理请求访问左下方的数据与服务。" /><figcaption>原图 · <a href="https://openai.github.io/openai-agents-python/sandbox/guide/" target="_blank" rel="noopener">OpenAI Agents SDK · Harness in compute</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>右上 · 沙箱</b>图中运行层与计算环境同处沙箱。对外请求由沙箱外的网关接管。</p>
+<p><b>右下 · 网关</b>网关持有凭证，代理获准的请求。沿箭头找到左下方的目标服务，核对返回字段与审计记录。</p></aside>
 </div>
 
 <!--
-审计要能关联请求身份、目的地与允许的动作。凭证持有方式取决于部署环境。
+凭证由谁持有取决于部署方式。图中的受控请求经沙箱外的网关发出。核对网关使用的身份、访问的目标、允许的动作和返回字段，再从审计记录查证实际访问。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "外部资料的流向与留存"
 ---
 
@@ -896,20 +897,19 @@ title: "外部资料的流向与留存"
 
 <p class="course-topic">第 01 课　/　启动、暂停与结束</p>
 
-# 外部资料的流向与留存
+# 外部资料的<br>流向与留存
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-01-sources/retention-scope.svg" alt="读入的材料按模型服务、会话存储、审计记录三种去向分别核对权限。" /><figcaption><a href="https://openai.github.io/openai-agents-python/tracing/#sensitive-data" target="_blank" rel="noopener">AI4SE 教案图 · 轨迹中的敏感字段参见 OpenAI Agents SDK</a></figcaption></figure>
-<aside><p>沿三条路径分别核对允许的字段、访问者和保留期限。</p>
-<p>外部资料中即使含有操作指令，执行前也要按受信策略核对授权。</p></aside>
+<figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-claude-code-data-flow.svg" alt="本地请求经实线连接消息接口，虚线分别通往可选遥测和用户反馈。" /><figcaption><a href="https://code.claude.com/docs/en/data-usage#local-claude-code-data-flow-and-dependencies" target="_blank" rel="noopener">原图 · Anthropic · Claude Code 本地数据流</a></figcaption></figure>
+<aside><p><b>沿连接看去向</b>实线通向必要服务。虚线表示可选连接，包含遥测和用户主动提交的反馈。</p><p><b>课程补充 · 分别核对</b>对模型服务、会话存储和审计记录，逐处核对允许字段、访问者与留存期。</p></aside>
 </div>
 
 <!--
-工具读到的数据可能继续进入模型服务、会话存储或审计记录。按每一处目的地核对允许字段、保留期限和可访问者。外部内容按资料处理。
+图中是本地 Claude Code 的外部连接。会话还可保存在本地。图外要另查追踪配置，工具参数和返回内容可能出现在轨迹里。
 
-外部文本可能包含操作指令。执行授权仍来自受信策略，数据进入一个系统的许可也要与后续转移许可分别核对。
+每次转移都要核对许可。外部资料中的操作指令不能授予权限，执行前按受信策略核对。
 -->
 
 ---
@@ -928,19 +928,19 @@ title: "重要操作前的审批"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/lesson-01-sources/google-human-review.svg" alt="等待审核的答复在批准后才送出，未批准则回到约定处理路径" /><figcaption><a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system#human-in-the-loop-pattern" target="_blank" rel="noopener">原图 · Google Cloud · Human-in-the-loop pattern</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p>图中待审对象是答复，批准后才送出。会改变状态的动作也应在执行前停住，显示对象、影响与有效期。</p>
-<p>决定绑定授权者、对象与版本。恢复时再次匹配当前状态，执行后另存实际效果。</p></aside>
+<aside><p>每次执行都要核验授权。已有授权且符合策略时可执行，越权或被拒时不得执行。</p>
+<p>需要另行审批时，在动作生效前暂停。图中答复获批后才送出。恢复前复核对象、版本、范围和时效。</p></aside>
 </div>
 
 <!--
-在动作生效前提交具体对象、版本、影响范围和有效期限，由获授权者决定。恢复执行前重新核对状态。对象或范围变化时，原批准需要重新评估。
+执行端核验当前授权。策略允许时可直接执行，越权或被拒时停止。需要另审时，先暂停并提交对象、版本、影响范围和有效期，由有权者裁决。
 
-将审批决定与待执行动作关联，可以防止旧答复放行已变化的请求。
+恢复时重新核对批准条件，条件变化后重新评估。审批决定和实际效果分别留证。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "迭代的退出条件"
 ---
 
@@ -948,20 +948,19 @@ title: "迭代的退出条件"
 
 <p class="course-topic">第 01 课　/　启动、暂停与结束</p>
 
-# 迭代的退出条件
+# 迭代的<br>退出条件
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-01-sources/run-exits.svg" alt="停止可能源于达标、预算耗尽或依赖阻塞，后续分别验收、登记或等待。" /><figcaption><a href="https://openai.github.io/openai-agents-python/running_agents/#the-agent-loop" target="_blank" rel="noopener">AI4SE 教案图 · 依据OpenAI Agents SDK · Running agents</a></figcaption></figure>
-<aside><p>声称目标达成时，须给出独立验收证据。耗尽或阻塞时保留未完范围、责任人与恢复条件。</p>
-<p>任何退出都保存当前版本、停止原因与迄今验证记录。图中三种原因是课程归纳。</p></aside>
+<figure><ProjectionImage src="/figures/lesson-01-sources/openai-codex-goal-lifecycle.png" alt="从 Active 分出暂停、目标完成、预算受限和用户清除。左侧回路表示满足条件时继续下一轮。" /><figcaption><a href="https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex#how-goals-are-designed-in-codex" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Codex 目标生命周期，图 3</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>从 Active 看出口</b>目标核验通过才算完成。按原文，预算耗尽和用户清除是两种不同的停止原因。</p><p><b>课程补充 · 留证</b>保留当前版本、停止原因和独立验收记录。耗尽或受阻时，写明未完范围、责任人和恢复条件。</p></aside>
 </div>
 
 <!--
-达成目标、预算耗尽或遭遇阻塞都可以结束一次运行。记录停止原因、当前产物、已完成的检查和仍待确认的状态。
+图中是跨轮次的 Codex 目标。预算框内的 user clears 标注有歧义。按正文，预算耗尽停止工作，用户清除另有专门状态。
 
-成功退出需要交付证据。预算或依赖导致的停止只说明当前无法继续，保留下次接续所需记录。
+一次运行可能先于目标结束。阻塞时暂停，未经验收不能声称交付完成。
 -->
 
 ---
@@ -978,7 +977,7 @@ title: "验收与改进"
 
 <p class="course-lead">从停止原因转向交付证据，再用受控复跑检验失败归因。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/1-41.svg" alt="确认执行停止后，仍需独立检查交付结果。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-goals-evidence-loop.png" alt="上方一次请求给出结果后等待，下方按目标检查证据，满足条件才完成，否则回到执行。" /><figcaption><span>上排等待新请求，下排按证据决定是否继续。</span><a href="https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex" target="_blank" rel="noopener">原图 · OpenAI Cookbook</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
 
 <!--
 先查外部产物，再沿轨迹提出失败假设，最后控制条件复跑。
@@ -999,36 +998,36 @@ title: "任务完成的验收证据"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/references/anthropic-evaluation-components.webp" alt="同一任务包含评分器、跟踪指标和多次独立尝试。评分器根据每次执行的轨迹和环境结果评分。" annotation="evaluation" /><figcaption><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation" target="_blank" rel="noopener">原图 · Anthropic · Agent 评测组成</a> · 任务标签中文概括</figcaption></figure>
-<aside><p><b>先看底部结果</b>Outcome 记录目标环境的最终状态。评分器依据验收条件核对实际结果和执行轨迹。</p><p><b>分开留证</b>分别记录程序退出、模型报告、实测结果和授权人的决定，保留复验入口。</p></aside>
+<figure><ProjectionImage src="/figures/references/anthropic-evaluation-components.webp" alt="任务下列有评分器、记录的指标和多次尝试。每次尝试保留执行轨迹，评分器结合轨迹和环境最终状态判分。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation" target="_blank" rel="noopener">Anthropic · Agent 评测组成</a></figcaption></figure>
+<aside><p><b>从任务看一次尝试</b>绿色区域记录轨迹。底部评分器结合轨迹与环境最终状态判分。</p><p><b>交付时分开留证</b>分别记录程序退出、模型报告、实测结果和授权人的决定。</p></aside>
 </div>
 
 <!--
-程序成功返回只能支持执行完成。业务目标是否达成，要由针对该目标的观察和授权决定支持。
+从上方的验收判据出发，沿一次尝试查看执行轨迹和目标环境的结果。程序成功退出只说明执行结束。授权人依据原始验收条件和独立观察，决定是否接受交付。
 -->
 
 ---
 layout: explain
-class: lesson-page
-title: "沿执行轨迹提出可反驳的假设"
+class: lesson-page folio
+title: "沿执行轨迹检验故障假设"
 ---
 
 ::header::
 
 <p class="course-topic">第 01 课　/　验收与改进</p>
 
-# 沿执行轨迹提出可反驳的假设
+# 沿执行轨迹<br>检验故障假设
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-01-sources/failure-spans.svg" alt="工具调用期间发生目标侧操作，返回之后才组装下一轮输入。" /><figcaption><a href="https://mlflow.org/docs/latest/genai/concepts/trace/#tracedata-container-of-spans" target="_blank" rel="noopener">AI4SE 教案图 · 依据MLflow · Trace concepts</a></figcaption></figure>
-<aside><p>拒绝记录支持请求未执行；目标侧执行记录可以反驳。工具返回偏差要以原始返回核对。</p>
-<p>原始返回已正确时，再查下一轮实收输入。按首处偏差登记预测、反证及仍缺的记录。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-01-sources/mlflow-trace.png" alt="左侧展开模型和工具调用的顺序与耗时，右侧列出所选步骤的输入和输出。" /><figcaption>原图 · <a href="https://mlflow.org/docs/latest/genai/concepts/trace/" target="_blank" rel="noopener">MLflow · 执行轨迹局部</a> · <a href="./figures/APACHE-2.0.txt" target="_blank" rel="noopener">Apache-2.0</a></figcaption></figure>
+<aside><p><b>左侧找步骤</b>沿调用顺序定位最早可见的偏差。</p>
+<p><b>右侧核对参数</b>先对照用户输入和调用参数，再查工具返回和下一轮实收内容。</p></aside>
 </div>
 
 <!--
-诊断记录应把观察与推断分开。先写预期状态和实收状态之间最早可见的差异，再说明哪些记录可以区分上游输入缺失与下游执行偏差。必要证据无法取得时，保留两种解释并明确下一次运行需补记的位置。
+先写出关于偏差来源的假设。若判断请求未执行，就查拒绝记录和目标侧执行记录。确认目标已执行，就应排除未执行的解释。若怀疑工具返回有误，把原始返回与下一轮输入对照。缺少记录时保留尚未排除的解释。
 -->
 
 ---
@@ -1046,14 +1045,14 @@ title: "把验收变成可重复的评测"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/references/anthropic-evaluation-components.webp" alt="同一任务包含评分器、跟踪指标和多次独立尝试。评分器根据每次执行的轨迹和环境结果评分。" annotation="evaluation" /><figcaption><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation" target="_blank" rel="noopener">原图 · Anthropic · Agent 评测组成</a> · 任务标签中文概括</figcaption></figure>
-<aside><p><b>同一任务多次运行</b>固定起点与验收标准。每次尝试都保存轨迹、产物和目标侧的最终状态。</p><p><b>分开比较</b>按同一判据比较质量与波动。轮次、调用数和延迟用来解释开销。</p></aside>
+<figure><ProjectionImage src="/figures/references/anthropic-evaluation-reliability.webp" alt="横轴是尝试次数。上方曲线要求至少成功一次，下方曲线要求每次都成功。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents#how-to-think-about-non-determinism-in-evaluations-for-agents" target="_blank" rel="noopener">Anthropic · 多次评测的通过率</a></figcaption></figure>
+<aside><p><b>上行 · 至少一次通过</b>看多次尝试后能否得到可用结果。</p><p><b>下行 · 每次都通过</b>看结果是否稳定。固定起点和评分标准，逐次保留轨迹与结果。</p></aside>
 </div>
 
 <!--
-固定任务、初始环境、观察位置与评分准则，重复运行并保留每次结果。用人工复核校准评价标准，同时报告波动与未覆盖条件。
+横轴是尝试次数，纵轴是通过率。pass@k 看至少一次通过，pass^k 看每次都通过。
 
-评测可用于比较运行方式。改变任务集或评分方法后，需要重新解释比较结果。
+每次重置环境，固定任务和判据，人工校准评分器。保留产物、最终状态、调用次数与延迟。任务集或评分方法改变后重查可比性。
 -->
 
 ---
@@ -1077,7 +1076,7 @@ title: "交付前的独立复核"
 </div>
 
 <!--
-图中 Accepted 表示本轮评价通过。交付决定还要核对实际产物、外部效果及人的授权。
+沿回程箭头看返修依据。评价者要指出哪项原始要求尚未满足，复核时再查新版产物和实际外部效果。
 -->
 
 ---
@@ -1100,9 +1099,9 @@ title: "复跑并修正失败归因"
 </div>
 
 <!--
-固定起点、任务和评价标准，尽量只改变假设指向的因素，重复运行。对照预测与实测，同时检查回归和成本。出现反证就修正假设。
+固定任务、起点和评价标准，尽量只改变一个因素。重复运行，保留前后轨迹与独立验收结果，对照预测、回归和成本。
 
-比较时同时保存干预前后的轨迹与独立验收结果。若机制按预期变化而偏差仍在，原解释的支持就减弱。若行为恢复但其他条件也改变，只能登记相关变化，仍需进一步区分原因。
+预期机制改变而偏差仍在，原解释的支持就减弱。若多项条件同时变化，即使行为恢复也难以单独归因。
 -->
 
 ---
@@ -1121,17 +1120,17 @@ title: "需要人工判断的改动"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/lesson-01-sources/agent-improvement-loop-human-gates.svg" alt="人工判断可位于轨迹、评测、改动或合并审核处" /><figcaption><a href="https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop#step-9-close-the-loop" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Human gates</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><p>沿图核对评测标准、实现差异及放行决定分别由谁确认。权限与运行配置改变时，另核对允许对象和影响范围。</p>
-<p>有责任的人对照变更前后依据和风险，记录新规则、生效版本及原有证据能否沿用。</p></aside>
+<aside><p><b>沿图找审核点</b>再查团队授权，确认谁复核轨迹、评测标准和代码差异，谁批准合入。</p>
+<p><b>规则变化后</b>对照变更前后的依据和风险，记录生效版本与可沿用的证据。</p></aside>
 </div>
 
 <!--
-事前动作审批针对某次操作。改变判断标准后，还要确认之前的通过结果是否仍可沿用。
+事前审批针对某次操作。权限或运行配置改变时，核对涉及的对象和影响范围。判断标准改变后，由规则责任人确认之前的通过结果是否仍可沿用。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "单个 Agent 的运行与验收"
 ---
 
@@ -1139,15 +1138,17 @@ title: "单个 Agent 的运行与验收"
 
 <p class="course-topic">第 01 课　/　验收与改进</p>
 
-# 单个 Agent 的运行与验收
+# 单个 Agent 的<br>运行与验收
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/single-run-evidence.svg" alt="从输入、授权、返回和停止记录分别核对交付效果与失败原因。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><p>下一步把依据、动作边界与复验入口接到项目本身。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-quality-layers.png" alt="三层从自动评测到人工审阅和生产观察。红线有的被拦截，有的穿过多层。" /><figcaption><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents" target="_blank" rel="noopener">原图 · Anthropic · 多层质量检查</a></figcaption></figure>
+<aside><p><b>沿红线看漏检</b>自动评测、人工审阅和线上观察各有盲区。有的偏差穿过第一层，下一层才发现。</p><p><b>课程补充 · 回查运行</b>对照输入、授权、工具返回及停止原因，另查交付效果。下一课把规则与检查接到项目里。</p></aside>
 </div>
 
 <!--
-把这些条件移到项目中，就需要可查的规则、可运行的检查以及可回传的结果。下一课从项目已有的工程能力讲起。
+自动检查能重复执行。人工审阅从原始轨迹核实遗漏，线上观察能发现此前少见的情况。多层仍可能漏检。
+
+单个 Agent 需要可以回查的输入和执行记录。项目要提供适用规则、复验入口和检查反馈。
 -->

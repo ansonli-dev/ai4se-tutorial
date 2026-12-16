@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 616" width="840" height="616" role="img" aria-labelledby="event-inbox-title event-inbox-desc">
+  <title id="event-inbox-title">收件箱、工作项与运行</title>
+  <desc id="event-inbox-desc">事件按来源和标识去重，工作进程查找工作项。关联不清时保留待查，确认匹配和推进条件后再运行并登记结果。</desc>
+  <rect width="840" height="616" fill="#fff"/>
+  <defs>
+    <marker id="event-inbox-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="event-inbox-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M420 108V176" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#event-inbox-arrow-475569)"/>
+    <path d="M136 276V340" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#event-inbox-arrow-475569)"/>
+    <path d="M420 276V340" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#event-inbox-arrow-475569)"/>
+    <path d="M704 276V340" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#event-inbox-arrow-475569)"/>
+    <path d="M136 456V520" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#event-inbox-arrow-7e22ce)"/>
+    <path d="M420 456V520" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#event-inbox-arrow-7e22ce)"/>
+    <rect x="12" y="12" width="816" height="96" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="12" y="180" width="816" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="12" y="344" width="248" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="296" y="344" width="248" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="580" y="344" width="248" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="12" y="524" width="532" height="80" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="420" y="52" font-size="28" font-weight="600" fill="#1d4ed8">持久收件箱</text>
+    <text x="420" y="92" font-size="24" font-weight="500" fill="#475569">按来源和事件标识去重</text>
+    <text x="420" y="220" font-size="28" font-weight="600" fill="#111827">工作进程</text>
+    <text x="420" y="260" font-size="24" font-weight="500" fill="#475569">按稳定关联查找工作项</text>
+    <text x="448" y="152" font-size="23" font-weight="500" fill="#475569" text-anchor="start">唤醒并领取</text>
+    <text x="136" y="392" font-size="26" font-weight="600" fill="#111827">唯一匹配</text>
+    <text x="136" y="432" font-size="24" font-weight="500" fill="#475569">核对推进条件</text>
+    <text x="420" y="392" font-size="26" font-weight="600" fill="#111827">确认无匹配</text>
+    <text x="420" y="432" font-size="24" font-weight="500" fill="#475569">符合订阅才新建</text>
+    <text x="704" y="392" font-size="26" font-weight="600" fill="#111827">关联不清</text>
+    <text x="704" y="432" font-size="24" font-weight="500" fill="#475569">保留事件待查</text>
+    <text x="278" y="574" font-size="26" font-weight="600" fill="#7e22ce">条件满足后运行并登记结果</text>
+  </g>
+</svg>

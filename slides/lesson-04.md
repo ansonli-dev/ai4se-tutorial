@@ -9,7 +9,7 @@ duration: 50min
 htmlAttrs:
   lang: zh-CN
 layout: full-figure
-class: course-cover
+class: course-cover continuous-work
 title: "Agent 编排与运行"
 ---
 
@@ -23,10 +23,10 @@ title: "Agent 编排与运行"
 
 <div class="cover-copy"><p>会话结束后，工作项仍可继续。</p><p>会话保存交互历史，运行记录一次有起止的执行，工作项跨尝试保存交付责任、候选版本与验收决定。</p></div>
 
-<img class="chapter-sketch" src="/figures/chapters/4-1.svg" alt="两次运行之间有一段等待，工作项在整个区间内持续存在。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/temporal-processes.png" alt="同一工作流程跨三个进程执行。第一次在 C 中断，第二次在 D 中断，第三次完成 D 和 E。" /><figcaption><span>顺着三段进程记录，看 C、D 中断后分别从哪一步恢复。</span><a href="https://temporal.io/blog/what-is-durable-execution" target="_blank" rel="noopener">原图 · Tom Wheeler / Temporal</a></figcaption></figure>
 
 <!--
-第三课把规格与候选证据关联起来。会话结束后，推进者还要确定接下来由谁接手、满足什么条件才能继续。
+第三课把规格与候选证据关联起来。会话结束后，推进者还要确定接下来由谁接手、满足什么条件才能继续。原图展示进程接续。工作项、会话和运行属于不同的记录，跨尝试延续责任需要单独登记。
 -->
 
 ---
@@ -67,11 +67,11 @@ title: "执行、分工、记忆与验证"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/gdymind-harness-stack.png" alt="由内向外依次是模型与工具循环、多执行者分工、不同跨度的记忆、外层验证与调整。" /><figcaption><a href="https://gdymind.com/2026/12/09/swarm-agent/" target="_blank" rel="noopener">原图 · gdymind · Swarm Agent</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>从中心读起</b>模型调用工具，结果写回下一轮输入。分工层把部分工作交给其他执行者。</p><p><b>向外看依据</b>记忆层保留可复用的记录。外层按独立标准评价结果，再决定下一轮从哪里开始。</p></aside>
+<aside><p><b>从中心读起</b>模型提出请求，执行层核验授权后调度工具。宿主按需将返回内容选入后续输入。</p><p><b>再向外看</b>分工层委派工作，记忆层保留可复用的记录。外层按独立标准评价结果，决定下一轮的起点。</p></aside>
 </div>
 
 <!--
-先认清四种职责的连接。接下来从单次运行产生的记录开始，再逐步引入工作流和委派。
+从内层向外，每一层要回答不同的问题。工具的返回能支持下一次判断，分工还要确认产物归谁，记忆要保留可复用的依据，外层评价决定哪些结果能进入下一次尝试。
 -->
 
 ---
@@ -89,23 +89,17 @@ title: "从工具结果定位执行尝试"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/claude-code-agentic-loop.svg" alt="收集上下文、行动和核验形成循环，人可以干预或结束" /><figcaption><a href="https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop" target="_blank" rel="noopener">原图来源 · Anthropic，Claude Code 的运行循环</a></figcaption></figure>
+<figure><ProjectionImage src="/figures/claude-code-agentic-loop.svg" alt="核验后可结束或回到收集上下文的步骤。人可中途打断、纠正方向或补充信息。" /><figcaption><a href="https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop" target="_blank" rel="noopener">原图来源 · Anthropic，Claude Code 的运行循环</a></figcaption></figure>
 <aside><p><b>读取判断依据</b>Gather context 对应本轮可用的信息。</p><p><b>定位真实结果</b>从 Take action 和 Verify results 回查授权、执行与实测记录。</p></aside>
 </div>
 
 <!--
-图中人的输入可以在循环中间进入，核验也可能要求继续执行。编排者读取这次尝试留下的工具证据，才能判断从哪里接手。
-
-模型提出请求，执行层核对授权并运行工具，把真实返回关联到请求与运行记录。后续步骤从记录取得执行状态、产物版本与待查事项。
-
-编排使用的是可关联的结果。只存最终消息，会丢失实际执行了什么以及能否继续的依据。
-
-将获准请求、工具返回和产物版本关联到同一次执行尝试，后续工作流才有可读取的结果。
+把请求、授权、工具返回和产物版本关联到同一次执行尝试。编排者沿这些记录查明执行状态，再到目标侧核对实际效果。交接时一并保留人在循环中补充的要求和核验发现的未决事项。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio process
 title: "开发者逐轮确认产物"
 ---
 
@@ -117,18 +111,18 @@ title: "开发者逐轮确认产物"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/conversation-loop.svg" alt="开发者检查 Agent 执行结果，需要调整时更新目标再进入下一轮。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><p>开发者查看实际差异、检查结果及未决问题，据此确认下一步或暂停。</p><p>将影响后续工作项的范围变化、确认决定与暂停原因写回记录。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/references/openai-codex-inline-review.jpg" alt="上方是文件路径和变更行数，绿色行表示新增代码。第 29 行下方的本地评论指向具体改动。" /><figcaption><a href="https://developers.openai.com/blog/mastering-codex-remote-for-engineering" target="_blank" rel="noopener">原图 · OpenAI · Codex 行内审查</a></figcaption></figure>
+<aside><p><b>先定位变更</b>从文件路径找到绿色新增行。第 29 行下方的评论把疑问留在对应代码旁。</p><p><b>再决定下一轮</b>结合实际差异、检查结果与未决问题，确定要继续、调整范围还是暂停。</p></aside>
 </div>
 
 <!--
-工具反馈提供观察，人的决定改变推进条件。交接时必须能找到决定所依据的产物版本。
+图中是 Codex 的远程审查界面。无论入口在哪里，交接时都要能找到决定所依据的产物版本。评论本身只表示反馈，后续还需核对修改是否发生、检查是否通过，并记录范围变化和暂停原因。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio vertical
 title: "单次运行留下的状态"
 ---
 
@@ -140,20 +134,18 @@ title: "单次运行留下的状态"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/trace-span-window.svg" alt="同一轨迹中的根操作和嵌套工具操作" /><figcaption><a href="https://opentelemetry.io/docs/concepts/observability-primer/" target="_blank" rel="noopener">AI4SE 教案图 · 据 OpenTelemetry 瀑布图重绘</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>起止位置</b>横条两端是各项操作的开始与结束。</p><p><b>记录的边界</b>耗时和执行顺序之外，还需保留请求、返回与退出状态。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/references/openai-codex-trace.png" alt="同一次工作流追踪中，左列展开不同角色下的模型请求、工具调用与交接，右侧横条显示时间分布。" /><figcaption><a href="https://developers.openai.com/cookbook/examples/codex/codex_mcp_agents_sdk/building_consistent_workflows_codex_cli_agents_sdk" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Multi-Agent Trace</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>左侧 · 调用层级</b>Project Manager 调用模型和 codex 工具，再通过 Handoff 交给 Designer。</p><p><b>右侧 · 时间分布</b>沿蓝条看角色交接的时间。核对结果还要查请求、返回和退出状态。</p></aside>
 </div>
 
 <!--
-运行层的实现可以变化。编排接手时依赖能查明当前状态的记录，而非要求某种内部实现。
-
-把实收输入、当时授权、请求和原始返回关联到同一运行标识。退出时另记产物版本与未确认的外部效果。
+同一个追踪标识关联一次运行中的多项操作。横条能显示先后和耗时。还应核对模型实收输入、当时授权、工具请求和原始返回。退出时另记产物版本与未确认的外部效果，供接手者查证。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio
 title: "集成范围与自动推进范围"
 ---
 
@@ -161,19 +153,17 @@ title: "集成范围与自动推进范围"
 
 <p class="course-topic">第 04 课　/　本地开发入口</p>
 
-# 集成范围与自动推进范围
+# 集成范围与<br>自动推进范围
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/integration-scope.svg" alt="自动化系统记录检查结果并申请审批，审批人登记决定，系统读取并复核当前版本与批准记录。" /><figcaption>AI4SE 教案图 · <a href="https://github.com/fabro-sh/fabro" target="_blank" rel="noopener">Fabro 工作流</a></figcaption></figure>
-<aside><p>自动化系统写入检查结果，审批人登记决定。后继步骤核对对象、版本和批准范围后再推进。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/references/fabro-runs.png" alt="看板从左到右将运行分为执行、等待、验证与合并。待答问题和检查状态分别显示在不同列。" /><figcaption><a href="https://github.com/fabro-sh/fabro" target="_blank" rel="noopener">原图 · Fabro · Runs</a> · <a href="./figures/references/FABRO-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>执行、等待、验证、合并</b>左起第二列在等人回答，第三列显示检查失败或仍在等待。</p><p><b>课程补充 · 谁能推进</b>系统记录检查结果，审批人登记决定。继续前核对当前版本和批准范围。</p></aside>
 </div>
 
 <!--
-共享记录可以连接人工与自动步骤。每一步读取同一工作项的版本、条件与上次决定。人工审批将批准范围和结论写回，后继步骤核对后继续。
-
-将步骤集成到共同记录，并不要求它全部自动执行。决定权和推进机制可以分别设计。
+同一看板可以汇集执行、提问、检查和合并状态。哪些步骤自动推进、在哪里需要人决定，取决于工作流配置和授权。卡片所在的列不能单独证明放行条件已满足。
 -->
 
 ---
@@ -191,17 +181,17 @@ title: "工作流读取有效规格"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/spec-workflow.svg" alt="规格驱动计划和实现，未通过验收回到返工，规格变化另行更新依据。" /><figcaption><a href="https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md" target="_blank" rel="noopener">AI4SE 教案图</a> · 延伸阅读　<a href="https://github.com/fabro-sh/fabro" target="_blank" rel="noopener">Fabro · 工作流</a></figcaption></figure>
-<aside><p>规格定义预期行为与验收条件，工作流规定步骤、进入条件和退出分支。</p><p>步骤引用已确认规格版本。规格改变后定位受影响的证据，必要时退回重验。</p></aside>
+<figure><ProjectionImage src="/figures/references/spec-kit-commands.png" alt="Spec Kit 原表列出规格、计划、任务、实施和复核命令，并注明可选的质量检查。" /><figcaption><a href="https://github.github.com/spec-kit/reference/agentic-sdd.html#command-overview" target="_blank" rel="noopener">原文截图 · GitHub Spec Kit · Command overview</a> · <a href="./figures/references/SPEC-KIT-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>沿第一列找命令</b>specify 定义需求，plan 制订方案，tasks 拆任务。实施后，converge 对照产物找遗漏。</p><p><b>课程补充 · 版本</b>工作流每一步都要指向已确认的规格。规格变化时，复核受影响的检查和决定。</p></aside>
 </div>
 
 <!--
-先明确工作流在读取哪份约定，再决定当前记录是否足以推进。旧版证据仍保留历史关系。
+表格列出命令用途，执行顺序和可选检查见原文。规格定义预期行为与验收条件，工作流规定进入条件和退出分支。先确认步骤读取的规格版本，保留旧版证据，再判断是否需要重验。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio vertical
 title: "可复查的验收约定"
 ---
 
@@ -213,20 +203,18 @@ title: "可复查的验收约定"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/acceptance-observation-boundary.svg" alt="运行固定候选，在外部边界取得原始输出，与既定准则比较。" /><figcaption><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener">AI4SE 教案图 · 黑盒观测依据 Google SRE</a></figcaption></figure>
-<aside><p>验收前写明入口、起始条件、允许误差及未覆盖范围，让审查者能从同一候选独立复验。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/references/openai-codex-browser-validation.png" alt="Codex 通过 Chrome DevTools 在操作前后采集快照，收集运行事件，修复后重新验证。" /><figcaption><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener">原图 · OpenAI · Harness engineering</a></figcaption></figure>
+<aside><p><b>先找两次快照</b>操作前后分别采集 BEFORE 和 AFTER 快照。再查两次快照之间的运行事件。</p><p><b>课程补充 · 验收约定</b>复验固定候选与环境，写明入口、起始条件、观察位置、允许误差和未覆盖范围。</p></aside>
 </div>
 
 <!--
-输入约定确定受检版本和环境，观察约定确定从何处读出结果。证据约定保存原始输出、判定准则与允许误差，使不同审查者能够复验。
-
-没有固定观察位置时，同一行为可能被不同层次的信号描述。事前约定能减少交付时的歧义。
+图中展示操作、观测与修复后的重验。保存原始输出，按预先约定的行为准则判断。工具运行正常只说明执行过程，候选是否达标还需按外部结果独立复核。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio vertical
 title: "检查结果与推进分支"
 ---
 
@@ -239,46 +227,40 @@ title: "检查结果与推进分支"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/workflow-decisions.svg" alt="根据本步检查结果选择推进、等待、返工或升级。" /><figcaption>AI4SE 教案图 · 工作流分支与持久状态</figcaption></figure>
-<aside><p>等待时登记唤醒条件，返工时保留失败候选与证据。推进器将本次选择及其依据写回工作项。</p></aside>
+<figure><ProjectionImage src="/figures/references/aws-async-poll.png" alt="等待后轮询结果。Choice 在结果尚未返回时回到 Wait，符合失败条件时进入 Fail，成功路径经过结果转换。" /><figcaption><a href="https://aws.amazon.com/blogs/compute/composing-aws-step-functions-to-abstract-polling-of-asynchronous-services/" target="_blank" rel="noopener">原图 · AWS Compute Blog · 异步轮询</a></figcaption></figure>
+<aside><p><b>从 Choice 沿箭头读</b>结果未就绪时回到 Wait。超时或出错走向 Fail，成功路径先转换结果。</p><p><b>课程补充 · 交付判断</b>缺记录先补查，依赖受阻就等待。确认行为偏差再返工，权限或标准有争议时交有权者裁决。</p><p><b>何时推进</b>必需检查通过且后继条件满足才推进。每次决定都要记录依据。</p></aside>
 </div>
 
 <!--
-满足条件时推进，外部依赖未就绪时等待，行为有偏差时返工。标准冲突或权限不足时交给有权裁决者。执行推进规则的组件保存分支与依据。
-
-等待应登记唤醒条件，返工应保留待修版本与失败证据，这样恢复时才能找到正确起点。
+等待要有期限、负责人和唤醒条件。阻塞解除后先核对基线。补证期间保留原候选，确认偏差且获准后再返工。新候选需复验必需检查和相关回归，保留原失败记录。每条分支都要登记决定。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
-title: "外循环选择下一次尝试的起点"
+class: integrated-slide folio
+title: "外循环如何选择下一次尝试的起点"
 ---
 
 ::header::
 
 <p class="course-topic">第 04 课　/　规格驱动与流程化</p>
 
-# 外循环选择下一次尝试的起点
+# 外循环如何<br>选择下一次<br>尝试的起点
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/anthropic-evaluator-loop.webp" alt="生成器返回候选，评价器反馈偏差，满足条件后输出" /><figcaption><a href="https://www.anthropic.com/research/building-effective-agents#workflow-evaluator-optimizer" target="_blank" rel="noopener">原图 · Anthropic，Evaluator–optimizer</a></figcaption></figure>
-<aside><p><b>候选与反馈</b>沿生成器到评价器的路径读候选，沿回程读反馈。</p><p><b>可比性</b>课程要求另行固定评价协议和权限，变更后复核旧结论。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/references/openai-improvement-loop.svg" alt="从执行轨迹出发，结合人工和模型反馈，建立评测，诊断并排列改进项，交给 Codex 修改 Harness，复验后再观察运行。" /><figcaption><a href="https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop#what-you-will-build" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Agent improvement loop</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>从顶部顺时针读</b>结合运行轨迹和反馈，评测并排序问题，交给 Codex 修改后复验。</p><p><b>课程补充 · 选择起点</b>固定评价协议和权限，比较各版结果。按预算和停止条件决定是否继续。</p></aside>
 </div>
 
 <!--
-内循环围绕当前目标执行工具。外循环按独立评价协议比较候选，选择下一轮基线。在统一预算和停止条件下保留每次尝试及结果，无法区分优劣时保留不确定性。
-
-独立评测为是否值得再次尝试提供依据。评价协议本身变化会改变可比性。
-
-一次执行交出候选。外循环按同一评价协议选择基线、开启下一次尝试或停止；预算与停止条件须提前约定。
+内循环围绕当前目标使用工具。外循环按独立评价协议比较候选，决定以哪一版为起点继续，或停止尝试。事前统一预算和停止条件，保留历次结果。协议改变时重核可比性，证据不足时保留不确定性。
 -->
 
 ---
-layout: full-figure
-class: integrated-slide
+layout: explain
+class: lesson-page
 title: "何时需要跨会话编排与协作"
 ---
 
@@ -290,13 +272,13 @@ title: "何时需要跨会话编排与协作"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/orchestration-modes.svg" alt="工作台、会话控制和持久编排分别由人、程序或协调者决定后续工作。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><p>一次调用可完成就直接取结果，需要依据反馈多步决策时使用单 Agent。</p><p>部分工作需要不同资料、能力或权限，且产物可独立核验时，比较协作收益与协调开销。</p></aside>
-</div>
+<div class="delivery-page concise">
+<table class="delivery-table three"><thead><tr><th scope="col">要解决的问题</th><th scope="col">最少需要什么</th><th scope="col">何时增加协调机制</th></tr></thead><tbody>
+<tr><th scope="row"><i class="i-ph-arrows-clockwise" aria-hidden="true"></i>连续决策</th><td>一次调用能完成就直接取结果</td><td>下一步取决于工具反馈时，用单个 Agent 持续判断</td></tr><tr><th scope="row"><i class="i-ph-users-three" aria-hidden="true"></i>拆分职责</th><td>先核对资料、能力和权限是否需要分开</td><td>子任务能独立核验，且分工收益超过协调成本时，再委派</td></tr><tr><th scope="row"><i class="i-ph-clock" aria-hidden="true"></i>跨中断接续</th><td>有人跟进时，保留会话与当前进度</td><td>要按外部事件自动接续时，持久保存工作项与唤醒条件</td></tr></tbody></table>
+<p class="delivery-take">分工与接续可以独立选择。单个 Agent 也可能需要跨会话恢复。</p></div>
 
 <!--
-工作台供人查看会话，会话控制管理启动和恢复，持久编排按工作项条件推进。会话数、执行者数和跨中断恢复需求分别判断。
+工作台供人查看会话，程序可以管理会话的启动和恢复。工作项需要跨中断持续推进时，再由协调者根据等待条件决定何时接续。需要多少次调用、几位执行者、哪些状态必须保留，分别判断。
 -->
 
 ---
@@ -314,12 +296,12 @@ title: "一次委派的输入、权限与回传"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/delegation-handoff.svg" alt="主会话向子 Agent 派发任务，子 Agent 向主会话回传产物、证据和未决事项。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><p>主会话交代目标、资料版本、授权范围与暂停条件。子 Agent 在独立上下文中执行。</p><p>子 Agent 返回产物、证据与未决事项。主会话复核结果，继续承担验收责任。</p></aside>
+<figure><ProjectionImage src="/figures/references/openai-codex-handoffs.png" alt="项目经理与不同执行角色之间双向交接，任务文件列在右侧，各执行角色通过下方 Codex MCP 使用工具。" /><figcaption><a href="https://developers.openai.com/cookbook/examples/codex/codex_mcp_agents_sdk/building_consistent_workflows_codex_cli_agents_sdk" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Multi-Agent Codex Workflow</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>沿一组双向箭头读</b>上方负责人把工作交给执行角色。右侧是任务资料，下方是共同的工具入口。</p><p><b>课程补充 · 委派约定</b>派发时注明目标、资料版本、授权和暂停条件。回传时交付产物、证据与未决事项。</p></aside>
 </div>
 
 <!--
-这是一组双向关系。返回结果后主方仍负责继续推进，推进权的转交需要另一项明确决定。
+图中各角色按约定交接控制权，执行角色完成后交回负责人。委派时明确哪些上下文可传递、哪些工具能调用。主方复核回传的证据，继续承担整体验收责任。转交批准权需要另行授权。
 -->
 
 ---
@@ -343,11 +325,7 @@ title: "按依赖选择协作方式"
 </div>
 
 <!--
-上图读上一步到下一步的依赖，下图读同时执行的分支和汇总点。两个图分别支持接力和分支汇总。同题择优还需要共同标准和完整候选，由文字补充。
-
-先确认能拆开的范围，再判断产物是彼此依赖、需要组合还是互为候选。三者的终点检查不同。
-
-同题择优另需多个完整候选和同一评价标准。选择协作方式时，把交接、汇总和评审开销一并计入。
+先看产物之间的关系。上图按依赖接力，交接时核对前置产物。下图中独立分支汇总后复验组合结果。同题择优还需要多个完整候选和共同标准。选择协作方式时，一并计入交接、汇总与评审成本。
 -->
 
 ---
@@ -365,12 +343,12 @@ title: "派工、归属与汇总责任"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/anthropic-orchestrator-workers.webp" alt="编排者分派工作并汇总返回" /><figcaption><a href="https://www.anthropic.com/research/building-effective-agents#workflow-orchestrator-workers" target="_blank" rel="noopener">原图 · Anthropic</a> · 延伸阅读　<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building effective agents</a>　·　<a href="https://etcd.io/docs/v3.6/learning/api/#transaction" target="_blank" rel="noopener">etcd.io</a></figcaption></figure>
-<aside><p>按能力、权限和可用资料选人，无人合适时暂停。限定再委托范围，单方能完成并核验时停止拆分。</p><p>本层负责人汇总产物、查遗漏与冲突。并行候选分别登记，互斥认领须原子核验条件并更新归属。</p></aside>
+<figure><ProjectionImage src="/figures/anthropic-orchestrator-workers.webp" alt="左侧编排者将工作分给三次模型调用，右侧汇总者合并结果并输出。" /><figcaption><a href="https://www.anthropic.com/research/building-effective-agents#workflow-orchestrator-workers" target="_blank" rel="noopener">原图 · Anthropic</a> · 延伸阅读　<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building effective agents</a>　·　<a href="https://etcd.io/docs/v3.6/learning/api/#transaction" target="_blank" rel="noopener">etcd.io</a></figcaption></figure>
+<aside><p>按能力、权限和可用资料选执行者，无合适者就暂停。限制再委托，单方能完成并核验就停止拆分。</p><p>负责人登记各候选，复核汇总结果有无遗漏或冲突。同一工作项保留目标，重新派工另记一次执行尝试。</p></aside>
 </div>
 
 <!--
-图解释拆分、分派与汇总。任务板记录归属，能否避免相互覆盖还取决于认领与写入控制。
+图中左侧编排者派工，三次模型调用的结果交给右侧汇总者。每次尝试单独记录编号、执行者和版本。恢复会话前，先核对当前有效尝试。互斥认领时，核验领取条件与更新归属必须作为一个原子操作完成，避免多个执行者同时认领。
 -->
 
 ---
@@ -388,17 +366,17 @@ title: "任务认领与租约"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/references/kleppmann-fencing-tokens.png" alt="客户端一暂停期间租约到期。存储端先接受序号 34 的写入，再拒绝携带旧序号 33 的迟到写入。" /><figcaption><a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html" target="_blank" rel="noopener">原图 · Martin Kleppmann · Fencing tokens</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></figcaption></figure>
-<aside><p><b>从左向右读时间</b>同一互斥范围要原子认领。客户端一暂停时租约到期，客户端二获发更大的授权序号。</p><p><b>看底部存储端</b>存储端接受 34 后，拒绝迟到的 33。旧执行者此前已经产生的效果仍须单独查证。</p></aside>
+<figure><ProjectionImage src="/figures/references/kleppmann-fencing-tokens.png" alt="同一资源的新租约获得更大的授权序号。存储端接受新序号后，拒绝携带较小序号的迟到写入。" /><figcaption><a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html" target="_blank" rel="noopener">原图 · Martin Kleppmann · Fencing tokens</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></figcaption></figure>
+<aside><p><b>租约限定认领期限</b>租约到期后，旧执行者仍可能运行。新执行者认领同一资源时获得更大的授权序号。</p><p><b>存储端核验写入</b>存储端为每项资源记录已接受的最大授权序号，拒绝携带较小序号的写入。</p></aside>
 </div>
 
 <!--
-租约到期后旧执行者仍可能在运行。按尝试号拒绝迟到回执只保护记录，保护目标状态还须在实际写入边界核验。
+协调方按尝试号将迟到回执归到原尝试，存储端按授权序号核验同一资源的写入。租约到期不会撤销已经产生的效果。新序号尚未到达存储端时，旧写入仍可能生效，接手前须核对目标状态。
 -->
 
 ---
-layout: full-figure
-class: integrated-slide
+layout: explain
+class: lesson-page
 title: "恢复会话与重新派工"
 ---
 
@@ -410,15 +388,17 @@ title: "恢复会话与重新派工"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/attempt-continuity.svg" alt="会话恢复延续原尝试，重新派工另记尝试和归属。" /><figcaption><a href="https://docs.temporal.io/workflow-execution/workflowid-runid" target="_blank" rel="noopener">AI4SE 教案图 · 标识区分参照 Temporal</a></figcaption></figure>
-<aside><p>接手前核对外部实际状态。旧回执归到原尝试，当前推进决定绑定有效尝试和产物。</p></aside>
-</div>
+<div class="delivery-page concise">
+<table class="delivery-table three"><thead><tr><th scope="col">核对项</th><th scope="col">恢复会话</th><th scope="col">重新派工</th></tr></thead><tbody>
+<tr><th scope="row"><i class="i-ph-clock" aria-hidden="true"></i>历史</th><td>读回原会话的对话和执行记录</td><td>从工作项读取目标、已确认进度和待决事项</td></tr>
+<tr><th scope="row"><i class="i-ph-users-three" aria-hidden="true"></i>执行尝试</th><td>核对原尝试是否仍有效，必要时另建尝试</td><td>新建尝试，登记执行者、权限和起始版本</td></tr>
+<tr><th scope="row"><i class="i-ph-arrows-clockwise" aria-hidden="true"></i>接续前</th><td>核实中断前的操作是否已经生效</td><td>核实哪些产物和检查结果仍适用于当前版本</td></tr></tbody></table>
+<p class="delivery-take">同一会话可以包含多次尝试。迟到的回执归入原尝试，当前决定依据有效尝试及对应产物。</p></div>
 
 <!--
-同一工作项可以恢复原会话，也可以建立新尝试重新派工。接续前核对原目标、当前有效尝试和仍可使用的产物版本，保留旧尝试的历史。
+会话标识用于找回交互历史，尝试标识用于核对本次执行。接手时以工作项的当前记录为准。旧版本的证据需要复核，旧回执不能覆盖新进度。
 
-选择会话是执行方式，选择可沿用的产物需要独立取证。不要让旧会话的进度覆盖最新状态。
+资料　[Temporal · 工作流标识与运行标识](https://docs.temporal.io/workflow-execution/workflowid-runid)
 -->
 
 ---
@@ -441,9 +421,9 @@ title: "跨会话接手需要保留的记录"
 </div>
 
 <!--
-信息的寿命决定更新责任。恢复时重新核对易变状态，避免把过时进度当作当前事实。
+读取旧记忆时，先对照当前工作项。若等待条件已改变，应按最新状态选择接续起点。
 
-使用跨度决定更新责任。读取旧记忆后，先核对易变状态，再选择接续起点。
+更新责任随复用范围变化。接手者核对本次进度，事实的维护者确认适用版本，工具的维护者提供复验入口。
 -->
 
 ---
@@ -461,14 +441,12 @@ title: "共享索引连接权威事实"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/authority-reference-index.svg" alt="共享索引定位权威记录，按版本回查原始输出与决定。" /><figcaption><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">AI4SE 教案图 · 交接资料参照 Anthropic</a></figcaption></figure>
-<aside><p>记录来源、有效版本和维护者。能访问材料仍须核对其有效性及写回决定的人。</p></aside>
+<figure><ProjectionImage src="/figures/references/anthropic-index-memory.png" alt="每次运行都加载指令、索引和已向用户报告的内容。笔记与进度按需读取，运行中可以写回。" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">原图 · William Hu / Anthropic · Memory</a></figcaption></figure>
+<aside><p><b>先看右列</b>每次运行加载指令、索引和已报告记录。笔记与任务进度按需读取。</p><p><b>课程补充 · 回查依据</b>共享条目标明来源、版本和维护人。发现冲突时，回到权威记录核对。</p></aside>
 </div>
 
 <!--
-索引保存产物位置、来源、有效版本、维护人和更新时间，帮助获准接手者定位材料。事实由权威记录维护，索引回指原始证据。访问可达性和内容有效性分别核对。
-
-共享位置便于发现，不能自动解决版本冲突。交接还要约定谁写回新的决定。
+图中展示文件如何分层读取。索引用于定位，读取权限和写回权限分别核对。共享记录还要注明更新时间。版本冲突由有权者裁决并写回决定，接手者按决定核验实际产物。
 -->
 
 ---
@@ -491,16 +469,12 @@ title: "队友交接与推进权"
 </div>
 
 <!--
-右半图展示 Claude Code 支持队友直接通信及共享任务，推进权移交、整体验收责任与写回要求是本课的交付约定。
-
-向主方返回局部结果，和把下一步交给队友，是两种不同关系。共享记录需要明确当前推进人和最近决定。
-
-交接前核对接手者的权限和资料可达性。工作项责任人保留整体验收决定。
+返回局部结果后，主方继续推进。要转交下一步，先核对接手者的权限和资料，再登记推进人及最近决定。右图展示 Claude Code 的队友通信与共享任务能力。本课约定由工作项责任人保留整体验收决定。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio process
 title: "局部通过后的集成验收"
 ---
 
@@ -512,18 +486,18 @@ title: "局部通过后的集成验收"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/team-acceptance.svg" alt="依赖变化后重新协商接口、更新任务，分别验收局部与组合结果。" /><figcaption><a href="https://docs.openclaw.ai/concepts/multi-agent#team-preset" target="_blank" rel="noopener">AI4SE 教案图</a></figcaption></figure>
-<aside><p>核对每份产物的有效版本、完整性、冲突与接口依赖，形成明确的组合候选。</p><p>按共同目标复验组合行为。将通过条件、剩余缺口、决定与责任人写回工作项。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/references/github-merge-queue.png" alt="合并队列按顺序列出待合入的变更。列表显示各项的排队状态，右侧显示队列统计。" /><figcaption><a href="https://github.blog/changelog/2023-02-08-pull-request-merge-queue-public-beta/" target="_blank" rel="noopener">原图 · GitHub · Merge queue</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" target="_blank" rel="noopener">检查条件</a></figcaption></figure>
+<aside><p><b>沿队列从上往下看</b>每项变更要和目标分支、排在它前面的变更一起检查。队列位置会影响受检组合。</p><p><b>课程补充 · 组合验收</b>核对各产物版本和接口依赖。按共同目标复验组合行为，登记结果、缺口与责任人。</p></aside>
 </div>
 
 <!--
-即使所有局部检查通过，组合时仍可能出现依赖错配。整体接受需要对应组合版本的证据。
+图中是 GitHub 发布的队列界面。实际检查规则以仓库配置为准。即使各项单独通过，组合后仍可能冲突。依赖或队列顺序改变时，要重新识别候选，按当前组合决定哪些检查须重跑。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio process
 title: "发起方式与执行位置"
 ---
 
@@ -536,14 +510,12 @@ title: "发起方式与执行位置"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/execution-coordinates.svg" alt="发起方式与实际执行位置是两个可独立选择的维度。" /><figcaption>AI4SE 教案图 · 发起和运行分别选择</figcaption></figure>
-<aside><p>按实际执行环境核对身份、可读写对象与恢复能力。远端执行也可以由交互入口发起。</p></aside>
+<figure><ProjectionImage src="/figures/references/cursor-deployment-options.png" alt="从同一台电脑发起工作，左侧交给 Cursor 托管，右侧使用团队自管的服务器、虚拟机或云资源。" /><figcaption><a href="https://cursor.com/blog/self-hosted-machines" target="_blank" rel="noopener">原图 · Cursor · Self-Hosted Machines</a></figcaption></figure>
+<aside><p><b>同一入口，两种去向</b>图中从开发者的电脑发起。左侧在 Cursor 托管机器上执行，右侧在团队管理的基础设施上执行。</p><p><b>课程补充 · 先核对位置</b>交互指令和外部事件都能触发工作。要到实际执行环境核对身份、工作区、数据权限和恢复入口。</p></aside>
 </div>
 
 <!--
-交互或事件决定谁发起运行，本地或远端环境决定工具在哪里执行。为执行位置核对身份、工作区、数据访问、权限与恢复入口。
-
-远端执行可以由交互触发，本地入口也可触发后台运行。先定位真实执行边界，再设计协调服务。
+发起位置和执行位置分开核对。团队自管的机器也可以部署在公有云。工作流中的作业可分配给不同运行器，接手时还要查实际的调度结果。
 -->
 
 ---
@@ -561,46 +533,40 @@ title: "常驻协调者与临时会话"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/anthropic-always-on-agent-cycle.gif" alt="持久收件箱和定时器唤醒运行，单次运行读取记忆和权限并产生出站消息" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#how-everything-fits-together" target="_blank" rel="noopener">原图来源 · William Hu / Anthropic，Building always-on agents</a></figcaption></figure>
-<aside><p><b>触发</b>定时器和收件箱可唤醒一次运行。</p><p><b>执行</b>当次会话读取记忆、核对权限，按需发出消息。</p><p><b>交接</b>协调者持续保存角色授权、工作项和产物版本。</p></aside>
+<figure><ProjectionImage src="/figures/anthropic-always-on-agent-cycle.gif" alt="定时器和用户答复通过收件箱唤醒运行。运行中读写记忆，逐次核对工具权限，按需经发件箱发送消息。" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#how-everything-fits-together" target="_blank" rel="noopener">原图来源 · William Hu / Anthropic，Building always-on agents</a></figcaption></figure>
+<aside><p><b>触发</b>定时器和沿底部返回的用户答复，都经收件箱唤醒运行。</p><p><b>执行</b>当次会话读取记忆、核对权限，按需发出消息。</p><p><b>课程补充 · 交接</b>协调者持续保存角色授权、工作项和产物版本。</p></aside>
 </div>
 
 <!--
-图说明跨运行持续存在的组件和一次运行的边界。长期角色的职责、委派和产物归属需由协调者另行保存。
-
-长期角色保存职责和授权边界，当次会话承载具体委派，返回产物随版本记录。协调者按需启动会话、接收产物并更新工作项，让角色可以跨尝试复用。
-
-长寿命角色与短寿命会话不必共用存储期限。后续能否继续，取决于任务状态和产物是否可查。
-
-委派时，协调者保存长期角色的职责与授权，按需启动临时会话。会话结束后，凭工作项与产物版本交接。
+协调者跨运行保存角色职责、授权和工作项，按需启动临时会话完成一次委派。会话结束时，将产物版本和待决事项写回工作项。角色记录和会话可以有不同的保留期限，接续时要能查到当前任务状态及对应产物。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide folio vertical
-title: "事件新建或唤醒工作项"
+class: integrated-slide
+title: "定时事件如何触发后续工作"
 ---
 
 ::header::
 
 <p class="course-topic">第 04 课　/　运行环境线上化</p>
 
-# 事件新建或唤醒工作项
+# 定时事件如何触发后续工作
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/references/anthropic-event-inbox.png" alt="处理器把事件写入收件箱并唤醒工作进程。会话标识关联已有工作，重复投递被丢弃。工作进程读取待处理事件，启动运行，等待结束后登记完成。" annotation="inbox" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">原图 · William Hu / Anthropic · Event inbox</a> · 事件栏中文概括</figcaption></figure>
-<aside><p><b>先按事件标识去重</b>处理器先写入收件箱，再唤醒工作进程。同一事件重复送达时，沿用原有记录。</p><p><b>按会话标识查找工作项</b>没有对应工作项时，按订阅决定是否新建。已有会话时，还要核对对象、版本和等待条件。</p><p><b>沿底部箭头看执行</b>工作进程读取待处理事件，启动或恢复运行，等运行结束后登记完成。</p></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/references/anthropic-timers.png" alt="运行设置跟进，用户设置计划。调度器查找已到期的定时器，向收件箱写入事件，触发后续运行。" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">原图 · William Hu / Anthropic · Timers</a></figcaption></figure>
+<aside><p><b>沿图读触发顺序</b>调度器检查跟进时间和周期计划。到期后向下方收件箱写入事件。</p><p><b>课程补充 · 匹配工作项</b>唯一匹配就核对唤醒条件，关联不清先待查。无匹配且符合订阅条件才新建。</p></aside>
 </div>
 
 <!--
-事件到达并不自动表示条件成立。系统需保存匹配结果和原工作项的关联。
+图中定时器决定何时产生事件。事件写入后按来源和事件标识去重，工作进程再按业务关联定位工作项。只有映射可靠时才能用会话标识查找。会话缺失无法证明工作项不存在。唤醒前核对对象、版本、等待条件和有效尝试，迟到回执归原尝试。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio vertical
 title: "收件箱的领取与处理状态"
 ---
 
@@ -612,17 +578,13 @@ title: "收件箱的领取与处理状态"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/external-effect-window.svg" alt="外部操作可能先于本地完成登记，二者之间存在中断窗口" /><figcaption>AI4SE 教案图 · <a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">Anthropic，Event inbox</a></figcaption></figure>
-<aside><p>收件箱保留来源、事件标识和领取状态。恢复时先查目标侧效果，已生效就补记，无法安全重试就交授权人。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/references/anthropic-event-inbox.png" alt="上方处理器写入事件并唤醒工作进程。表中标出已完成、重复丢弃和待处理的事件。下方工作进程读取待办、启动运行、等待结束，再标记完成。" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">原图 · William Hu / Anthropic · Event inbox</a></figcaption></figure>
+<aside><p><b>1–2　写入与唤醒</b>先写收件箱，再唤醒工作进程。表中同一标识的重复投递记为 dropped。</p><p><b>3–6　领取与登记</b>进程读取 pending 事件，启动运行，等运行结束后标记 done。</p><p><b>课程补充 · 中断后</b>本地登记可能滞后。重试前先查目标端是否已生效。</p></aside>
 </div>
 
 <!--
-记录事件来源、稳定标识、领取状态及重投关系。区分已领取、已产生外部效果和已登记完成。重复投递时先查询已有结果。
-
-执行者可能在产生效果后中断。只有领取记录时，不能直接断定外部操作尚未发生。
-
-恢复先核验目标状态。已经生效就沿用结果并补记。确认未生效，或状态不明但契约能防止重复生效时，才可在当前授权和次数上限内重试。仍无法判断且没有防重复保障时，交有权者处理。
+沿橙色编号读。Session 列用于关联会话，Status 列记录事件处理进度。事件去重只识别重复投递。执行前另记业务操作标识，恢复时用它查目标端。已生效就补记，只有领取记录时效果仍未知，须核对目标端防重条件。
 -->
 
 ---
@@ -640,12 +602,12 @@ title: "发件箱与可靠投递"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/outbox-commit-boundary.svg" alt="业务状态与待发意图共同提交。投递者读取已提交记录，向接收方异步发送或重投。" /><figcaption>AI4SE 教案图 · 依据 <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener">AWS，Transactional outbox</a></figcaption></figure>
-<aside><p>接收方需识别重复投递。消息送达、对方批准与任务完成由各自的证据分别确认。</p></aside>
+<figure><ProjectionImage src="/figures/references/aws-transactional-outbox.png" alt="左下虚线内的业务更新与发件箱写入在同一事务中提交。事件处理服务读取发件箱，向队列发送通知，由消费服务接收。" /><figcaption><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener">原图 · AWS · Transactional outbox</a> · <a href="./figures/references/AWS-CC-BY-SA-4.0.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<aside><p><b>1–2　同一事务</b>左下虚线框内，业务变更与待发消息一起提交或回滚。</p><p><b>3–5　异步投递</b>服务读出已提交的消息，交给队列。接收方还要防止重复生效。</p></aside>
 </div>
 
 <!--
-如果先更新状态后丢失待发意图，下游无法得知变化。发件箱解决这处一致性问题，接收端仍须控制重复效果。
+如果先更新业务状态，再单独保存发送意图，中途故障可能使消息丢失。图中的发件箱把待发记录和业务状态放进同一事务。接收方仍须核对消息标识。消息送达、对方批准与任务完成分别取证。
 -->
 
 ---
@@ -662,20 +624,18 @@ title: "审批答复与挂起动作"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/approval-binding.svg" alt="请求与答复的对象、版本、身份和期限匹配才可恢复。" /><figcaption><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener">AI4SE 教案图 · 暂停与批准状态参照 OpenAI Agents SDK</a></figcaption></figure>
-<aside><p>恢复前再读目标侧状态。审批只对相应动作生效，重复答复不应触发重复执行。</p></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/references/anthropic-outbox.png" alt="运行可保持静默、发送消息或请求用户决定。底部虚线表示请求可以经发件箱投递，也可以直接在应用界面呈现。" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">原图 · William Hu / Anthropic · Outbox</a> · <a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener">恢复规则 · OpenAI</a></figcaption></figure>
+<aside><p><b>图中下方 · 请求决定</b>运行在待审动作前暂停。请求可经发件箱送达，也可直接显示在应用里。</p><p><b>课程补充 · 恢复前核对</b>把答复与请求编号、目标版本和审批人匹配。重读目标状态，重复答复沿用原决定。</p></aside>
 </div>
 
 <!--
-审批请求保存编号、动作范围、目标版本与有权批准者，运行停在对应动作之前。答复只解除匹配的挂起条件。重复答复沿用已登记决定，过期答复保留记录并重新核验。
-
-继续执行前应再次核对外部状态。审批有效性和动作能否安全恢复是相邻的两项判断。
+图里的 pending 和 sent 说明消息投递状态。审批结果另行记录。恢复前核对请求编号、动作范围、目标版本、有权批准者和期限。只有匹配且有效的批准才能解除等待。重复答复不能触发重复执行，过期答复留档并重新核验。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio process
 title: "根据检查点恢复工作"
 ---
 
@@ -683,24 +643,22 @@ title: "根据检查点恢复工作"
 
 <p class="course-topic">第 04 课　/　运行环境线上化</p>
 
-# 根据检查点恢复工作
+# 根据检查点<br>恢复工作
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/recovery-evidence-fork.svg" alt="先核验目标侧，再按已生效、可安全重试或待裁定选择恢复方式。" /><figcaption><a href="https://docs.temporal.io/activity-definition#idempotency" target="_blank" rel="noopener">AI4SE 教案图 · 幂等契约参照 Temporal</a></figcaption></figure>
-<aside><p>本地检查点只能说明登记进度。先查目标记录，再核对重试标识、次数上限和现行授权。</p></aside>
+<figure><ProjectionImage src="/figures/references/aws-retry-after-delete.png" alt="首次创建成功但响应丢失，另一客户端删除资源。原客户端用同一标识再次请求，服务查到旧记录并返回语义等价的结果。" /><figcaption><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" target="_blank" rel="noopener">原图 · Malcolm Featonby / AWS · 迟到的重试</a></figcaption></figure>
+<aside><p><b>先看时间轴</b>A 创建后没收到响应。B 删除资源。A 用同一标识 123 重试，服务查到旧记录。</p><p><b>再看返回值</b>等价响应说明创建请求曾被处理。资源当前是否存在，还要查目标端。</p><p><b>课程补充 · 恢复</b>已生效就补记。确认未生效或防重仍有效时，才评估重试。</p></aside>
 </div>
 
 <!--
-中断可能发生在目标状态改变与检查点写回之间。单凭本地记录无法判断这一步是否可以重试。
-
-恢复先核验目标状态。已经生效就沿用结果并补记。确认未生效，或状态不明但契约能防止重复生效时，才可在当前授权和次数上限内重试。仍无法判断且没有防重复保障时，交有权者处理。
+检查点只记本地进度。确认未生效要排除迟到生效。效果未知时，核对原操作标识、参数、作用范围与防重期限，无法确认就暂停查证。错误可恢复且有授权和额度才重试。不可恢复则终止留证，越权或超额就移交。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio process
 title: "一个工作项的多次执行尝试"
 ---
 
@@ -713,17 +671,17 @@ title: "一个工作项的多次执行尝试"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/work-item-lifecycle.svg" alt="旧回执归档至原尝试，当前交付按实际候选版本验收。" /><figcaption><a href="https://multica.ai/docs/developers/architecture" target="_blank" rel="noopener">AI4SE 教案图</a> · 延伸阅读　<a href="https://github.com/OpenHands/extensions/blob/main/skills/software-factory/SKILL.md" target="_blank" rel="noopener">OpenHands · 交付工作流</a></figcaption></figure>
-<aside><p>工作项保持目标和责任，多次尝试各自记录会话、产物、版本与检查。</p><p>验收只引用对当前候选有效的证据。迟到的旧回执归档到原尝试。</p></aside>
+<figure><ProjectionImage src="/figures/references/github-copilot-sessions.png" alt="同一拉取请求下有两次会话。左侧选择会话，右侧显示选中会话的状态、时长和操作记录。" /><figcaption><a href="https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/" target="_blank" rel="noopener">原图 · GitHub · Copilot 会话记录</a></figcaption></figure>
+<aside><p><b>图中 · 同一拉取请求</b>左侧列出两个会话。右侧的完成状态和时长只属于选中的会话。</p><p><b>课程补充 · 识别有效尝试</b>工作项保留目标和责任。按尝试编号关联会话、产物版本和检查，迟到回执归原尝试。</p></aside>
 </div>
 
 <!--
-工作项保留当前有效尝试的引用，历史尝试保留当时的产物。迟到回执进入原尝试的历史记录。处理当前交付时仍要回到待验候选，确认版本与规格是否匹配。
+会话与执行尝试需要显式关联。一个工作项可以经历多次尝试，恢复同一会话也可以产生新尝试。先找出当前有效尝试，再核验候选版本和适用证据，不能按回执到达的先后选择报告。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio process
 title: "从工作项定位可审查变更"
 ---
 
@@ -735,13 +693,13 @@ title: "从工作项定位可审查变更"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/review-ready.svg" alt="工单进入隔离执行，差异和检查记录回到原工单供审查。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><p>从工作项进入有效尝试，找到实际候选提交、差异、检查及未决事项。</p><p>接手者从复跑入口独立读取原始结果，明确送审版本和当前等待的决定。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/references/vercel-implementation.png" alt="机器人在工单中附上拉取请求，并分节描述变更、测试、端到端验证和文档。" /><figcaption><a href="https://vercel.com/blog/building-a-software-factory-for-ai-sdk" target="_blank" rel="noopener">原图 · Vercel · Feature implementation</a></figcaption></figure>
+<aside><p><b>图中 · 回到变更</b>从顶部链接进入拉取请求。下方 Testing 和 End-to-end Validation 列出实现方报告的检查。</p><p><b>接手时 · 回到证据</b>核对有效尝试、受检提交和差异。打开原始结果，确认复跑入口、未决问题和待审版本。</p></aside>
 </div>
 
 <!--
-送审材料建立从目标到候选的路径。审查者仍要核对本次变更是否满足授权范围。
+工单中的报告帮助定位变更。接手者还要验证链接指向当前候选、结果对应实际受检版本，并核对哪些行为已有独立证据，哪些仍待确认。
 -->
 
 ---
@@ -758,18 +716,18 @@ title: "独立行为检查与批准权"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/independent-behavior.svg" alt="复核者依据独立标准，在受控环境执行受检候选并观察结果。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><p>独立维护预期、评价协议、允许误差与未覆盖条件。在受控依赖下运行实际候选。</p><p>从观察位置独立取回原始结果并登记偏差。获授权者依据对应版本的证据接受或退回。</p></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/references/vercel-feature-review.png" alt="评审机器人给出 approved，列出已实现的内容，并注明未发现疑虑。" /><figcaption><a href="https://vercel.com/blog/building-a-software-factory-for-ai-sdk" target="_blank" rel="noopener">原图 · Vercel · Feature review</a></figcaption></figure>
+<aside><p><b>先看署名和结论</b>图中 approved 是评审机器人的判断。下方列出它核对过的实现内容。</p><p><b>再查行为证据与批准权</b>按独立标准复验同一候选，记录偏差。由获授权者依据实测决定接受或退回。</p></aside>
 </div>
 
 <!--
-预期由独立于生成结果的依据确定。检查产生事实和判断材料，交付批准由授权关系决定。
+复核方独立维护预期、评价协议、允许误差和覆盖范围。使用受控依赖运行候选，从观察位置取回原始结果。机器人的评审结论、行为检查和合入授权分别留证。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio process
 title: "返工后重新核对合并条件"
 ---
 
@@ -777,19 +735,17 @@ title: "返工后重新核对合并条件"
 
 <p class="course-topic">第 04 课　/　工单与交付验收</p>
 
-# 返工后重新核对合并条件
+# 返工后重新<br>核对合并条件
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/candidate-evidence-binding.svg" alt="返工前后两个候选的提交、依赖和检查结论分别绑定" /><figcaption><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" target="_blank" rel="noopener">AI4SE 教案图 · 组合候选复验参照 GitHub 合并队列</a></figcaption></figure>
-<aside><p>历史检查解释为何返工。新候选须复跑必需检查，由有权者核对当前批准，再决定合入。</p></aside>
+<figure><ProjectionImage src="/figures/references/github-merge-checks.png" alt="上方评审已批准，下方检查列表仍有一项失败、一项跳过。页面分别呈现批准与检查状态。" /><figcaption><a href="https://github.blog/changelog/2025-03-04-improved-pull-request-merge-experience-is-now-generally-available/" target="_blank" rel="noopener">原图 · GitHub · 合并检查</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" target="_blank" rel="noopener">合并队列</a></figcaption></figure>
+<aside><p><b>先读批准，再读检查</b>上方显示评审已批准。下方仍有失败和跳过的检查，要逐项核对哪些是必需项。</p><p><b>返工后重新核对</b>对新候选复跑必需检查，确认批准仍然有效，再由有权者决定合入。</p></aside>
 </div>
 
 <!--
-返工产生新提交。旧反馈保留为历史，受影响的检查与审查需指向当前组合候选。必需检查齐备、当前决定有效后，由有权限者推进合并并更新工作项。
-
-核对的是现在要合入的版本。历史通过记录有助于比较，不能自动替代新版本的必需证据。
+同一页的评审结果和检查状态分别提供证据。检查失败或跳过的处理取决于适用规则。进入合并队列后还要核验当前组合候选。旧记录用于解释返工，获准合入后再更新工作项。
 -->
 
 ---
@@ -807,14 +763,12 @@ title: "从执行完成到效果验收"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/delivery-evidence-milestones.svg" alt="执行、合入、部署与效果验收四类记录各自绑定责任人和版本。" /><figcaption><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">AI4SE 教案图 · 部署与效果的测量边界参照 Google SRE</a></figcaption></figure>
-<aside><p>登记时关联实际版本。完成部署只确定制品已到目标环境，效果仍由观察证据与授权决定。</p></aside>
+<figure><ProjectionImage src="/figures/references/github-artifact-deployments.png" alt="左上显示制品和存储库，右侧列出源仓库与摘要，橙框标出关联的部署记录。" /><figcaption><a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/linked-artifacts" target="_blank" rel="noopener">原图 · GitHub Docs · 制品与部署记录</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>按摘要追到环境</b>从受检提交追到构建制品，核对右下角 Digest，再从左下橙框找到关联部署。</p><p><b>课程补充 · 核对效果</b>确认目标环境实际运行的版本，再查观察窗口内的业务结果和验收决定。</p></aside>
 </div>
 
 <!--
-执行者登记产物，合并授权者登记获准提交，部署方登记制品摘要与环境。效果验收者依据观察窗口与基线判断目标达成情况，登记决定及未决影响。
-
-每个状态由不同事实支撑。进程结束、提交合并、制品上线和目标达成分别需要证据。
+执行者登记产物与检查，合并授权者登记获准提交。部署方核对构建、摘要和实际运行版本。图中的关联记录只能帮助定位部署。验收人仍须查观察窗口、基线和实测，登记决定与剩余影响。
 -->
 
 ---
@@ -831,13 +785,13 @@ title: "部署后的观察与结案"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/closure-observation-window.svg" alt="状态改变后观察到约定复查点，信息不足时延长窗口。" /><figcaption><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">AI4SE 教案图 · 观察窗口参照 Google SRE</a></figcaption></figure>
-<aside><p>部分恢复应登记剩余影响与接手人。达到既定条件时，保留版本、基线和实测，由结案授权者决定关闭。</p></aside>
+<div class="atlas wide paired-charts">
+<figure><ProjectionImage src="/figures/references/google-sre-rollout.webp" alt="直接发布后，整体 HTTP 500 错误比例上升至约两成。" /><figcaption><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 16-2</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · 直接发布</figcaption></figure><figure><ProjectionImage src="/figures/references/google-sre-canary.webp" alt="同一纵轴尺度下，金丝雀发布的整体错误比例接近底部。" /><figcaption><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 16-3</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · 金丝雀发布</figcaption></figure>
+<aside><p><b>同一刻度看总体影响</b>右图只放出少量流量，总体错误率较低。还要按版本检查候选本身。</p><p><b>课程补充 · 结案条件</b>在约定窗口复核恢复证据。仍有影响就登记范围与接手人，证据不足则继续观察。</p></aside>
 </div>
 
 <!--
-停止暴露并不等于影响已消除。交接时同时保留处置记录、恢复证据和仍需观察的部分。
+两图横轴为时间，纵轴均为每秒 HTTP 500 错误所占百分比。限制暴露范围能压低总体错误率，候选版本本身仍可能有问题。回到第三课的分版本口径，按约定窗口对照版本、基线和实测。符合结案条件后，由授权者决定关闭。
 -->
 
 ---
@@ -856,22 +810,16 @@ title: "跨团队平台共享哪些能力"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/doordash-flux-architecture.webp" alt="Flux 从事件进入工作流，连接隔离沙箱，经 Agent Gateway 访问资料、系统、部署和更新能力。" /><figcaption><a href="https://careersatdoordash.com/blog/delegating-engineering-work-to-cloud-based-agents/" target="_blank" rel="noopener">原图 · DoorDash Engineering · How the Flux Ecosystem Works Together</a></figcaption></figure>
-<aside><p><b>从事件到执行</b>事件触发 Playbooks，工作流与隔离沙箱交互。</p><p><b>从网关到外部能力</b>沿 Agent Gateway 下方的分支，核对可用资料、系统与发布权限。</p></aside>
+<aside><p><b>上方 · 触发与执行</b>事件触发 Playbooks，工作流与隔离沙箱交互。</p><p><b>下方 · 网关的四个分支</b>从左到右依次是资料、代码与系统、部署、报告与通知。沿各分支另查实际授权。</p></aside>
 </div>
 
 <!--
-从上至下读取事件、工作流与沙箱、网关和外部能力。该设计及其使用规模不能单独证明团队效率提升。
-
-项目原本分别维护入口、环境与权限。DoorDash Flux 的设计用共享工作流、沙箱和工具授权接手其中部分职责。设计说明支持组件关系，采用量反映使用规模。迁移前核对环境、身份、权限和维护责任，再用同类任务比较质量与成本。
-
-Flux 的文章用于辨认共享执行路径上的组件和责任。采用次数说明负载规模，运行记录可揭示排队和失败位置，只有控制任务构成、权限和评价标准的比较才适合估计效果。迁移判断需纳入本地维护与异常接手成本。
-
-迁移前需另行确认环境、身份、授权和维护责任，再按同类任务比较质量与成本。
+架构图说明共享职责，采用量反映使用规模，二者都无法单独证明效率提升。迁移前核对平台能接手哪些工作流、环境和授权管理，明确身份与维护责任。固定任务构成、权限和评价标准，再按约定目标比较质量、等待和成本，计入本地维护与异常接手投入。
 -->
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio
 title: "在干净工作区验证复用资格"
 ---
 
@@ -879,17 +827,17 @@ title: "在干净工作区验证复用资格"
 
 <p class="course-topic">第 04 课　/　跨团队平台</p>
 
-# 在干净工作区验证复用资格
+# 在干净工作区<br>验证复用资格
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/clean-workspace-comparison.svg" alt="在原工作区和干净工作区按同一输入执行，再比较结果。" /><figcaption><a href="https://reproducible-builds.org/docs/definition/" target="_blank" rel="noopener">AI4SE 教案图 · 固定构建输入参照 Reproducible Builds</a></figcaption></figure>
-<aside><p>采用前确认实际授权与运行结果，指定长期维护者、变更通知范围及重新验证的责任人。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/references/reproducible-quickstart.png" alt="先规定哪些产物需要一致，再构建两次。结果不同则排查，相同则改变条件再次验证。" /><figcaption><a href="https://reproducible-builds.org/docs/getting-started/" target="_blank" rel="noopener">原文截图 · Reproducible Builds · Quickstart</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<aside><p><b>沿回路看两次构建</b>先定义要比较的产物。结果不同就定位差异，一致后再改变条件复测。</p><p><b>课程补充 · 跨团队复用</b>在干净工作区固定输入复跑，核实依赖版本、执行身份、数据权限和实际结果。</p></aside>
 </div>
 
 <!--
-本项目可运行是起点。目标团队的身份、数据边界和依赖版本仍须单独验证。
+可复现构建对指定产物要求逐字节相同。复用工作流要事先约定适合它的验收标准。原项目通过后，目标团队还要独立验证，并指定维护者、变更通知范围与复验责任人。
 -->
 
 ---
@@ -906,13 +854,14 @@ title: "开工治理与交付治理"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/org-governance.svg" alt="授权后隔离执行，提交交付评审，需修改时退回受控执行。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><p>开工前核对预算、权限和资源范围，记录放行依据及负责人。</p><p>交付时核验候选、检查与批准条件，由平台在相应关口执行并保存决定。</p></aside>
+<div class="atlas gate-pair">
+<figure><ProjectionImage src="/figures/references/github-run-gate.png" alt="拉取请求中的两项工作流等待批准，另一个状态显示分支没有冲突。" /><figcaption><a href="https://github.blog/open-source/maintainers/github-actions-update-helping-maintainers-combat-bad-actors/" target="_blank" rel="noopener">原图 · GitHub · 首次贡献的运行审批</a></figcaption></figure>
+<figure><ProjectionImage src="/figures/references/github-deploy-gate.png" alt="部署保护规则列出等待的环境及 Start all waiting jobs 旁路操作。" /><figcaption><a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments" target="_blank" rel="noopener">原图 · GitHub Docs · 部署保护规则</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>上图 · 允许运行</b>两项工作流等待审批。分支没有冲突，仍须核对运行权限、资源和预算。</p><p><b>下图 · 允许部署</b>橙框是绕过等待的入口。交付时核验候选、必需检查及批准范围，单独记录例外。</p></aside>
 </div>
 
 <!--
-平台可以强制实施已约定的规则。制定标准、批准例外与实际执行的权限要能分别追查。
+两图来自不同文档。第一张展示特定配置下首次贡献的审批，第二张显示具有旁路权限时可见的操作。按项目规则记录负责人和依据，分别追查规则制定、例外批准和平台执行。
 -->
 
 ---
@@ -929,15 +878,14 @@ title: "按验收吞吐与等待调整并行度"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/acceptance-capacity-feedback.svg" alt="在同一时点读取累计进入量与累计验收量的垂直差。" /><figcaption><a href="https://dora.dev/capabilities/wip-limits/" target="_blank" rel="noopener">AI4SE 教案图 · 在制与下游容量参照 DORA</a></figcaption></figure>
-<aside><p>在任务构成和负载可比时调整并行度。若执行提速而验收端积压，先核对评审容量及交接条件。</p></aside>
+<div class="atlas wide paired-charts">
+<figure><ProjectionImage src="/figures/references/azure-cfd-metrics.png" alt="横轴是时间，纵轴是工作项数量。垂直箭头表示在制数量，水平箭头表示周期和前置时间。" /><figcaption><a href="https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cumulative-flow-cycle-lead-time-guidance" target="_blank" rel="noopener">原图 · Microsoft Learn · 累积流图</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><ProjectionImage src="/figures/references/azure-cfd-bulge.png" alt="浅蓝色活动区间先变厚后变薄，箭头指向积压区域。" /><figcaption><a href="https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cumulative-flow-cycle-lead-time-guidance" target="_blank" rel="noopener">原图 · Microsoft Learn · 在制积压</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>左图 · 看纵向厚度</b>同一时点沿纵轴数在制项。验收吞吐另算，用窗口内新增验收件数除以窗口时长。</p><p><b>右图 · 找变厚的区间</b>积压增加时先查评审容量。单项等待要查进入待验收和开始验收的时间戳。</p></aside>
 </div>
 
 <!--
-执行时长下降、等待上升提示瓶颈可能转移。核对到达量、任务构成、各环节队列和服务能力。以已验收吞吐、质量与积压为反馈，受控调整并发，再比较相同范围的工作。
-
-更多执行者可能增加评审负荷。只有在负载和工作构成可比时，才适合解释并发调整后的变化。
+两图是不同示意，关闭与验收的映射须先约定。期末待验收量等于期初积压加进入量，减去验收量与其他退出量。未开验的单列截至当前的等待。任务构成、负载和判据可比时，调整并行度再比较吞吐、等待与质量。
 -->
 
 ---
@@ -966,8 +914,8 @@ title: "跨系统委派与本地验收"
 -->
 
 ---
-layout: full-figure
-class: integrated-slide
+layout: explain
+class: lesson-page
 title: "用状态、推进条件与决定权连接六组职责"
 ---
 
@@ -979,12 +927,20 @@ title: "用状态、推进条件与决定权连接六组职责"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/composition-shared-record.svg" alt="六组职责按需读取或更新同一工作项的当前尝试、产物版本和决定。" /><figcaption>AI4SE 教案图 · 本课六组职责汇总</figcaption></figure>
-<aside><p>条件和决定权随职责而变。用同一工作项关联尝试、版本与证据，核对当前谁能推动下一步。</p></aside>
+<div class="delivery-page concise">
+<table class="delivery-table duty-index">
+<thead><tr><th scope="col">职责与回查页</th><th scope="col">同一工作项中查什么</th><th scope="col">谁能决定下一步</th></tr></thead>
+<tbody>
+<tr><th scope="row"><Link :to="6">本地入口<small>06 ↗</small></Link></th><td>会话输入与工具返回</td><td>开发者核对改动，决定是否继续</td></tr>
+<tr><th scope="row"><Link :to="10">工作流<small>10 ↗</small></Link></th><td>规格版本与检查结果</td><td>工作流按规则推进，争议交责任人</td></tr>
+<tr><th scope="row"><Link :to="20">跨会话编排<small>20 ↗</small></Link></th><td>有效尝试与接手人</td><td>协调者确认归属后转交推进权</td></tr>
+<tr><th scope="row"><Link :to="25">在线运行<small>25 ↗</small></Link></th><td>事件、检查点与外部效果</td><td>工作进程确认唤醒条件，再安全接续</td></tr>
+<tr><th scope="row"><Link :to="32">工单验收<small>32 ↗</small></Link></th><td>组合候选、报告与审批</td><td>获授权者依据当前证据作出决定</td></tr>
+<tr><th scope="row"><Link :to="37">共享平台<small>37 ↗</small></Link></th><td>身份、资源与例外记录</td><td>平台执行既定规则，有权者批准例外</td></tr>
+</tbody></table>
+<p class="delivery-take">从工作项找到有效尝试，再核对产物版本、检查证据和最新决定。六组职责可以按需组合。</p>
 </div>
 
 <!--
 下一课把这些职责放回实际产品，分开看人从哪里接入、代码在哪里执行、任务由谁推进，再沿着逐轮协作、单项委托和持续委托，说明工作流如何演进、团队该怎样选型和建设。
 -->
-

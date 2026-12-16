@@ -24,10 +24,10 @@ title: "Agent 与项目 Harness"
 
 <div class="cover-copy"><p>每次修改都要留下<br>可复验的证据。</p><p>把验收条件接到可运行的检查，再用独立复验判断项目 Harness 的配置是否改善交付。</p></div>
 
-<img class="chapter-sketch" src="/figures/chapters/2-1.svg" alt="验收依据决定检查什么，实际结果决定是否还需修改。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/jain-behavioral-harness.png" alt="编码 Agent 使用插件运行 API 测试。测试调用待测服务并向插件报告结果，服务依赖由 HTTP 和 Kafka 模拟程序提供。" /><figcaption><span>沿左下方的测试请求和报告，找回传路径。</span><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheInnerLoopBehavioralHarness" target="_blank" rel="noopener">原图 · Naresh Jain · Behavioral harness</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
-第一课给出了单次运行的上下文、工具和权限边界。本课先看团队已有的工程反馈，再把这些能力接到运行路径。
+第一课给出了单次运行的上下文、工具和权限边界。本课先看团队已有的工程反馈，再把这些能力接到运行路径。图中 BFF 为前端提供后端服务。紫框表示辅助验证的组件，课程关注测试如何把证据送回执行者。
 -->
 
 ---
@@ -64,7 +64,7 @@ title: "验收、验证与交付"
 
 <p class="course-lead">从行为预期到带版本的实测结果。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/2-3.svg" alt="将预期行为与对应候选的实测结果逐项对照。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/gitlab-pipeline-stages.png" alt="GitLab 按 Build、Test、Deploy 三列组织流水线，九项作业各自显示运行状态。" /><figcaption><span>绿色对勾标明作业状态。验收仍要核对受检版本。</span><a href="https://docs.gitlab.com/ci/pipelines/#group-jobs-by-stage-or-needs-configuration" target="_blank" rel="noopener">原图 · GitLab · Pipeline stages</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
 
 <!--
 检查层次取决于需要观察的效果。验证完成后，还要核对实际送入目标环境的制品。
@@ -72,7 +72,7 @@ title: "验收、验证与交付"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "从意图确认业务预期"
 ---
 
@@ -80,13 +80,13 @@ title: "从意图确认业务预期"
 
 <p class="course-topic">第 02 课　/　验收、验证与交付</p>
 
-# 从意图确认业务预期
+# 从意图确认<br>业务预期
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/04-decision-evidence.svg" alt="已确认的行为作为验收条件，争议范围保留影响与裁定人。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>确认行为的适用范围</b><p>采用有来源和生效范围的预期。未决条件登记影响和裁定人，确认后再写入验收依据。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/cucumber-example-map.png" alt="黄卡记录需求，蓝卡列出业务规则，绿卡说明规则的具体表现。右侧粉卡单列待确认的问题。" /><figcaption><a href="https://cucumber.io/blog/bdd/example-mapping-introduction/#how-it-works" target="_blank" rel="noopener">原图 · Matt Wynne · Example Mapping</a> · <a href="./figures/lesson-02-sources/CUCUMBER-WEBSITE-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>从黄卡读到绿卡</b>从需求找到蓝卡上的规则，再看下方绿卡如何说明行为。</p><p><b>右侧粉卡 · 待确认</b>登记未决问题的影响和裁定人。确认适用范围后，再写入验收依据。</p></aside>
 </div>
 
 <!--
@@ -109,15 +109,15 @@ title: "验收条款与观察位置"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/05-observation.svg" alt="获准操作触发范围内的状态变化，在外部观察点读取结果。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>选定断言的观察位置</b><p>注明起始条件、允许触发的操作及预期变化。能在约定边界取得证据的人负责复核。</p></div></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/lesson-02-sources/cucumber-gherkin-steps.png" alt="Given 与 And 写明起始条件，When 是核对清单，Then 表示没有需要再买的物品。" /><figcaption><a href="https://cucumber.io/docs/gherkin/reference/#and-but" target="_blank" rel="noopener">原文截图 · Cucumber · Gherkin</a> · <a href="./figures/lesson-02-sources/CUCUMBER-WEBSITE-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>读 Given、When、Then</b>先看起始条件，再看触发操作，最后找出可观察的预期结果。</p><p><b>选定观察位置</b>从承诺的边界取证，写明谁能复核，以及哪些偏差需要退回。</p></aside>
 </div>
 
 <!--
-一条条款交代前置状态、触发操作和可观察结果。明确从哪个边界观察外部效果，谁可取得证据，以及何种偏差必须退回。
+图中 Given 和后续 And 列出已有物品。When 是核对清单，Then 描述预期结果。
 
-在不同层次看到的成功含义各异。选观察位置时要覆盖所承诺的结果。
+验收还要指定允许的操作、复核人和取证位置。内部步骤成功，仍需从约定边界验证承诺的结果。
 -->
 
 ---
@@ -186,11 +186,9 @@ title: "单元测试界定局部规则"
 </div>
 
 <!--
-原图同时画出 solitary 与 sociable 两种单元测试范围。协作者是否替代取决于隔离需要，判定结论应回到实际受测边界。
+单元测试只支持实际受检范围内的结论。先确定单元、输入、可观察输出和断言。按隔离需要选择替代协作者（solitary）或保留真实协作者（sociable）。
 
-确定受测单元、输入边界、可观察输出和相应断言。控制与判断无关的外部依赖，让偏差能定位到局部规则。
-
-断言通过说明给定输入满足预期。与真实依赖的连接行为要在相应边界验证。
+断言通过说明给定输入满足预期。用替身隔开的连接还需另验。
 -->
 
 ---
@@ -213,11 +211,9 @@ title: "组件测试控制外部依赖"
 </div>
 
 <!--
-图中的 Component Test Boundary 标出受检范围。这是原文讨论的进程外组织方式，组件测试也可以在进程内进行。
+从公开入口驱动组件内的多个单元，观察整体输出和状态。外部依赖受控，替身须符合接口约定，才能复现正常、失败和恢复条件。
 
-从组件公开入口驱动内部多个单元，观察组件整体输出与状态。在外部接口处控制依赖，使正常、失败与恢复条件可重复。
-
-替代依赖必须符合被依赖接口的约定。下一层检查直接观察真实连接处可能出现的偏差。
+图中边界标出进程外测试的范围。组件也可以在进程内受检。下一层再查真实连接。
 -->
 
 ---
@@ -240,16 +236,14 @@ title: "集成测试检验真实连接"
 </div>
 
 <!--
-两个局部范围用于说明连接可以单独受检。对外部系统的读写结果需到相应边界观察。
+集成测试可以只检验一对组件之间的真实连接。沿图中两处边界分别核对调用、数据传递和目标状态。
 
-选定需要真实协作的组件及连接，观察数据、调用和状态是否按约定传递。记录双方版本、依赖环境和实测结果，明确未纳入的连接。
-
-集成范围可以只有一对组件。价值来自真实边界上的观察，不能单凭受测代码规模判断覆盖面。
+登记双方版本、依赖环境、实测结果和未覆盖的连接。受测代码规模无法单独说明覆盖范围。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "契约验证连接两侧的证据"
 ---
 
@@ -262,12 +256,12 @@ title: "契约验证连接两侧的证据"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/11-contract-surfaces.svg" alt="分别取得调用方交互与提供方规范的验证依据，再按版本比对。" /><figcaption>AI4SE 教案图 · <a href="https://pactflow.io/blog/bi-directional-contracts/" target="_blank" rel="noopener">PactFlow · 双向契约</a></figcaption></figure>
-<aside><div><b>两侧独立验证</b><p>调用方测试登记所需交互，提供方验证实现与规范。按版本比较两份契约；经典契约验证则对提供方重放交互。</p></div></aside>
+<figure><ProjectionImage :labels="['调用方契约', '跨契约检查', '提供方规范']" src="/figures/lesson-02-sources/pactflow-bidirectional.png" alt="左侧调用方测试产生交互契约，右侧提供方验证实现和规范，中间比较两份契约是否兼容。" /><figcaption>原图 · <a href="https://pactflow.io/blog/bi-directional-contracts/" target="_blank" rel="noopener">PactFlow · 双向契约验证</a></figcaption></figure>
+<aside><p><b>两侧独立验证</b>左侧调用方用测试记录所需交互。右侧提供方核对实现与规范。</p><p><b>中间比对契约</b>按版本判断规范能否覆盖调用方所需的交互。</p></aside>
 </div>
 
 <!--
-调用方可以说明实际用到了什么，提供方可以说明候选实现与所发规范是否一致。跨契约检查要把这两侧的证据关联到具体版本。部署决定再增加目标环境中已登记的对端版本，这一步将在合入候选复验之后处理。
+图中两侧各自验证，再把两份契约关联到具体版本检查兼容性。经典契约验证则向提供方重放调用方记录的交互。决定能否部署时，还要查目标环境中的对端版本。
 -->
 
 ---
@@ -290,16 +284,14 @@ title: "端到端测试观察完整路径"
 </div>
 
 <!--
-原图给出系统组合与外部边界。具体检查路径及其终点由有效验收条件决定。
+按验收条件确定入口和观察终点，优先覆盖高风险路径。在真实或接近目标的环境观察最终外部状态，固定起始数据，记录依赖版本与清理条件。
 
-从使用者入口驱动关键路径，在真实或接近目标的环境观察最终外部状态。固定起始数据，记录依赖版本与清理条件，按成本选择高风险路径。
-
-完整环境扩大了可观察范围，也增加了失败来源。将路径证据绑定到待合入候选，避免沿用旧提交结果。
+完整环境也会增加失败来源。路径证据须绑定到待合入的候选版本。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "合入前复验实际候选提交"
 ---
 
@@ -312,19 +304,19 @@ title: "合入前复验实际候选提交"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/merge-candidate.svg" alt="两个分支从共同基线分开，当前版本组成受检合并提交" /><figcaption>AI4SE 教案图 · 合并提交的版本关系 · <a href="https://docs.github.com/en/pull-requests/reference/status-checks" target="_blank" rel="noopener">GitHub · 状态检查</a></figcaption></figure>
-<aside><div><b>本地检查</b><p>工作区的验证结果只对应本地基线及改动。</p></div><div><b>合入关口</b><p>采用合并提交时，目标分支与变更分支共同决定候选内容。把必需检查和制品摘要关联到实际候选，版本变化后复核。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/github-checks-by-commit.png" alt="在 Checks 页签打开提交列表，可按提交标识切换检查结果。" /><figcaption>原图 · <a href="https://docs.github.com/en/pull-requests/reference/status-checks" target="_blank" rel="noopener">GitHub · 状态检查</a> · <a href="https://docs.github.com/en/actions/tutorials/store-and-share-data#validating-artifacts" target="_blank" rel="noopener">制品摘要核验</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>在 Checks 中定位提交</b>先核对受检提交。合入前还要确认目标分支与变更分支组成的候选是否变化。</p><p><b>从提交追到制品</b>提交标识定位源码，制品摘要核对构建产物。把两者与检查报告关联。</p></aside>
 </div>
 
 <!--
-本地检查关联工作区基线，合入关口检查实际候选提交及其与目标分支的组合。登记提交标识、构建制品摘要、必需检查和报告。候选变化后重查影响范围。
+本地结果对应工作区基线与改动。图中按提交查看检查，仍要查检查实际运行在哪一版候选上。采用合并提交时，目标分支与变更分支共同决定受检内容。
 
-合入资格描述当前代码组合。部署到哪个环境，还取决于那里实际运行的对端版本。
+保留候选提交、构建记录、制品摘要和必需检查结果。代码组合变化后复核受影响的证据。部署前还要查目标环境实际运行的对端版本。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "部署前核对对端版本"
 ---
 
@@ -332,19 +324,19 @@ title: "部署前核对对端版本"
 
 <p class="course-topic">第 02 课　/　验收、验证与交付</p>
 
-# 部署前核对对端版本
+# 部署前核对<br>对端版本
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/14-version-join.svg" alt="候选版本行与目标环境的对端版本列共同定位兼容记录。" /><figcaption>AI4SE 教案图 · <a href="https://support.smartbear.com/swagger/docs/contract-testing/user-guide/contract-testing/bi-directional-contract-testing/compatibility-checks/" target="_blank" rel="noopener">SmartBear · 契约兼容性查询</a></figcaption></figure>
-<aside><div><b>按两侧实际版本查询</b><p>用候选契约和目标环境登记的对端查兼容结果。结果可预生成或查询时生成，登记或比对缺失时保留待验。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/pactflow-can-i-deploy.png" alt="查询命令指向 production，结果行列出消费方 Foo 23、提供方 Bar 56，兼容验证结果为 true。" /><figcaption><a href="https://pactflow.io/blog/can-i-deploy/" target="_blank" rel="noopener">原图 · PactFlow · Can I Deploy</a></figcaption></figure>
+<aside><p><b>首行 · 候选与环境</b>查询 Foo 23 能否部署到 production。结果行显示对端为 Bar 56。</p><p><b>结果行 · 核对组合</b>true 对应这两个版本。对端更新后重新查询，登记或验证结果缺失时保留待验。</p></aside>
 </div>
 
 <!--
-查询候选版本与目标环境已登记的对端版本，确认相应兼容性证据。双向契约比对可预先生成或在查询时生成。登记缺失或结果未知时维持待验。
+环境登记决定查哪份证据。结果可预生成，也可在查询时生成。环境实际版本无法确认时保留待验。
 
-查询依赖环境登记准确性。跨契约兼容结论不覆盖目标系统内数据是否已写入。
+契约兼容只回答约定能否匹配。确认数据写入还须读取目标系统的实际状态。
 -->
 
 ---
@@ -363,13 +355,13 @@ title: "逐环境推进已验证制品"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/aws-application-pipeline.svg" alt="本地开发在流水线之外。源码进入构建阶段，打包后的制品依次进入 Beta、Gamma 和生产环境。橙色为必需项，灰色为建议项。" /><figcaption><a href="https://aws-samples.github.io/aws-deployment-pipeline-reference-architecture/application-pipeline/#architecture" target="_blank" rel="noopener">原图 · AWS · Application Pipeline</a> · <a href="./figures/references/AWS-CC-BY-SA-4.0.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
-<aside><p><b>构建一次</b>在 Build 阶段打包。同一份制品依次进入 Beta、Gamma 和生产环境。</p><p><b>每次放行</b>核对提交和制品摘要，分别记录各环境的配置、实测结果与放行决定。</p><p><b>读图例</b>橙色为必需项，灰色为建议项。</p></aside>
+<aside><p><b>橙框内的五个阶段</b>源码进入构建阶段。制品只打包一次，依次进入 Beta、Gamma 和生产环境。</p><p><b>每次放行</b>比对受检与部署制品的摘要。记录提交、环境配置、实测结果与决定。</p><p><b>图例</b>橙色为必需项，灰色为建议项。</p></aside>
 </div>
 
 <!--
-若在环境之间重新构建，需验证新摘要和原证据的关系，否则无法断定实际部署了受检对象。
+同一提交重新构建后，先比对制品摘要，再按检查对象和环境确定哪些证据仍然适用。部署记录应能追到目标环境实际运行的制品。
 
-图中橙色表示 AWS 架构要求的动作，灰色表示建议项。颜色不代表执行结果。图中给出打包和部署的位置，制品是否相同需要用各环境的部署记录核实。
+图中橙色和灰色区分 AWS 的要求与建议。执行结果要查各环境的记录。
 -->
 
 ---
@@ -387,8 +379,8 @@ title: "安全检查覆盖交付各阶段"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/references/microsoft-devsecops-aks.svg" alt="图中 4 是代码安全检查，7 是部署审批，13b 把集群日志送往分析服务，14 连接安全监测。" /><figcaption><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/devsecops/devsecops-on-aks#process-flow" target="_blank" rel="noopener">原图 · Microsoft Learn · DevSecOps on AKS</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>交付前</b>在 GitHub 检查代码和依赖（4），部署审批（7）再核对身份和环境。</p><p><b>运行中</b>沿 13b 和 14 追踪集群日志与安全信号。将异常关联到实际部署的版本。</p></aside>
+<figure><ProjectionImage :labels="['4　代码与依赖', '7　部署审批', '13b　集群日志', '14　安全信号']" src="/figures/references/microsoft-devsecops-aks.svg" alt="图中 4 是代码安全检查，7 是部署审批，13b 把集群日志送往分析服务，14 连接安全监测。" /><figcaption><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/devsecops/devsecops-on-aks#process-flow" target="_blank" rel="noopener">原图 · Microsoft Learn · DevSecOps on AKS</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>交付前 · 图中部</b>在 GitHub 检查代码和依赖，部署审批时核对身份和环境。</p><p><b>运行中 · 图右侧</b>追踪集群日志与安全信号，把异常关联到实际部署的版本。</p></aside>
 </div>
 
 <!--
@@ -399,7 +391,7 @@ title: "安全检查覆盖交付各阶段"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "GitOps 对齐声明与环境状态"
 ---
 
@@ -407,19 +399,19 @@ title: "GitOps 对齐声明与环境状态"
 
 <p class="course-topic">第 02 课　/　验收、验证与交付</p>
 
-# GitOps 对齐声明与环境状态
+# GitOps 对齐<br>声明与环境状态
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/17-reconciliation.svg" alt="声明先变化，协调器尝试让环境实况收敛，偏离期间应分别读取两种状态。" /><figcaption>AI4SE 教案图 · <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/" target="_blank" rel="noopener">Argo CD · 协调架构</a></figcaption></figure>
-<aside><div><b>读取两种状态</b><p>声明变更后，协调器比较现实状态并尝试收敛。核对声明版本、同步记录与实际行为。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/argocd-architecture.png" alt="顶端的 Git 仓库接收合并。应用控制器与仓库服务位于 Argo CD 内部，部署箭头指向各环境的集群。" /><figcaption><a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/" target="_blank" rel="noopener">原图 · Argo CD · 协调架构</a> · <a href="./figures/APACHE-2.0.txt" target="_blank" rel="noopener">Apache-2.0</a></figcaption></figure>
+<aside><p><b>从 Git 读到控制器</b>合并更新期望状态。应用控制器比较仓库声明和集群实况，发现差异后按策略同步。</p><p><b>沿 Deploy 核对环境</b>查声明版本、同步记录和实际运行版本，再从用户入口验证行为。</p></aside>
 </div>
 
 <!--
-版本化声明记录期望状态，协调机制读取实际状态并尝试收敛。核对声明版本、同步记录与环境实况。恢复后重新验证实际行为。
+合入声明只改变期望状态。从合入到同步完成之间，实际环境可能仍在运行旧版本。
 
-合入声明只能证明目标已改变。是否成功收敛要读取同步状态与环境证据。
+查同步记录能定位协调器推进到哪一步。恢复后还要从使用者的入口重新验证行为。
 -->
 
 ---
@@ -436,7 +428,7 @@ title: "工程文档"
 
 <p class="course-lead">检查依赖一套可找到、可维护的依据。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/2-18.svg" alt="按目的找到规格、设计取舍和操作指引。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-knowledge-limits.webp" alt="下方的外部文档、聊天消息和隐性知识位于 Codex 视野之外，右侧箭头把知识带入代码库。" /><figcaption><span>从下往上看，哪些资料还在代码库之外？</span><a href="https://openai.com/index/harness-engineering/#agent-legibility-is-the-goal" target="_blank" rel="noopener">原图 · OpenAI</a></figcaption></figure>
 
 <!--
 从规则索引进入架构、授权与操作方法，使后续读者能确定每份材料解决什么问题。
@@ -462,14 +454,14 @@ title: "工程文档的用途与入口"
 </div>
 
 <!--
-参考资料用于查规则与契约，操作指南用于找步骤，解释性记录用于理解取舍。索引将架构、授权、指南与版本证据指向现行维护位置，标明负责人。
+同一项规则可能被多份操作指南引用。把事实留在权威记录中，在入口标明维护者并链接到现行版本。
 
-读者应能从待作的决定找到合适依据。把链接集中在入口，将事实留在可维护的权威记录中。
+检查索引是否有用，关键在于读者能否从待作的决定找到对应依据。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "术语与状态的适用边界"
 ---
 
@@ -482,8 +474,8 @@ title: "术语与状态的适用边界"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/20-bounded-context.svg" alt="两个边界内各自定义状态，由接口契约约定跨界转换。" /><figcaption>AI4SE 教案图 · <a href="https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis" target="_blank" rel="noopener">Microsoft · 领域边界</a></figcaption></figure>
-<aside><div><b>跨界时重新约定语义</b><p>在本地定义术语、状态和改变状态的责任。接口约定两侧的输入、输出、允许的转换与可观察效果。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/fowler-bounded-context.png" alt="销售和支持两个上下文都包含客户与产品，彼此关联的概念各有不同的本地关系。" /><figcaption>原图 · <a href="https://martinfowler.com/bliki/BoundedContext.html" target="_blank" rel="noopener">Martin Fowler · 限界上下文</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<aside><p><b>先看中间的同名概念</b>两边都有客户和产品，各自的关系、状态与责任可以不同。</p><p><b>跨界时约定语义</b>核对接口两侧的输入、输出、允许的状态转换和可观察效果。</p></aside>
 </div>
 
 <!--
@@ -492,30 +484,32 @@ title: "术语与状态的适用边界"
 
 ---
 layout: explain
-class: lesson-page
-title: "C4 容器图与内部运行职责"
+class: lesson-page folio
+title: "C4 的四层抽象"
 ---
 
 ::header::
 
 <p class="course-topic">第 02 课　/　工程文档</p>
 
-# C4 容器图与内部运行职责
+# C4 的四层抽象
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/c4-abstraction-hierarchy.svg" alt="软件系统包含容器，容器包含组件，组件由代码元素实现。" /><figcaption><a href="https://c4model.com/abstractions" target="_blank" rel="noopener">AI4SE 教案图 · 据 Simon Brown 的 C4 层级重绘</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p>从外向内看，软件系统包含容器，容器包含组件，组件由代码元素实现。</p><p>要说明容器间如何通信，需另外标明方向与接口。</p></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/c4-abstractions.png" alt="从下往上依次是代码、组件、容器和软件系统。虚线连接不同抽象层次。" /><figcaption>原图 · <a href="https://c4model.com/abstractions" target="_blank" rel="noopener">Simon Brown · C4 四层抽象</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://c4model.com/abstractions/container" target="_blank" rel="noopener">C4 · 容器</a></figcaption></figure>
+<aside><p><b>Code → Component</b>代码元素实现组件。组件组织相关行为，通过接口提供服务。</p><p><b>Container → System</b>组件属于容器。容器是应用或数据存储，多个容器协作构成系统。</p></aside>
 </div>
 
 <!--
-包含关系解释实现位于哪里，容器间的调用还需方向和接口。这里的容器指 C4 抽象层次。
+从底部代码定位组件，沿虚线找到所属的应用或数据存储，再看它们共同组成的软件系统。C4 的容器划出代码运行或数据存储的边界。
+
+这里的虚线表示层级关系。要判断组件如何交互，还需查看对应容器的组件图。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "C4 系统上下文图"
 ---
 
@@ -527,15 +521,15 @@ title: "C4 系统上下文图"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/context-boundary.svg" alt="使用者与系统交互，系统依赖外部能力，两者均在系统边界之外。" /><figcaption>AI4SE 教案图 · 延伸阅读　<a href="https://c4model.com/diagrams/system-context" target="_blank" rel="noopener">C4 · 系统上下文</a></figcaption></figure>
-<aside><p>系统上下文图保留对外关系。在连接处注明方向、目的和外部约束。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-02-sources/c4-system-context.png" alt="左上使用者访问蓝色系统。系统借助右侧两个外部服务完成操作，红色服务向使用者发送邮件。" /><figcaption>原图 · <a href="https://c4model.com/diagrams/system-context" target="_blank" rel="noopener">Simon Brown · C4 系统上下文</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>先定位蓝色系统</b>上方是使用者，右侧是外部系统。沿虚线箭头核对交互方向和目的。</p><p><b>再判断是否需要展开</b>了解系统内部的运行职责、通信和接口时，改看容器图。</p></aside>
 </div>
 
 <!--
-将系统作为整体，标出与它交互的使用者和外部系统。每条连接交代交互目的和方向，使读者能区分系统内职责与外部约束。
+这张图省略内部结构，保留系统与使用者和外部系统的关系。沿连接核对交互目的和外部约束。
 
-容器图用于内部运行职责，系统上下文图用于外部关系。视图的选择取决于读者当前要作的判断。
+定位单个容器内部的职责用组件图，追查容器间通信看容器图，判断系统对外依赖看系统上下文图。
 -->
 
 ---
@@ -553,21 +547,19 @@ title: "RFC 讨论方案，ADR 记录决定"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/references/aws-adr-update.png" alt="变更现有决定时先新建提案，团队评审后可接受、拒绝或要求修改。新决定被接受后旧决定转为已替代。" /><figcaption><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html" target="_blank" rel="noopener">原图 · AWS Prescriptive Guidance · ADR 更新流程</a></figcaption></figure>
-<aside><p><b>征求意见时用 RFC</b>列出待决问题、备选方案及各自的代价。</p><p><b>用 ADR 留下决定</b>记录背景、决定与后果。变更时另起提案，按图中三条分支处理。</p><p><b>看左下角的状态</b>新决定获接受后，旧决定标为已替代。若提案被拒，记录原因并保留原决定。</p></aside>
+<figure><ProjectionImage src="/figures/references/aws-adr-update.png" alt="变更现有决定时先新建提案，团队评审后可接受、拒绝或要求修改。新决定被接受后旧决定转为已替代。" /><figcaption><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html" target="_blank" rel="noopener">原图 · AWS Prescriptive Guidance · ADR 更新流程</a> · <a href="./figures/references/AWS-CC-BY-SA-4.0.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<aside><p><b>RFC 征求意见</b>列出待决问题、备选方案及各自的代价。</p><p><b>ADR 记录决定</b>写明背景、决定与后果。需要变更时另起提案。</p><p><b>沿图中三条分支读</b>左下接受新决定，旧决定标为已替代。中下拒绝提案，记录原因，保留原决定。右侧回路表示修改后再审。</p></aside>
 </div>
 
 <!--
-AWS 的流程用于说明提案、接受、拒绝与替代的状态。RFC 在需要征求意见时使用。
+RFC 用于征求意见，列出未决问题、备选方案与代价。ADR 保存已作出的架构决定、依据、后果和适用状态。
 
-RFC 汇集待讨论方案、替代选择、代价和未决问题。ADR 保存已经作出的架构决定、依据、适用状态及替代关系。
-
-两类记录服务于不同判断。团队可以按变更影响选择记录深度，并使现行决定可追查。
+沿 AWS 图核对提案、接受、拒绝和替代关系。记录深度取决于变更影响，现行决定须可追查。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "开发规范关联检查入口"
 ---
 
@@ -575,22 +567,24 @@ title: "开发规范关联检查入口"
 
 <p class="course-topic">第 02 课　/　工程文档</p>
 
-# 开发规范关联检查入口
+# 开发规范关联<br>检查入口
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/24-rule-partition.svg" alt="现行规范将可执行的规则交给自动检查，需要判断的约定交给评审人。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>为约定选择复核方式</b><p>在权威规范里标明范围、例外和批准人。规则改版时，同步复核自动检查与人工审查入口。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/github-reviews-and-checks.png" alt="第一栏等待评审批准。第二栏显示两项失败、三项等待、十三项成功。底部显示与基线没有冲突。" /><figcaption><a href="https://github.blog/changelog/2024-12-03-improved-pull-request-merge-experience-now-in-public-preview/" target="_blank" rel="noopener">原图 · GitHub · 合入前的评审和检查</a></figcaption></figure>
+<aside><p><b>上方 · 人工评审</b>仍需一位有写入权限的评审人批准。</p><p><b>中间 · 自动检查</b>构建和静态检查失败。即使下方显示无合并冲突，也要核对必需检查和评审要求。</p></aside>
 </div>
 
 <!--
-项目说明可指向规范。规则发生变化时，应同时核对检查和评审要求是否仍一致。
+图中列出检查状态，哪些检查属于必需项还要核对仓库规则。
+
+把可判定的规则交给自动检查，把需要判断的约定交给评审人。规范写清范围、例外与批准人。改版时同步复核两种入口。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "可核验的操作指南"
 ---
 
@@ -603,14 +597,14 @@ title: "可核验的操作指南"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/25-guide-outcomes.svg" alt="核对起始状态后区分达到预期、实际偏差和环境阻塞。" /><figcaption>AI4SE 教案图 · <a href="https://diataxis.fr/how-to-guides/" target="_blank" rel="noopener">Diátaxis · 操作指南</a></figcaption></figure>
-<aside><div><b>按结果辨认执行状态</b><p>先列权限、依赖和步骤，再指出结果位置与恢复条件。维护者从独立环境复跑。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/kubernetes-check-service.png" alt="上方查询返回 NotFound。创建 Service 后再次运行同一查询，下方列表出现名为 hostnames 的服务。" /><figcaption><a href="https://kubernetes.io/zh-cn/docs/tasks/debug/debug-application/debug-service/#does-the-service-exist" target="_blank" rel="noopener">原文截图 · Kubernetes · 调试 Service</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://diataxis.fr/how-to-guides/" target="_blank" rel="noopener">Diátaxis · 操作指南</a></figcaption></figure>
+<aside><p><b>先看两次查询</b>上方查不到服务。创建后复查，结果列出名称、地址和端口。</p><p><b>课程补充 · 复跑指南</b>列清权限、依赖和起始状态。指出结果位置，区分操作偏差与环境阻塞，写明恢复条件。</p></aside>
 </div>
 
 <!--
-给出前置权限、依赖版本、起始状态与执行入口。指出预期结果的观察位置、失败信息的记录方式和恢复条件。
+服务出现在列表中只说明对象已创建，连通性仍需单独验证。
 
-维护者从独立环境照指南复跑，确认权限与依赖确实足够，读者能够区分成功和阻塞。
+维护者在独立环境按指南复跑，核实权限与依赖足够，读者能找到失败信息、判断阻塞原因并按条件恢复。
 -->
 
 ---
@@ -628,12 +622,12 @@ title: "文档随变更更新"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/26-authority.svg" alt="从导航定位现行版本，再按替代关系回查历史依据。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>只维护一个现行依据</b><p>导航指向所有者维护的版本。行为、授权或检查变化时，复核其适用范围并标记替代关系。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/python-docs-version.png" alt="左上角文档版本为 3.8.20。红色横幅提示该版本不再受支持，并提供当前稳定版本的文档入口。" /><figcaption><a href="https://docs.python.org/zh-cn/3.8/whatsnew/3.8.html" target="_blank" rel="noopener">原文截图 · Python 3.8.20 · 版本提示</a> · <a href="./figures/lesson-02-sources/PYTHON-3.8-PSF.txt" target="_blank" rel="noopener">PSF</a></figcaption></figure>
+<aside><p><b>先核对版本</b>左上角标明 3.8.20。红条提示旧版已停止支持，蓝色链接指向当前稳定版。</p><p><b>课程补充 · 谁来更新</b>所有者维护现行依据。行为、权限或检查改变时，更新导航并标明替代关系。</p></aside>
 </div>
 
 <!--
-历史记录保留当时决策背景。进入当前工作前必须找到现行版本。
+先确认工作对象实际使用的版本，再找该版本的有效说明。旧版文档保留当时的决策背景，升级后须复核适用条件。每个适用范围维护一份权威依据。
 -->
 
 ---
@@ -650,7 +644,7 @@ title: "敏捷迭代"
 
 <p class="course-lead">有了依据和检查，就可以按可独立验收的结果划分工作。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/2-27.svg" alt="每个批次都保留自己的验收点。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/atlassian-sprints.webp" alt="横向时间轴上，彩色条带标出不同工作项的安排，顶端列出迭代和发布节点。" /><figcaption><span>对齐顶部的迭代边界，查每项工作跨了几段。</span><a href="https://www.atlassian.com/agile/scrum/sprints" target="_blank" rel="noopener">原图 · Atlassian · Sprints</a></figcaption></figure>
 
 <!--
 以可独立验收的小批次组织工作，再明确每项工作都要满足的共同质量要求。
@@ -693,15 +687,17 @@ title: "验收条件与完成定义"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/29-definition-overlap.svg" alt="本项预期和团队共同质量要求都需要验收证据。" /><figcaption>AI4SE 教案图 · <a href="https://www.scrum.org/resources/what-scrum-module" target="_blank" rel="noopener">Scrum.org · 完成定义</a></figcaption></figure>
-<aside><div><b>接受交付须满足两组条件</b><p>受理方确认本项工作的可观察结果；团队维护共同的质量标准。采用两份现行依据判断可交付性。</p></div></aside>
-</div>
+<div class="delivery-page concise">
+<table class="delivery-table three"><thead><tr><th scope="col">核对项</th><th scope="col">验收条件</th><th scope="col">完成定义</th></tr></thead><tbody>
+<tr><th scope="row"><i class="i-ph-target" aria-hidden="true"></i>适用范围</th><td>这一项工作承诺的可观察结果</td><td>产品增量应达到的共同质量标准</td></tr>
+<tr><th scope="row"><i class="i-ph-users-three" aria-hidden="true"></i>谁来确认</th><td>由受理方确认目标行为和适用边界</td><td>团队遵循组织标准，必要时补充要求</td></tr>
+<tr><th scope="row"><i class="i-ph-checks" aria-hidden="true"></i>交付证据</th><td>逐条对照预期与实际结果</td><td>按现行标准核查共同检查和评审记录</td></tr></tbody></table>
+<p class="delivery-take">本项行为验收通过后，仍须核对共同的完成要求。两组条件各自保留适用版本与证据。</p></div>
 
 <!--
-验收条件描述本项工作承诺的结果。完成定义描述团队对可交付工作的共同质量要求。受理方确认本项预期，团队维护共同标准及其生效版本。
+验收条件是可补充使用的实践。完成定义是 Scrum 对产品增量质量状态的正式描述。组织设有标准时，团队至少满足该标准。
 
-两组条件都应有可查依据。某项功能行为通过后，还要检查共同的完成要求。
+资料　[Scrum.org · 验收条件与完成定义](https://www.scrum.org/resources/blog/what-difference-between-definition-done-and-acceptance-criteria) · [Scrum Guide · 完成定义](https://scrumguides.org/scrum-guide.html#commitment-definition-of-done)
 -->
 
 ---
@@ -718,15 +714,15 @@ title: "可观测性与线上反馈"
 
 <p class="course-lead">交付后的行为需要独立观察。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/2-30.svg" alt="同一观察窗口可以对齐多个层次的运行记录。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-continuous-feedback.png" alt="上路检查代码库的持续偏移，下路读延迟、错误率和可用性，两路信号都返回编码 Agent。" /><figcaption><span>下方回路把运行信号带回开发环节。</span><a href="https://martinfowler.com/articles/harness-engineering.html#TimingKeepQualityLeft" target="_blank" rel="noopener">原图 · Birgitta Böckeler</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
-先介绍信号和指标口径，再按版本比较，并把观察结果送回下一轮工作。
+先介绍信号和指标口径，再按版本比较，并把观察结果送回下一轮工作。图中反馈路径是作者提出的设计，实际效果还要查运行数据。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "用运行信号定位受阻步骤"
 ---
 
@@ -734,13 +730,13 @@ title: "用运行信号定位受阻步骤"
 
 <p class="course-topic">第 02 课　/　可观测性与线上反馈</p>
 
-# 用运行信号定位受阻步骤
+# 用运行信号<br>定位受阻步骤
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/trace-span-window.svg" alt="同一条追踪内，父子层级纵向排列，横向区间分别表示每个操作的起止时刻。" /><figcaption><a href="https://opentelemetry.io/docs/concepts/observability-primer/" target="_blank" rel="noopener">AI4SE 教案图 · 据 OpenTelemetry 瀑布图重绘</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><div><b>指标与日志</b><p>指标定位总体变化的窗口，日志提供该窗口内带标识、时间和版本的事件。</p></div><div><b>追踪</b><p>横向位置表示操作的起止，各层对应调用关系。沿同一追踪核对哪个步骤占用时间。</p></div></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-02-sources/opentelemetry-waterfall-trace.svg" alt="从 client 和 API 逐层展开调用。横条标出各次操作的起止，下一层可见子调用与重复轮询。" /><figcaption>原图 · <a href="https://opentelemetry.io/docs/concepts/observability-primer/" target="_blank" rel="noopener">OpenTelemetry · 追踪瀑布图</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>先用指标和日志定位</b>用指标找出变化窗口，从日志提取时间、版本和请求标识。</p><p><b>再沿瀑布图追踪</b>从上到下看调用层级，左右看起止时间。重叠区间会同时计时。</p></aside>
 </div>
 
 <!--
@@ -751,7 +747,7 @@ title: "用运行信号定位受阻步骤"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "指标、目标与观察窗口"
 ---
 
@@ -759,24 +755,24 @@ title: "指标、目标与观察窗口"
 
 <p class="course-topic">第 02 课　/　可观测性与线上反馈</p>
 
-# 指标、目标与观察窗口
+# 指标、目标与<br>观察窗口
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/32-sli-population.svg" alt="观察窗口内，达标事件是纳入统计事件的子集。面积只区分类别。" /><figcaption>AI4SE 教案图 · <a href="https://sre.google/sre-book/service-level-objectives/" target="_blank" rel="noopener">Google SRE · 服务水平目标</a></figcaption></figure>
-<aside><div><b>SLO 与 SLA</b><p>SLO 为窗口内的指标设目标，由此得到错误预算；SLA 记录服务承诺和未达后果。先约定纳入事件与缺数处理。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/google-sre-slo-window.png" alt="四周滚动窗口内，API 请求中非 5XX 的请求数除以全部 API 请求数。表格右侧列出 97% 的可用性目标。" /><figcaption><a href="https://sre.google/workbook/slo-document/#slis-and-slos" target="_blank" rel="noopener">原文截图 · Google SRE Workbook · 附录 A 的可用性条目</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
+<aside><p><b>中列 · 指标 SLI</b>按四周滚动统计。图中用非 5XX 请求数除以全部 API 请求数。</p><p><b>右列 · 目标 SLO</b>97% 是这项服务的目标。错误预算为 3%。服务协议 SLA 另列承诺和未达后果。</p></aside>
 </div>
 
 <!--
-服务水平指标 SLI 定义被测事件以及分子、分母。SLO 为指定窗口设定目标。错误预算给出该目标允许的未达标量。SLA 记录服务承诺及其约定后果。
+先约定统计窗口、纳入条件与缺数处理。有效事件数大于零才计算达标率。缺少有效观测时，标明无法估计。
 
-比较之前先统一纳入哪些请求、怎样处理缺数和窗口如何划分，否则同名指标也可能不可比。
+原文的 97% 是目标值。错误预算允许窗口内有 3% 的请求不达标。换服务时须重定规则。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "按版本比较同一组信号"
 ---
 
@@ -784,19 +780,19 @@ title: "按版本比较同一组信号"
 
 <p class="course-topic">第 02 课　/　可观测性与线上反馈</p>
 
-# 按版本比较同一组信号
+# 按版本比较<br>同一组信号
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/33-release-window.svg" alt="在同一观察窗口内，候选和对照分别以本组的有效事件为分母。" /><figcaption>AI4SE 教案图 · <a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE · 灰度发布</a></figcaption></figure>
-<aside><div><b>分母分别计算</b><p>两组使用同一达标口径，各自报告达标数、有效事件数和样本量。核对流量构成后再比较。</p></div></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-02-sources/google-cloud-kayenta.png" alt="流量在负载均衡器后分为生产组、基线组和灰度组。基线与生产同为 v1.0，灰度运行 v1.1，两组指标送往灰度分析。" /><figcaption><a href="https://cloud.google.com/blog/products/gcp/introducing-kayenta-an-open-automated-canary-analysis-tool-from-google-and-netflix?hl=en" target="_blank" rel="noopener">原图 · Google Cloud · Kayenta 分流</a></figcaption></figure>
+<aside><p><b>图中 · 找到比较组</b>沿分流看中、下两支。基线用 v1.0，候选用 v1.1。分别采集同一组指标。</p><p><b>课程补充 · 统一口径</b>固定窗口和判据。每组的达标数除以本组有效事件数，核对流量构成后再比较。</p></aside>
 </div>
 
 <!--
-在相同窗口和相同统计口径下，分别计算各版本的指标。报告每组分子、分母和样本量，同时检查流量构成是否相近。
+一组没有有效事件时，该组达标率无法估计，两组差异也无法计算。小流量版本的变化容易被总体指标掩盖。
 
-小流量版本对总体指标贡献很小。分组保留差异，样本量决定差异是否足以支持进一步判断。
+分别保留每组分子、分母。判断观察到的差异是否可靠，还要考虑样本量、波动和两组流量构成。
 -->
 
 ---
@@ -815,11 +811,13 @@ title: "错误预算的消耗速率"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/references/sre-error-budget-burn.webp" alt="横轴是按固定速率消耗的天数，纵轴是剩余错误预算。消耗率越高，预算线下降越快、触底越早。" /><figcaption><a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 5-4</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
-<aside><p><b>按斜率读消耗速度</b>消耗率等于窗口内未达标比例除以目标允许的未达标比例。曲线越陡，预算越早用完。</p><p><b>告警还需时间窗</b>同时观察长窗的累计消耗和短窗内是否仍在超速消耗，再核对事件量与处置能力。</p></aside>
+<aside><p><b>计算消耗率</b>目标允许的未达标比例大于零时，用窗口内实测的未达标比例除以该值。零预算按另行约定处理。</p><p><b>判断告警</b>曲线越陡，预算越早用完。结合长窗的累计消耗和短窗的消耗速度，再核对事件量与处置能力。</p></aside>
 </div>
 
 <!--
-告警阈值需与目标、业务量和处置能力一起确定。窗口与分母必须可追溯。
+先核对两处分母。没有有效事件时无法估计未达标比例。目标允许的未达标比例为零时，按零预算的告警规则处理。
+
+图中每条线假定消耗速率固定。实际告警要结合观察窗口、业务量和处置能力确定阈值。
 -->
 
 ---
@@ -838,7 +836,7 @@ title: "将线上证据写回待办"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/references/microsoft-azure-pipelines.svg" alt="变更通过流水线部署到预发布和生产环境。运行信号进入监控服务，反馈沿下方虚线返回开发者。" /><figcaption><a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture?view=azure-devops#architecture" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure Pipelines</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>沿图中 6、7 读反馈</b>监控信号经运维人员反馈给开发者。待办记录受影响的行为、版本、时间窗和证据。</p><p><b>用相同口径复查</b>约定预期改善和验收方法，交付后核对结果，将结论写回原记录。</p></aside>
+<aside><p><b>从右上读到底部虚线</b>监控信号经运维人员反馈给开发者。待办记录受影响的行为、版本、时间窗和证据。</p><p><b>用相同口径复查</b>约定预期改善和验收方法，交付后核对结果，将结论写回原记录。</p></aside>
 </div>
 
 <!--
@@ -857,11 +855,11 @@ title: "为 Agent 接入工程能力"
 
 <p class="course-topic">第 05 节</p>
 
-# 为 Agent 接入工程能力
+# 为 Agent<br>接入工程能力
 
 <p class="course-lead">将团队已有的工程依据、检查与反馈接到 Agent 的运行路径。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/2-36.svg" alt="项目的规则、环境和检查接入同一执行路径。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-change-lifecycle.png" alt="从左侧的项目指引进入中间的编码 Agent。右侧自检、人工评审和流水线分别返回信号。" /><figcaption><span>从左侧指引读到右侧自检、评审和流水线。</span><a href="https://martinfowler.com/articles/harness-engineering.html#TimingKeepQualityLeft" target="_blank" rel="noopener">原图 · Birgitta Böckeler · Change lifecycle</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
 从可授权的委托开始，再看运行前与运行后分别提供哪些信号。
@@ -881,9 +879,9 @@ title: "委托范围与暂停条件"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/37-delegation-boundary.svg" alt="范围未定时仅查证，获准后修改，高影响或越界时暂停。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>根据证据与授权选动作</b><p>条件欠缺时，只在授权内查证。范围明确且获准后修改、自检；超出范围或高影响时暂停。</p></div></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/lesson-02-sources/claude-bash-permission.png" alt="界面显示 npm test 与执行说明，可单次允许、记住匹配规则、切换到自动模式或拒绝。" /><figcaption><a href="https://code.claude.com/docs/en/permissions#permission-system" target="_blank" rel="noopener">原图 · Anthropic · Claude Code 命令授权</a></figcaption></figure>
+<aside><p><b>先读命令和授权范围</b>第 1 项只允许这次执行，第 2 项会记住匹配规则。第 4 项拒绝执行。</p><p><b>课程补充 · 暂停条件</b>范围未定时只在授权内查证。获准后修改并自检，高影响或越界时暂停。</p></aside>
 </div>
 
 <!--
@@ -907,8 +905,8 @@ title: "项目 Harness 接上交付入口"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/references/boeckeler-harness-layers.png" alt="模型位于内层，编码工具开发者提供运行支持，项目使用者在外层接入项目规则与反馈。" annotation="harness" /><figcaption><a href="https://martinfowler.com/articles/harness-engineering.html" target="_blank" rel="noopener">原图 · Birgitta Böckeler · Harness 分层</a> · 两处副注中文概括 · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><p><b>由内向外</b>模型提出动作，编码工具负责调度执行。项目维护者在外层提供规则和反馈。</p><p><b>接入交付流程</b>让执行者读到现行规则，在隔离环境运行检查，并把带版本的结果送回执行流程。</p></aside>
+<figure><ProjectionImage src="/figures/references/boeckeler-harness-layers.png" alt="灰色模型与紫色运行层组成编码工具或 SDK。最外层由项目团队提供规则和反馈。" /><figcaption>原图 · <a href="https://martinfowler.com/articles/harness-engineering.html" target="_blank" rel="noopener">Birgitta Böckeler · Harness 分层</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<aside><p><b>由内向外</b>灰色是模型，紫色是工具提供的运行层。最外层由项目团队提供规则和反馈。</p><p><b>接入交付流程</b>让执行者读到现行规则，在隔离环境运行检查，回传带版本的结果。</p></aside>
 </div>
 
 <!--
@@ -937,9 +935,9 @@ title: "前馈与反馈"
 </div>
 
 <!--
-人分别维护 Guides 和 Sensors。左侧两条输入从 Human 进入这两组机制，右边两条输出都指向 Coding Agent。上路影响初次生成，下路把动作后的观测交给 Agent 用于自我修正。
+沿 Guides 和 Sensors 两条路径看信息何时抵达。事后才收到的检查结果，只能影响接下来的判断。
 
-本页按信号抵达的时机区分前馈和反馈。上下两组都有星形与齿轮，下一页按判断方式区分推断式与程序化。
+两条路径上都有星形和齿轮。下一页把信息抵达的时机与判断采用的方法分开。
 -->
 
 ---
@@ -969,7 +967,7 @@ title: "程序化检查与推断式检查"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "固定触发与有限返修"
 ---
 
@@ -981,45 +979,43 @@ title: "固定触发与有限返修"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/41-retry-loop.svg" alt="通过则继续。按额度返修后回到当前候选复检入口，阻塞或超限交还责任人。" /><figcaption>AI4SE 教案图 · <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" target="_blank" rel="noopener">Stripe · 执行与检查</a></figcaption></figure>
-<aside><p>在约定事件触发检查，每次返修后都复检当前候选。阻塞或超限时，交还最后版本和失败记录。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-02-sources/stripe-checks.png" alt="实现后运行静态检查，发现问题可修正并复检。推送后等待持续集成结果，失败时转入修复分支。" /><figcaption>原图 · <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" target="_blank" rel="noopener">Stripe · Minions 检查与返修</a></figcaption></figure>
+<aside><p><b>图中 · 两个检查点</b>上方是本地静态检查与修正回路，下方是推送后的持续集成检查。</p><p><b>课程要求 · 有限返修</b>缺证先补查，环境受阻先解除阻塞。确认偏差、获准且有额度才返修，复检新候选。</p></aside>
 </div>
 
 <!--
-在约定事件处调用检查，按结果选择继续、返修或交还责任人。约定可重试的失败类型和次数上限。每次返修后复验当前版本。
-
-无限重试会掩盖环境故障或标准冲突。异常交还应附上最后版本、失败位置和已尝试的修正。
+先约定哪些偏差允许自动返修、每次复检针对哪一版、最多返修几次。标准有争议时交规则责任人裁定。达到上限仍未通过，就停止自动返修，交还最后版本、失败位置和已尝试的修正。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "可复跑的失败报告"
 ---
 
 ::header::
 
-<p class="course-topic">第 02 课　/　为 Agent 接入工程能力</p>
+<p class="course-topic">第 02 课　/<br>为 Agent 接入工程能力</p>
 
-# 可复跑的失败报告
+# 可复跑的<br>失败报告
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/42-failure-record.svg" alt="依据最后确证位置，区分执行未确认、依赖阻塞和行为失败。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>按最后可证实的位置记录</b><p>交付记录关联版本、输入、入口和原始输出。分别写明断言偏差、解除阻塞的条件或缺失的触发记录。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/playwright-report-assertion.png" alt="上方指出测试文件和 Chromium。错误明细显示等待 5000 毫秒后第 63 行断言超时，预期剩余 2 项，实测剩余 3 项。" /><figcaption><a href="https://playwright.dev/docs/running-tests#test-reports" target="_blank" rel="noopener">原图 · Playwright · HTML 测试报告</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>先看 Errors</b>第 63 行断言等待 5 秒后超时。预期还剩 2 项，实际显示 3 项。</p><p><b>复跑还需哪些记录</b>关联候选版本、输入、检查入口和原始输出。执行未确认、依赖阻塞与断言失败分开处理。</p></aside>
 </div>
 
 <!--
-报告让接手者能够重现和判断。仅有通过或失败的总状态，无法确认检查到达哪个断言。
+必需检查未满足时暂停放行。执行未确认，检查维护者查触发和运行记录。环境、依赖或权限受阻，由对应负责人解除阻塞后复跑。
 
-缺少触发或入口证据时，执行状态尚未确认。还要核查记录系统是否完整。
+目标断言确实失败时，核对有效预期。行为偏差由实施方返修，标准冲突交规则责任人裁决。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "将检查结果接回运行路径"
 ---
 
@@ -1031,15 +1027,15 @@ title: "将检查结果接回运行路径"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/43-check-trace.svg" alt="调用方提交候选和输入，检查入口驱动受检动作，取得观察结果后向调用方回传报告。" /><figcaption>AI4SE 教案图 · <a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheInnerLoopBehavioralHarness" target="_blank" rel="noopener">原始研究 · Harness 对照实验</a></figcaption></figure>
-<aside><div><b>沿调用往返查断点</b><p>固定输入与预期，在受控依赖下执行。复核约定边界的效果和返回报告，逐段验证已经抵达的位置。</p></div></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-02-sources/jain-harness-sequence.png" alt="左侧 Agent 经插件发起测试。中间准备依赖、执行请求并核对结果，底部虚线将结果经插件送回 Agent。" /><figcaption>原图 · <a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheInnerLoopBehavioralHarness" target="_blank" rel="noopener">Naresh Jain · 检查结果回传</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<aside><p><b>上方触发，中间执行</b>沿箭头看插件怎样发起测试，测试怎样控制依赖、发出请求并核验结果。</p><p><b>底部虚线回传</b>沿虚线查报告送到哪里。候选仍有效时可在原版本上补证。</p></aside>
 </div>
 
 <!--
-从输入和预期出发，控制依赖并调用项目检查，在约定边界观察外部效果。把原始结果、判定及受检版本写入报告，让运行层能关联到触发请求。
+固定输入和预期，在约定边界观察效果。用受检版本把原始输出、判定和回传报告关联到触发请求。
 
-接线验证要沿完整路径核实。检查已经执行但结果未送达时，执行者仍缺少决策反馈。
+维护者先查缺失的记录，必要时确认可安全补跑。若返修产生新候选，就在新版本上重跑必需检查和相关回归。
 -->
 
 ---
@@ -1056,10 +1052,10 @@ title: "团队工作方式的调整"
 
 <p class="course-lead">持续维护规则、环境和评价标准，才能让后续工作重复使用这些入口。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/2-44.svg" alt="团队持续维护规则与评价依据。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-sensors-scope.png" alt="从左至右是编码会话、持续集成流水线和重复检查，右下角标明生产运行反馈未纳入这次实验。" /><figcaption><span>先看三列检查，再看右下方未纳入的线上反馈。</span><a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#OverviewOfAllSensorsUsed" target="_blank" rel="noopener">原图 · Birgitta Böckeler</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
-先明确维护职责，再看实测中的质量、时长和开销。
+先明确维护职责，再看实测中的质量、时长和开销。原文的检查范围没有覆盖生产反馈。团队仍需指定线上监测与维护责任。
 -->
 
 ---
@@ -1078,7 +1074,7 @@ title: "团队维护可委托的工程入口"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/dora-capabilities.png" alt="左侧 AI Adoption × 与七项团队能力形成交互项，连线指向研究观察到的相关结果。" /><figcaption><a href="https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model" target="_blank" rel="noopener">DORA · Introducing the DORA AI Capabilities Model</a></figcaption></figure>
-<aside><p><b>从左侧括号读起</b>在不同的团队能力水平下，AI 采用与交付结果的关联可能不同。</p><p><b>沿连线看结果</b>版本控制连接团队表现和个人效能。调查中的关联不能单独证明因果。</p></aside>
+<aside><p><b>从左侧括号读起</b>团队能力水平不同，AI 采用与交付结果的关联也可能不同。</p><p><b>看中列第二行</b>版本控制连到右侧第一行的团队表现和第三行的个人效能。调查中的关联不能单独证明因果。</p></aside>
 </div>
 
 <!--
@@ -1102,14 +1098,14 @@ title: "同看通过数、时长和开销"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/jain-study.png" alt="横轴为单次平均估算开销（美元），纵轴为平均用时（分钟）。紫色 Sol 和橙色 Luna 各有两组。" /><figcaption><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheEconomicsOfConsistentOutcomes" target="_blank" rel="noopener">Naresh Jain · 图 6　Cost vs Time</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><p><b>每组运行 10 次</b>每次须成功启动并通过全部 178 项检查。</p><p><b>加入 Harness 后</b>Sol 仍为 10/10，Luna 从 3/10 提高到 10/10。</p><p><b>两种模型</b>单次平均用时和估算开销均增加。</p></aside>
+<figure><ProjectionImage :labels="['橙色 Luna · 紫色 Sol', '向右　估算开销增加', '向上　平均用时增加']" src="/figures/lesson-02-sources/jain-study.png" alt="横轴为单次平均估算开销（美元），纵轴为平均用时（分钟）。紫色 Sol 和橙色 Luna 各有两组。" /><figcaption><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheEconomicsOfConsistentOutcomes" target="_blank" rel="noopener">Naresh Jain · 图 6　Cost vs Time</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<aside><p><b>每种模型分两组</b>有无 Harness 各跑 10 次。启动成功且通过全部 178 项外部检查才算通过。</p><p><b>接入后看同色两点</b>两种模型的用时和估算开销均增加。Sol 保持 10/10，Luna 从 3/10 升至 10/10。</p></aside>
 </div>
 
 <!--
-横轴是 API 等价估算开销（美元），纵轴是用时（分钟）。每个点表示同一条件下十次运行的均值。整次通过数另据作者的研究记录，分母为十次运行。每次成功启动并通过全部 178 项外部检查才计一次通过。
+两组隔离运行，收到相同要求和基线说明，使用同一外部评价器。整套开发期 Harness 同时改变工具、规范与反馈。结果限于该研究条件。
 
-这些数据只支持该研究条件下的比较。换到本团队的任务分布，还要用相同评价协议重新取证。
+每个点汇总十次运行。横轴是平均 API 等价估算开销，单位为美元。纵轴是平均用时，单位为分钟。通过数另据作者的研究记录。
 -->
 
 ---
@@ -1126,7 +1122,7 @@ title: "项目机制配置"
 
 <p class="course-lead">从资料入口到服务器端门禁，核对各项机制在哪里生效。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/2-47.svg" alt="项目说明引导执行，服务器上的门禁负责强制检查。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-sidecar.png" alt="右侧代码库的配置列出检查命令，左侧编码 Agent 通过辅助进程启动检查、读取结果。" /><figcaption><span>右侧配置列出工具，左侧辅助进程负责调用。</span><a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#AppendixAboutTooling" target="_blank" rel="noopener">原图 · Birgitta Böckeler · Sensors sidecar</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
 按项目说明、能力选择、事件触发、权限和结果接手的顺序逐项定位。
@@ -1146,20 +1142,20 @@ title: "项目说明的实际加载范围"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/48-instructions-tree.svg" alt="从仓库根目录沿祖先路径查找当前工作目录适用的说明，旁支目录不在此路径上。" /><figcaption>AI4SE 教案图 · <a href="https://developers.openai.com/codex/guides/agents-md/" target="_blank" rel="noopener">Codex · 项目说明的加载</a></figcaption></figure>
-<aside><div><b>以实际启动位置为准</b><p>从干净工作区核对查找顺序、生效说明和版本，再运行其指向的检查。更换宿主后重验查找规则。</p></div></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/lesson-02-sources/openai-instruction-tree.png" alt="从 payments 目录启动时，绿色标出根目录的 AGENTS.md 和 payments 下的 AGENTS.override.md。同目录的 AGENTS.md 被跳过。" /><figcaption><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md#layer-project-instructions" target="_blank" rel="noopener">原文截图 · OpenAI · 项目说明的加载顺序</a></figcaption></figure>
+<aside><p><b>沿绿色两行读</b>从 payments 目录启动时，Codex 先读根目录说明，再读子目录的覆盖文件。</p><p><b>同一目录只取一份</b>有有效的覆盖文件时，跳过同目录的 AGENTS.md。旁支目录不参与加载。</p></aside>
 </div>
 
 <!--
-项目说明指向现行规则与检查入口，宿主规定查找顺序和作用域。在干净工作区从目标目录启动，核对实际加载的说明、范围与可运行入口。
+第一课讲项目说明写什么。这里核对实际启动位置。图中只展示项目内的查找路径。更换工作目录或宿主后，要重新核验加载顺序和生效版本。
 
-Codex 的 AGENTS.md 查找规则适用于该宿主。跨宿主复用时要重新验证发现和加载。
+在干净工作区先查读到了哪份说明，再查能否运行其中的检查命令。加载成功和检查执行成功分别留证。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "项目 Skill 的适用条件与生效验证"
 ---
 
@@ -1171,15 +1167,15 @@ title: "项目 Skill 的适用条件与生效验证"
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/anthropic-skill-levels.webp" alt="项目 Skill 的适用条件与生效验证，从分层加载到实际生效" /><figcaption><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Anthropic · The anatomy of a skill 原图</a></figcaption></figure>
-<aside><div><b>从分层加载到实际生效</b><p>元数据供发现，选用后加载主说明，再按需读取资源。unlimited* 指可捆绑的资源总量，本轮上下文仍有限。另查受检版本和返回报告。</p></div></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-02-sources/anthropic-skill-bundle.webp" alt="左侧主说明引用右侧的参考资料和操作文档，操作文档还可指向脚本。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills#the-anatomy-of-a-skill" target="_blank" rel="noopener">Anthropic · Skill 中的资源引用</a></figcaption></figure>
+<aside><p><b>沿引用找入口</b>左侧是主说明，右侧是附带资料。先核对适用范围与所需检查。</p><p><b>沿记录查执行</b>再查技能是否选中、检查是否执行、报告对应哪一版候选。</p></aside>
 </div>
 
 <!--
-先核对任务符合 Skill 的适用范围，再从运行记录确认此次确实选中。核对是否调用了项目检查、检查了哪个版本，以及报告能否追溯到本次执行。
+第一课讲了技能的发现与按需加载。图中主说明可指向多份资料。用于项目检查时，要能从这些资料找到实际检查入口。
 
-能力已安装只提供发现条件。选中、执行和留下结果，是三项分别可核对的事实。
+读到主说明只能确认加载。把调用记录与返回报告对上，核实受检标识，才能确认检查覆盖了当前候选。
 -->
 
 ---
@@ -1196,15 +1192,15 @@ title: "MCP 与 LSP 的职责"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/50-protocol-peers.svg" alt="MCP 客户端连接 MCP 服务端，LSP 客户端独立连接语言服务器。" /><figcaption>AI4SE 教案图 · <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP · 协议架构</a> · <a href="https://microsoft.github.io/language-server-protocol/" target="_blank" rel="noopener">LSP · 语言服务协议</a></figcaption></figure>
-<aside><div><b>分别核对协议能力</b><p>MCP 客户端发现能力后，可调用工具、读取资源、获取提示模板。LSP 提供定义、引用和诊断。实际可用范围取决于服务端和执行身份。</p></div></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/lesson-02-sources/microsoft-language-servers.png" alt="VS Code 扩展宿主内两种语言客户端分别通过 LSP 与对应的语言服务器交换 JSON-RPC 消息。" /><figcaption><a href="https://code.visualstudio.com/api/language-extensions/language-server-extension-guide" target="_blank" rel="noopener">原图 · Microsoft · VS Code 语言服务器</a> · <a href="https://creativecommons.org/licenses/by/3.0/us/" target="_blank" rel="noopener">CC BY 3.0 US</a></figcaption></figure>
+<aside><p><b>上下两条 LSP 连接</b>HTML 和 PHP 客户端各连自己的语言服务器。按服务器能力查询定义、引用和诊断。</p><p><b>回看第一课的 MCP</b>宿主经 MCP 客户端发现工具、资源与提示模板。实际可用范围还取决于服务端和执行身份。</p></aside>
 </div>
 
 <!--
-MCP 为宿主接入外部工具、资源和提示模板，每个服务端对应独立客户端。语言服务器协议 LSP 为语言工具提供符号、引用与诊断等代码智能。
+图中两条连接都使用语言服务器协议 LSP。每个客户端负责一种语言服务。第一课第 30 页的 MCP 客户端也各自连接服务端。
 
-两种协议可以出现在同一工程链路。确认调用能力时要查服务端实际提供的操作及执行身份。
+两种协议都可以采用 JSON-RPC。核对实际支持的操作和执行身份，避免混用职责。
 -->
 
 ---
@@ -1222,17 +1218,19 @@ title: "事件触发、检查工作流与合入门禁"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/51-enforcement.svg" alt="Hook 触发工作流，工作流报告结果，服务器核对候选与必需检查。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>区分触发、执行与强制关口</b><p>宿主 Hook 留触发记录，工作流执行检查并回传，服务器核对当前候选的必需检查。失败与未运行均须按门禁规则处理。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/github-actions-event-runners.png" alt="事件触发工作流，第一个运行器执行作业一，随后第二个运行器执行作业二。作业各含多个步骤。" /><figcaption><a href="https://docs.github.com/en/actions/get-started/understand-github-actions#the-components-of-github-actions" target="_blank" rel="noopener">原图 · GitHub Actions · 事件与作业</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>从事件读到步骤</b>图中事件触发工作流，两个作业依次执行。展开步骤，核实目标断言是否运行。</p><p><b>再查合入门禁</b>GitHub 跳过的作业也可能报告成功。服务器按配置判定，必需断言缺证时评审人应暂停放行。</p></aside>
 </div>
 
 <!--
-本地触发可改善反馈速度。强制关口还要查服务器端配置及其对实际候选的判定。
+宿主 Hook 和工作流事件都能触发检查。触发记录只能说明事件发生，原始报告才说明断言是否执行。
+
+跳过作业时先核对条件。缺证先补查，阻塞先解除，确认行为偏差后再返修。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "授权覆盖实际操作"
 ---
 
@@ -1244,15 +1242,15 @@ title: "授权覆盖实际操作"
 
 ::default::
 
-<div class="atlas tall">
-<figure><ProjectionImage src="/figures/openai-harness-sandbox.png" alt="沙箱内工具经过网关访问外部目标，网关在沙箱外管理凭证。" /><figcaption><a href="https://openai.github.io/openai-agents-python/sandbox/guide/#how-the-pieces-fit-together" target="_blank" rel="noopener">原图来源 · OpenAI Agents SDK · Sandbox concepts</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><div><b>按实际执行位置授权</b><p>沿沙箱外的网关读凭据边界。工作区写入、远端读写与发布分别核对实际身份、对象、范围和期限。</p></div></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/openai-harness-sandbox.png" alt="右上沙箱内的 Harness 运行 Agent 循环。右下网关持有凭证，代理请求访问左下方的数据与服务。" /><figcaption>原图 · <a href="https://openai.github.io/openai-agents-python/sandbox/guide/" target="_blank" rel="noopener">OpenAI Agents SDK · Harness in compute</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>沙箱内的写入</b>核对执行者可以写入的工作区和路径。</p><p><b>经网关的外部访问</b>分别核对远端读写和发布所用的身份、对象、范围与期限。权限变更后重新核验。</p></aside>
 </div>
 
 <!--
-分别核对本地工作区写入、远端系统访问和发布动作需要的身份与权限。读取资料与改变状态分别授权。记录授权对象、范围、期限和审查人。
+沿用第一课沙箱外网关持有凭证的部署方式。工作区里的执行者和网关发起外部请求时所用的身份可能不同。
 
-调用方能够发出请求，仍要看目标侧是否接受其身份。权限变更应重新核验实际可执行范围。
+按每项操作比对授权记录和目标服务的实际访问记录。读取与写入分别查验，并保留审查人。
 -->
 
 ---
@@ -1269,13 +1267,13 @@ title: "接手续作前核对当前版本"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/candidate-evidence-binding.svg" alt="旧检查绑定原组合，提交或基线变化后对新组合复验。" /><figcaption>AI4SE 教案图 · 候选版本与复验记录</figcaption></figure>
-<aside><div><b>重新核对当前候选</b><p>接手时对齐任务目标、现行规则、产物版本和最近检查。登记仍可沿用的证据、待重做项与确认责任。</p></div></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/lesson-02-sources/github-status-by-commit.png" alt="同一提交列表右侧有两个红叉和一个绿勾，分别对应不同的提交标识。" /><figcaption><a href="https://docs.github.com/en/pull-requests/reference/status-checks" target="_blank" rel="noopener">原图 · GitHub · 提交与检查状态</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>右侧按提交读状态</b>红叉和绿勾分别对应不同提交。先定位正在接手的版本，再打开它的检查报告。</p><p><b>课程补充 · 核对差异</b>对齐目标、现行规则、提交和基线。候选组合变动时，复验受影响项，记明可沿用证据和确认人。</p></aside>
 </div>
 
 <!--
-交接材料提供线索。当前版本与当时记录不一致时，要先界定差异影响的结论。
+第二课第 13 页讲如何选择受检提交。这里从工作交接出发，逐条确认原结论能否沿用。对照当前候选和受检组合，核实目标分支版本、环境和制品是否一致。旧报告只对当时受检条件负责。
 -->
 
 ---
@@ -1293,16 +1291,14 @@ title: "用原始验收条件组织复核"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/jain-setup.png" alt="相同要求分别进入有无开发期 Harness 的工作区。下方外部评价器向上检查两个候选服务，再汇总各次结果。" annotation="jain" /><figcaption><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#ExperimentSetup" target="_blank" rel="noopener">原图 · Naresh Jain · 图 1</a> · 一处副注中文概括 · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><p><b>从原始要求出发</b>两个隔离工作区收到相同要求。左侧有开发期工具和反馈，右侧没有这套机制。</p><p><b>沿下方箭头向上看</b>同一外部评价器独立检查两组候选服务。复核者回到原始验收条件，记录偏差、未覆盖范围和决定依据。</p></aside>
+<figure><ProjectionImage :labels="['有开发期 Harness', '无开发期 Harness']" src="/figures/lesson-02-sources/jain-setup.png" alt="相同要求分别进入有无开发期 Harness 的工作区。下方外部评价器向上检查两个候选服务，再汇总各次结果。" /><figcaption><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#ExperimentSetup" target="_blank" rel="noopener">原图 · Naresh Jain · 图 1</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<aside><p><b>从上方的共同要求出发</b>复核者取得已确认的验收条件、实际候选版本和可重复运行的检查入口。</p><p><b>沿下方绿色区域向上看</b>同一外部评价器独立检查两组服务。复核者记录实测偏差、未覆盖范围和决定依据。</p></aside>
 </div>
 
 <!--
-复核者读取已确认的原始要求，取得实际候选版本与可重复检查入口。独立观察结果，记录偏差、未覆盖条件和接受或退回的依据。
+复核者要能独立读取实际结果。只看实现者的完成说明，可能漏掉原始要求中的条件。
 
-只阅读实现者的完成说明会继承其遗漏。复核需要能从原始材料重新作出判断。
-
-图中下方两条线由同一外部评价器指向两个生成服务，表示评价器从外部发起检查。图中的 178 项自动检查只属于该研究。
+图中两组可用的开发期反馈不同。下方的评价器从外部按同一标准检查两组服务。178 项检查仅适用于该研究。
 -->
 
 ---
@@ -1319,7 +1315,7 @@ title: "搭建和改进 Harness"
 
 <p class="course-lead">先证明检查能发现偏差，再评价反馈是否改善整项交付。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/2-55.svg" alt="检查能发现偏差与整项交付改善需要分层评价。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/anthropic-eval-roadmap.webp" alt="从左向右，建设评测集、搭建评测环境，再核对执行轨迹、监视饱和度并长期维护。" /><figcaption><span>从左到右，依次是评测集、评测环境和维护。</span><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents#maintain-and-use-the-eval-long-term" target="_blank" rel="noopener">原图 · Anthropic</a></figcaption></figure>
 
 <!--
 从干净环境建立基线，沿缺失证据定位问题，并由维护者版本化改进。
@@ -1327,7 +1323,7 @@ title: "搭建和改进 Harness"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "从干净工作区建立基线"
 ---
 
@@ -1335,19 +1331,19 @@ title: "从干净工作区建立基线"
 
 <p class="course-topic">第 02 课　/　搭建和改进 Harness</p>
 
-# 从干净工作区建立基线
+# 从干净工作区<br>建立基线
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/56-baseline-fork.svg" alt="从同一干净起点分别验证缺陷能被识别、正常行为能通过。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>用相同环境建立起点</b><p>固定干净工作区、依赖与入口。缺陷版须到达目标断言，正常行为应通过；依赖或权限受阻时先恢复环境。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/swe-bench-table-9.png" alt="表中 base_commit 固定代码起点，FAIL_TO_PASS 和 PASS_TO_PASS 列出两类测试，env_install_commit 指定安装依赖所用的提交。" /><figcaption><a href="https://arxiv.org/pdf/2310.06770v3#page=17" target="_blank" rel="noopener">原表截图 · Jimenez 等 · SWE-bench 表 9</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>首尾两行 · 固定环境</b>首行是代码起点，末行指定安装依赖使用的提交。两者都要记录。</p><p><b>表尾 · 两组测试</b>一组测试从失败转为通过，另一组始终通过。检查受阻时先恢复环境。</p></aside>
 </div>
 
 <!--
-固定项目版本、依赖、授权和启动条件，按公开入口执行检查。分别保留已知缺陷与正常行为的基线，记录环境阻塞和不可取得的证据。
+这张表定义 SWE-bench 单项任务的字段。对目标测试核实失败来自相应断言，另查原有正常行为。
 
-独立工作区能暴露本地残留状态或隐含配置。基线可重现后，机制变化才有可比起点。
+课程要求从干净工作区开始，固定依赖、授权和检查入口。不能运行的检查单独登记，防止把环境异常判为缺陷。
 -->
 
 ---
@@ -1365,14 +1361,12 @@ title: "定位缺失证据的环节"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/57-missing-checkpoint.svg" alt="按触发、调用、断言、回传的先后顺序排查第一个证据缺口。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>先查第一个证据缺口</b><p>核对触发、入口与依赖，再查目标断言及回传。链路完整仍漏检时，回到断言所观察的边界。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/github-failed-setup.png" alt="triage 作业标记为失败，红叉位于 Set up job，橙框选中日志行号 6。" /><figcaption><a href="https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs#viewing-logs-to-diagnose-failures" target="_blank" rel="noopener">原图 · GitHub Actions · 作业日志</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>先定位失败步骤</b>红叉落在 Set up job。橙框只是日志行号，不能据此判断业务断言失败。</p><p><b>课程补充 · 找证据缺口</b>依次查触发、调用、断言和回传。记录齐全仍漏检时，再查断言覆盖的行为。</p></aside>
 </div>
 
 <!--
-沿规则可达、检查触发、入口执行、反馈抵达、判据覆盖逐段核对。用最早缺失的记录定位断点，区分缺少规则、缺少检查与反馈延迟。
-
-若完整链路都留下记录而偏差仍被接受，应回到断言及观察边界检验其充分性。
+图中作业准备阶段失败，需查原始日志和环境。逐段核对触发规则、检查入口和依赖、预期与实测值、报告投递和接收时间。定位最早缺失的证据，区分检查未运行、回传延迟和断言覆盖不足。
 -->
 
 ---
@@ -1389,9 +1383,9 @@ title: "将可表达的架构规则接到检查"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/58-rule-matrix.svg" alt="用规则允许或禁止与检查放行或拦截两个维度识别误报和漏报。" /><figcaption>AI4SE 教案图 · <a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#StaticCodeAnalysisDependencyRules" target="_blank" rel="noopener">架构依赖检查 · 原作者说明</a></figcaption></figure>
-<aside><div><b>分别检查误报与漏报</b><p>架构责任人先确认允许的依赖和例外。误报复核规则，漏报补查覆盖；难以判定的部分交由人工评审。</p></div></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/lesson-02-sources/boeckeler-dependencies.png" alt="路由依赖服务，服务可以依赖客户端与领域代码，客户端也依赖领域代码。箭头标明依赖方向。" /><figcaption>原图 · <a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#StaticCodeAnalysisDependencyRules" target="_blank" rel="noopener">Birgitta Böckeler · 依赖规则</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<aside><p><b>沿箭头读依赖</b>架构责任人先确认允许的方向与例外，再将可判定的部分转为自动检查。</p><p><b>核对检查结果</b>误拦允许的依赖时复核规则，漏掉禁止的依赖时补查覆盖。其余交人工评审。</p></aside>
 </div>
 
 <!--
@@ -1402,30 +1396,30 @@ title: "将可表达的架构规则接到检查"
 
 ---
 layout: explain
-class: lesson-page
-title: "第一层复验：断言能否抓住缺陷"
+class: lesson-page folio process
+title: "第一层复验断言能否检出缺陷"
 ---
 
 ::header::
 
 <p class="course-topic">第 02 课　/　搭建和改进 Harness</p>
 
-# 第一层复验：断言能否抓住缺陷
+# 第一层复验<br>断言能否检出缺陷
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/59-sensitivity.svg" alt="相同断言在缺陷版失败、修复版通过，还需复查正常行为。" /><figcaption>AI4SE 教案图 · <a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#MutationTesting" target="_blank" rel="noopener">Agent 的检查机制</a></figcaption></figure>
-<aside><div><b>分开验证敏感性与回归</b><p>同一判据在已知缺陷版失败、在修复候选版通过，再核对正常行为。整项交付效果留给第二层比较。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/boeckeler-mutation.png" alt="图中绿色区域列出已有断言，右侧红框标出未核对的输出。下方代码标出相应的字段。" /><figcaption>原图 · <a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#MutationTesting" target="_blank" rel="noopener">Birgitta Böckeler · 变异测试</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<aside><p><b>从上方调用看输出</b>绿色框列出已有断言。右侧红框中的输出虽然经过计算，却没有被断言核对。</p><p><b>再复验敏感性</b>同一断言在已知缺陷版失败、在修复候选版通过，再复查正常行为。</p></aside>
 </div>
 
 <!--
-这层证据证明断言对目标偏差敏感。反馈是否降低整项工作成本，还要用独立任务比较。
+变异测试主动改变代码，观察已有测试能否发现行为变化。对未被发现的改动，先核实它是否真的改变了要求的行为。补充断言并复验后，仍要单独比较整项交付效果。
 -->
 
 ---
 layout: explain
-class: lesson-page folio vertical
+class: lesson-page
 title: "第二层复验如何比较交付结果"
 ---
 
@@ -1437,18 +1431,15 @@ title: "第二层复验如何比较交付结果"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/lesson-02-sources/jain-setup.png" alt="相同要求分别进入有无开发期 Harness 的工作区。下方外部评价器向上检查两个候选服务，再汇总各次结果。" annotation="jain" /><figcaption><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#ExperimentSetup" target="_blank" rel="noopener">原图 · Naresh Jain · 图 1</a> · 一处副注中文概括 · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><p><b>固定共同起点</b>用相同任务和同一外部评价器，比较有无开发期 Harness 的两组结果。</p><p><b>按次保留结果</b>记录失败、耗时和资源开销，再汇总质量和波动。</p><p><b>区分整体与局部</b>两组比较针对整套机制，无法分离单个工具或某项反馈的作用。</p></aside>
+<div class="atlas wide">
+<figure><ProjectionImage :labels="['每组运行 10 次', '词元、用时与开销均值', '整次验收通过数']" src="/figures/lesson-02-sources/jain-luna-table.png" alt="Luna 每组各运行十次。有开发期 Harness 的组平均用时 35 分钟，估算每次约 0.273 美元，10 次通过。无 Harness 的组平均用时 15 分 56 秒，估算每次约 0.086 美元，3 次通过。" /><figcaption><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TestingACost-optimizedModel" target="_blank" rel="noopener">原文截图 · Naresh Jain · GPT-6 Luna 两组验收结果</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<aside><p><b>先看整次验收</b>未接入组的功能检查通过率为 94.8%，整次通过仅 3/10。接入组整次通过 10/10。</p><p><b>再看投入</b>接入组平均用时和估算开销都增加。比较前先约定目标、不可退化项和投入上限。</p></aside>
 </div>
 
 <!--
-研究比较接入与未接入整套开发期 Harness 的两组结果。工具、规范与检查反馈同时变化，不能把差异归因于其中一个环节。
-列出原流程由谁执行哪一步，以及新配置改变的机制。保持任务、版本、模型、数据和环境可比。只改变待测机制，按相同独立标准重复核验，记录通过率、波动、耗时和开销。
+两组各运行十次。成功启动并通过全部 178 项检查才算整次通过。94.8% 是作者正文报告的功能检查通过率。
 
-先按原流程说明原来由谁查依据、执行检查和裁决。新流程只替换待测环节，独立评价方沿用原标准。分别保留每次试验的失败、耗时和资源开销。同一任务的比较不能直接给出另一类任务的收益。
-
-图中下方两条线由同一外部评价器指向两个生成服务，表示评价器从外部发起检查。图中的 178 项自动检查只属于该研究。
+同一模型和任务下，工具、规范与反馈一起改变。逐次记录结果与投入，结论只适用于受检任务和整套配置。
 -->
 
 ---
@@ -1466,19 +1457,19 @@ title: "从开工到可合并的整项成本"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/61-cost-scope.svg" alt="统一交付区间，直接投入和共享维护成本分别记录。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>区分单项投入与共享维护</b><p>同类工作按同一起止点记录用时、质量、返工、人工和计算成本。共享配置、环境、工具按明示规则分摊。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/61-cost-scope.svg" alt="已可合并、仍在推进和已中止的工作都计入分母和成本，只有已可合并项计入完成数与完整用时。" /><figcaption><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheEconomicsOfConsistentOutcomes" target="_blank" rel="noopener">AI4SE 教案图 · 成本口径参照 Naresh Jain</a></figcaption></figure>
+<aside><p><b>交付结果</b>同组纳入项以同一截止点判定。先报完成比例，再看已完成项从开工到可合并的用时。</p><p><b>全部投入</b>分开记录人工和计算开销，计入返工及失败尝试。共享维护费用按统一规则分摊。</p></aside>
 </div>
 
 <!--
-按同类工单、相同起点和可合并终点，比较质量、总耗时、返工与人工投入。计入计算开销，并按明确的使用量或期间分摊固定维护成本。
+Jain 原文图 6 对比自主运行时间和估算费用，明确未计入维护和后续修复。本图补上课程的整项口径。
 
-局部执行变快可能伴随更多复核。只有把相同终点之前的投入都纳入，才有可比的成本口径。
+先统一完成条件和观察窗口。纳入项为零时，完成比例无定义。对照完成比例、完整用时和质量，各类支出只计一次。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "将改进纳入版本与复测"
 ---
 
@@ -1486,19 +1477,19 @@ title: "将改进纳入版本与复测"
 
 <p class="course-topic">第 02 课　/　搭建和改进 Harness</p>
 
-# 将改进纳入版本与复测
+# 将改进纳入<br>版本与复测
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/62-version-retest.svg" alt="从原版本到规则改动、复测记录与批准生效，每一项均可追查。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>把每次规则变化接到复测记录</b><p>记录改动、版本、受影响检查和复测结果。负责人确认生效条件，保留回查与修正依据。</p></div></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/lesson-02-sources/langsmith-experiment-regressions.png" alt="上方对比实验得分和延迟，下方按同一条输入逐项显示反馈键的改善和退化。" /><figcaption><a href="https://docs.langchain.com/langsmith/compare-experiment-results#view-regressions-and-improvements" target="_blank" rel="noopener">原图 · LangSmith · 实验对比</a> · <a href="./figures/LANGCHAIN-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>先看上方，再查明细</b>从得分和延迟回到逐项结果。相对参照实验，红色标出退化，绿色标出改善。</p><p><b>课程补充 · 采用条件</b>目标达成且约束满足，才交负责人批准。触及红线就停止扩用或撤回。</p></aside>
 </div>
 
 <!--
-给规则、工具与检查标出版本和维护人，登记批准条件与适用范围。变更后复跑基线和代表任务，保留结果、回归及更新或撤回决定。
+关联变更版本、维护人和适用范围，复跑基线与代表任务。先确定参照版本与指标方向，检查回归和投入上限。
 
-维护责任包含配置失效后的处置。让后续运行能查到当时采用的机制及其证据。
+目标未达时不扩大采用。条件不可比、信息不足或取舍未定时，分别报告并补证。留存批准或撤回依据。
 -->
 
 ---
@@ -1516,10 +1507,12 @@ title: "项目 Harness 的交付证据"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/lesson-02-sources/63-delivery-dossier.svg" alt="现行规格、候选版本、实测证据与责任决定绑定同一交付项。" /><figcaption>AI4SE 教案图</figcaption></figure>
-<aside><div><b>从运行能力追到交付确认</b><p>项目规则可查、检查可运行、反馈可追溯、改进可比较。将它们关联到同一规格、同一候选及有权确认结果的人。</p></div></aside>
+<figure><ProjectionImage src="/figures/lesson-02-sources/github-review-blocked.png" alt="评审者要求修改。合入区显示 Merging is blocked，合入按钮不可用。" /><figcaption><a href="https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/dismissing-a-pull-request-review" target="_blank" rel="noopener">原图 · GitHub · 评审与合入状态</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>从评审读到决定</b>上方评审要求修改，下方显示合入受阻。检查报告与责任人的决定要分别核对。</p><p><b>课程补充 · 交付证据</b>把现行规格、候选版本、实测结果与授权决定关联到同一交付项。下一课从规格确定要验证的行为。</p></aside>
 </div>
 
 <!--
-项目提供了通用检查，下一课将说明每次变更怎样选择检查，并在规格或候选变化后复核证据。
+项目应提供可查的规则、能运行的检查和可追溯的反馈。图中因评审意见阻塞，不能据此推断测试失败。
+
+保留规则、检查与决定的版本。下一课说明每次变更如何选择检查，以及规格或候选变化后应复核哪些证据。
 -->

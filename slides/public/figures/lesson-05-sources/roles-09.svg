@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1256 360" width="1256" height="360" role="img" aria-labelledby="roles-09-title roles-09-desc">
+  <title id="roles-09-title">工作台汇集会话及其工作区</title>
+  <desc id="roles-09-desc">人从工作台查看多个会话，借助终端状态判断进度，通过工作区和基线核对差异，依赖顺序仍需明确的协调者。</desc>
+  <rect width="1256" height="360" fill="#fff"/>
+  <defs>
+    <marker id="roles-09-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="roles-09-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M300 144H360Q368 144 368 136V88Q368 80 376 80H432" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-09-arrow-475569)"/>
+    <path d="M300 216H360Q368 216 368 224V272Q368 280 376 280H432" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-09-arrow-475569)"/>
+    <path d="M772 80H896" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-09-arrow-475569)"/>
+    <path d="M772 280H896" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#roles-09-arrow-7e22ce)"/>
+    <rect x="12" y="96" width="288" height="168" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="436" y="12" width="336" height="136" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="436" y="212" width="336" height="136" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="900" y="12" width="344" height="136" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="900" y="212" width="344" height="136" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="156" y="172" font-size="32" font-weight="600" fill="#1d4ed8">工作台</text>
+    <text x="156" y="212" font-size="24" font-weight="500" fill="#475569">浏览与切换会话</text>
+    <text x="604" y="72" font-size="28" font-weight="600" fill="#111827">终端会话</text>
+    <text x="604" y="112" font-size="24" font-weight="500" fill="#475569">查看所在窗格与进程</text>
+    <text x="604" y="272" font-size="28" font-weight="600" fill="#111827">开发会话</text>
+    <text x="604" y="312" font-size="24" font-weight="500" fill="#475569">核对关联的工作区</text>
+    <text x="1072" y="72" font-size="28" font-weight="600" fill="#111827">执行状态</text>
+    <text x="1072" y="112" font-size="24" font-weight="500" fill="#475569">运行、等待或结束</text>
+    <text x="1072" y="272" font-size="28" font-weight="600" fill="#7e22ce">版本差异</text>
+    <text x="1072" y="312" font-size="24" font-weight="500" fill="#475569">工作树相对基线的改动</text>
+  </g>
+</svg>

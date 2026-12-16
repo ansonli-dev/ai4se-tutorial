@@ -23,10 +23,10 @@ title: "用 Agent 做规格驱动开发"
 
 <div class="cover-copy"><p>交接时，核对规格和受检版本。</p><p>用已确认的行为规格指导实现与验收。影响多方、边界有争议或风险高时正式维护规格。小改动可以合并记录规格与设计。</p></div>
 
-<img class="chapter-sketch" src="/figures/chapters/3-1.svg" alt="规格同时连接受理意图、设计决定、候选版本和验收证据。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/anthropic-sdlc-bottleneck.png" alt="上下两排沿六个阶段对照。作者将引入 Agent 后缩短的构建阶段标为橙色，前后仍保留需求、评审和发布。" /><figcaption><span>上下对照橙色构建段，再看前后还需哪些交接。</span><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#code-is-no-longer-the-bottleneck" target="_blank" rel="noopener">原图 · Anthropic</a></figcaption></figure>
 
 <!--
-项目已经提供检查。本课沿一次变更的交接关系，说明检查为何适用、实际验证哪个版本、条件变化后谁重新确认。
+项目已经提供检查。本课沿一次变更的交接关系，说明检查为何适用、实际验证哪个版本、条件变化后谁重新确认。图中的阶段宽度表达作者的判断，不能据此估算项目提速比例。
 -->
 
 ---
@@ -69,9 +69,7 @@ title: "跨阶段交接的产物"
 </div>
 
 <!--
-原图以单向循环连接六个阶段，维护发现可纳入下一轮计划。按责任返查受影响阶段是本课程的实践方法。
-
-Plan 确认意图和责任人，Design 交出有效规格与设计决定，Build 提交候选差异。Test 留下检查与验收结论，Deploy 记录制品、环境和开放决定，Maintain 将调查结果纳入后续工作。
+计划确认意图与责任人，设计交出有效规格和决定，构建提交候选差异。测试给出验收结论，部署记录制品、环境与开放决定，维护将调查发现送回计划。图中按阶段顺序连接，本课还会按职责回查受影响的阶段。
 -->
 
 ---
@@ -82,16 +80,16 @@ title: "Plan · 确认变更意图"
 
 ::header::
 
-<p class="course-topic">第 01 节</p>
+<p class="course-topic">第 01 节　/　Plan</p>
 
-# Plan · 确认变更意图
+# 确认变更意图
 
 <p class="course-lead">确定现状、目标，以及有权确认边界的人。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/3-4.svg" alt="Plan 阶段交出受理意图。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-user-story.png" alt="用户故事顶部显示标题和经办人。描述、验收条件及讨论分别记录在左侧。" /><figcaption><span>标题已填。描述和验收条件还有哪些空白？</span><a href="https://learn.microsoft.com/en-us/azure/devops/boards/work-items/guidance/agile-process-workflow?view=azure-devops#define-user-stories" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure Boards</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
 
 <!--
-受理意图后，将已确认部分和仍需决定的问题分别交给设计阶段。
+受理意图后，将已确认部分和仍需决定的问题分别交给设计阶段。经办人和有权确认变更的人需要分别核实。
 -->
 
 ---
@@ -108,42 +106,38 @@ title: "变更意图与成功口径"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/spec/measurement.svg" alt="观察窗口内，达标事件是纳入统计事件的子集。面积只区分类别。" /><figcaption><a href="https://sre.google/workbook/implementing-slos/" target="_blank" rel="noopener">AI4SE 教案图 · Google SRE 指标口径</a></figcaption></figure>
-<aside><p>先写明现状、影响范围与目标行为，由受理人确认。</p>
-<p>用成功率衡量时，先限定分母和时间窗口，再确认能否取得所需事件。</p></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/spec/sre-availability-window.png" alt="可用性一行按七天计算。分子排除 5xx，分母包含全部 API 请求。下一行给出两种延迟分位数。" /><figcaption><a href="https://sre.google/workbook/implementing-slos/#calculations-for-slis" target="_blank" rel="noopener">原文截图 · Google SRE Workbook · 表 2-2</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
+<aside><p><b>上行 · 可用性</b>七天内，分母统计全部 API 请求，分子排除 5xx。下行另测延迟。</p><p><b>课程补充 · 受理前</b>写清现状、影响范围和目标行为，确认统计窗口与所需事件。</p></aside>
 </div>
 
 <!--
-记录现状证据、目标人群或范围、期望改变的行为，以及本次不涉及的部分。成功指标注明事件标识、分母与观察窗口，确认所需数据确实可取得。
+第二课讨论了服务指标。这里先确认变更的目标和不涉及的范围，再请受理人核对事件来源。
 
-目标描述价值，行为描述实现后应能观察到的变化。二者需在发布后分别复查。
+表中用同一窗口的请求速率求比值。原表分母末尾少一个右括号，只读统计口径。发布后分别核验行为和目标。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "待决问题与确认人"
 ---
 
 ::header::
 
-<p class="course-topic">第 03 课　/　Plan · 确认变更意图</p>
+<p class="course-topic">第 03 课　/<br>Plan · 确认变更意图</p>
 
-# 待决问题与确认人
+# 待决问题与<br>确认人
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/spec/pending-scope.svg" alt="不依赖争议规则的部分可以继续，受影响部分等候责任人确认。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s1:~:text=Capture%20as%20intent.md" target="_blank" rel="noopener">AI4SE 教案图 · 参见 Anthropic 意图记录</a></figcaption></figure>
-<aside><p>把冲突规则影响的范围单独标出。已确认且独立的部分可以继续设计。</p>
-<p>受阻部分等授权人裁定，记录依据和生效版本。</p></aside>
+<figure><ProjectionImage src="/figures/spec/anthropic-intent-draft.png" alt="意图文档标为草稿。约束限定认证方式，末尾另列第三方定损员是否需要访问权限。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s1:~:text=Capture%20as%20intent.md" target="_blank" rel="noopener">原文截图 · Anthropic · intent.md</a></figcaption></figure>
+<aside><p><b>从上往下读</b>开头标明草稿。末尾仍在问第三方定损员是否也需访问。</p><p><b>课程补充 · 谁来定</b>已确认且独立的部分可继续设计。受影响部分等授权人裁定，记录依据与生效版本。</p></aside>
 </div>
 
 <!--
-为尚未确定的边界登记现有依据、冲突规则、受阻范围和确认人。独立部分可以先设计。依赖冲突判断的部分等待裁定，再记录决定和生效版本。
-
-保留未采用依据与裁决理由，后续审查者才能分辨遗漏、范围外条件和尚未解决的歧义。
+文档作者和裁决人可能不同。把已有约束、明确排除的范围和尚未决定的问题分开。查明哪部分工作依赖争议规则，登记冲突、影响范围和确认人。决定后保留未采纳其他依据的理由。
 -->
 
 ---
@@ -154,13 +148,13 @@ title: "Design · 确认行为规格"
 
 ::header::
 
-<p class="course-topic">第 02 节</p>
+<p class="course-topic">第 02 节　/　Design</p>
 
-# Design · 确认行为规格
+# 确认行为规格
 
 <p class="course-lead">把受理意图转成可复查、可引用的行为边界。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/3-7.svg" alt="Design 阶段交出有效规格。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/kiro-refining-requirements.png" alt="左侧五条验收条件经修订变为右侧八条。原图底端区分两条不变、三条修订和三条新增。" /><figcaption><span>从五条到八条，先看底部的保留、修订与新增。</span><a href="https://kiro.dev/blog/deep-spec-analysis/#refinement-getting-requirements-to-the-right-level-of-detail" target="_blank" rel="noopener">原图 · Kiro · Requirements analysis</a></figcaption></figure>
 
 <!--
 先明确哪份记录有效，再把行为、方案与交接所需的证据连接起来。
@@ -180,15 +174,15 @@ title: "规格的权威记录"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/spec/authority.svg" alt="实施计划和候选检查引用当前确认的规格版本，草案及历史版本另行保存。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s2" target="_blank" rel="noopener">AI4SE 教案图 · 参见 Anthropic 规格阶段</a></figcaption></figure>
-<aside><p>从权威位置读取规格标识、当前版本与确认人。</p>
-<p>规格更新时，通知仍引用旧版的计划、实现和检查维护者。</p>
-<div class="sources">延伸阅读　<a href="https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results#making-sure-your-issues-are-well-scoped" target="_blank" rel="noopener">GitHub · 委托范围</a></div></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/spec/atlassian-page-history.png" alt="版本列表将第 4 版标为当前版本，下方列出旧版本，每行都有发布时间和修改人。" /><figcaption><a href="https://confluence.atlassian.com/conf718/page-history-and-page-comparison-views-1129688733.html#PageHistoryandPageComparisonViews-Accessthepagehistory" target="_blank" rel="noopener">原图 · Atlassian · Confluence 页面历史</a></figcaption></figure>
+<aside><p><b>左列查版本</b>CURRENT 标出当前第 4 版。Changed By 记录修改人，审批另查。</p><p><b>课程补充 · 确认效力</b>按规格标识核对获批版本和确认人。更新后通知仍引用旧版的团队。</p></aside>
 </div>
 
 <!--
-引用可追溯才能找到受影响的证据。审查者应能区分草案、已确认版本和已被替代版本。
+每份规格先指定一个权威位置。页面历史能查版本和编辑人，生效依据要查批准记录。区分草案、有效版本和已替代版本。更新时追查计划、实现和检查的引用。
+
+资料　[Anthropic · 规格与设计](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s2) · [Anthropic · 权威来源](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s3:~:text=Legacy%20systems%20and%20the%20source%20of%20truth) · [GitHub · 委托范围](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results#making-sure-your-issues-are-well-scoped)
 -->
 
 ---
@@ -212,14 +206,12 @@ title: "验收条件与规格标识"
 </div>
 
 <!--
-AC 表示验收条件。为已确认的行为边界分配稳定标识，并写明观察位置。把条件标识与规格版本一起传给实施计划、检查与候选验收记录。
-
-标识便于跨阶段引用，版本说明具体语义。同一标识的行为定义发生变化后，要重新核对依赖它的检查。
+AC 表示验收条件。稳定标识用来跨阶段引用，规格版本说明相应的行为定义。实施计划、检查和候选验收记录都应保留两者及观察位置。同一标识的定义改变后，重新核对依赖它的检查。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "技术方案的内容与深度"
 ---
 
@@ -232,15 +224,13 @@ title: "技术方案的内容与深度"
 ::default::
 
 <div class="atlas">
-<figure><OriginalReading src="/figures/arc42-design-canvas.png" alt="架构沟通画布以区域区分业务边界、组件、决策、质量与风险" /><figcaption><a href="https://canvas.arc42.org/architecture-communication-canvas" target="_blank" rel="noopener">据 Gernot Starke、Patrick Roos 与 arc42 贡献者原图加注</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
-<aside><p>从业务边界确认影响范围，以组件定位职责；再读核心决策和风险，核对方案取舍。</p>
-<p>结构视图用于职责和依赖；评审涉及先后顺序或恢复条件时，增加时序或状态视图。深度由待作决定限定。</p></aside>
+<figure><ProjectionImage src="/figures/arc42-design-canvas.png" alt="画布中下方左侧是业务上下文，右侧是组件。上方列出关键决策，底部列出风险和缺失的信息。" /><figcaption>原图 · <a href="https://canvas.arc42.org/architecture-communication-canvas" target="_blank" rel="noopener">Gernot Starke、Patrick Roos 与 arc42 贡献者 · 架构沟通画布</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<aside><p><b>先看中下方两栏</b>左边查业务边界，右边找组件与职责。上移核对关键决策，下移检查风险。</p>
+<p><b>按问题补足视图</b>结构图说明职责和依赖。先后顺序或恢复条件另用时序图、状态图说明。</p></aside>
 </div>
 
 <!--
-按变更影响范围选择系统、容器或组件视图，需要定位实现责任时再深入代码层。静态结构说明职责和依赖，时序或状态视图说明运行变化。记录方案取舍、质量约束与风险。
-
-按评审所需证据选择视图深度。结构图无法说明重试时状态怎样变化，这类问题要另给行为依据。
+视图深度取决于待作的决定。用组件图查内部职责，用容器图查运行边界间的通信，用系统上下文图查外部依赖。定位实现细节再读代码。重试顺序和恢复条件需要行为依据。记录方案取舍、质量约束与风险。
 -->
 
 ---
@@ -258,38 +248,41 @@ title: "契约、状态转换与恢复"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/external-effect-window.svg" alt="目标生效与本地完成登记之间可能中断。恢复先核验目标状态，再选择沿用结果、有限重试或交授权人。" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">AI4SE 教案图 · 外部效果与确认时差</a></figcaption></figure>
-<aside><p>先核验目标，已生效就沿用结果。确认未生效，或状态不明但可防重时，按授权有限重试。</p><p>效果仍不明、又无防重复保障时，暂停并交有权者处理。</p></aside>
+<figure><ProjectionImage src="/figures/spec/aws-idempotent-response.png" alt="首次响应未送达。客户端用相同标识 123 重试，服务端查到已完成的操作并返回语义等价的结果。" /><figcaption><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" target="_blank" rel="noopener">原图 · AWS Builders’ Library · 幂等请求</a></figcaption></figure>
+<aside><p><b>沿红叉向下读</b>首次响应丢失。重试沿用标识 123，服务端核对记录，返回等价结果。</p><p><b>课程补充 · 恢复前</b>先查目标端。已生效就补记，效果未知且防重无保障就暂停查证。</p></aside>
 </div>
 
 <!--
-返回中断可能发生在外部状态改变之后。恢复判断要读目标侧事实，并明确谁有权处理不确定结果。
+契约要写明操作标识、防重期限和核验入口。暂时查不到结果仍属未知。判定未生效还要排除原请求迟到生效。
 
-恢复先核验目标状态。已经生效就沿用结果并补记。确认未生效，或状态不明但契约能防止重复生效时，才可在当前授权和次数上限内重试。仍无法判断且没有防重复保障时，交有权者处理。
+仅在已确认未生效，或效果未知但目标防重仍有效时，再核对可恢复性、授权和重试额度。无法核实时交有权者处理。
+
+资料　[Anthropic · 收件箱](https://claude.com/resources/articles/building-always-on-agents#the-core-primitives)
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "设计评审后的交接产物"
 ---
 
 ::header::
 
-<p class="course-topic">第 03 课　/　Design · 确认行为规格</p>
+<p class="course-topic">第 03 课　/<br>Design · 确认行为规格</p>
 
-# 设计评审后的交接产物
+# 设计评审后的<br>交接产物
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/spec/design-transfer.svg" alt="有效条款交接版本和检查入口，待决条款保留依赖与责任人。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">AI4SE 教案图 · 交付阶段参见 Anthropic 手册</a></figcaption></figure>
-<aside><p>交接已批准设计和规格版本，注明检查入口和接受人。</p>
-<p>标明待决项阻塞哪些改动。预期行为有变时，交回规格责任人确认。</p></aside>
+<figure><ProjectionImage src="/figures/spec/kiro-quick-plan.png" alt="从澄清到需求、设计和任务，右端评审可通过或要求修订，下方标出按影响更新产物的回路。" /><figcaption><a href="https://kiro.dev/blog/faster-smarter-specs/#fast-track-specs-with-quick-plan-mode" target="_blank" rel="noopener">原图 · Kiro · Quick Plan</a></figcaption></figure>
+<aside><p><b>从左读到评审</b>需求、设计和任务生成后，统一评审。需要修订时，回查右下方的更新范围。</p><p><b>课程补充 · 交接</b>注明获批版本、检查入口和接收人。待决项标明阻塞范围。</p></aside>
 </div>
 
 <!--
-接手者应能找到权威源并核对有效性。交接后改变预期行为，需要回到规格确认。
+图中是 Kiro 的快速规划模式，澄清和末端评审需要人参与，中间没有逐项批准步骤。接手人回到权威源核对设计和规格版本。交接后如要改变预期行为，交回规格责任人确认。
+
+资料　[Anthropic · 设计评审与交接](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s2)
 -->
 
 ---
@@ -300,67 +293,62 @@ title: "Build · 拆分任务与实现"
 
 ::header::
 
-<p class="course-topic">第 03 节</p>
+<p class="course-topic">第 03 节　/　Build</p>
 
-# Build · 拆分任务与实现
+# 拆分任务与实现
 
 <p class="course-lead">从已确认规格进入可独立核对的实施批次。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/3-13.svg" alt="Build 阶段交出候选版本。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-boards-develop.png" alt="看板将待办、分析、开发和测试分列，红箭头指向刚移入开发列的工作。" /><figcaption><span>红箭头指向开发列，交付版本还要另查。</span><a href="https://learn.microsoft.com/en-us/azure/devops/boards/work-items/guidance/agile-process-workflow?view=azure-devops#update-status-with-the-board-or-taskboard" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure Boards</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
 
 <!--
-先确定批次与依赖，再限定委托范围，最后在授权边界内做改动并复跑。
+先确定批次与依赖，再限定委托范围，最后在授权边界内做改动并复跑。看板列表示工作状态，不能替代提交和检查记录。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "实施计划的批次边界"
 ---
 
 ::header::
 
-<p class="course-topic">第 03 课　/　Build · 拆分任务与实现</p>
+<p class="course-topic">第 03 课　/<br>Build · 拆分任务与实现</p>
 
-# 实施计划的批次边界
+# 实施计划的<br>批次边界
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/spec/batch-boundary.svg" alt="后续批次依赖本批产物与检查证据，满足条件才能开工。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s3:~:text=What%20it%20looks%20like%20%28plan.md%29" target="_blank" rel="noopener">AI4SE 教案图 · 参见 Anthropic 实施计划</a></figcaption></figure>
-<aside><p>以能独立核验的产物划分批次。写清前置依赖、范围、风险与检查入口。</p>
-<p>实施路径变化就更新计划。预期行为变化由规格责任人重新确认。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/spec/anthropic-plan-proof.png" alt="实施计划列出修改文件和三步顺序，先加接口，再接入面板和导航。下方列有风险、测试和截图依据。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s3:~:text=What%20it%20looks%20like%20%28plan.md%29" target="_blank" rel="noopener">原文截图 · Anthropic · plan.md</a></figcaption></figure>
+<aside><p><b>先读顺序，再读证据</b>接口先行，面板和导航随后接入。末尾列出测试与截图要求。</p><p><b>课程补充 · 划分批次</b>按可独立核验的产物分批。后续工作依赖的产物通过检查后才能接续。</p></aside>
 </div>
 
 <!--
-每批注明预期结果。图中箭头只表示前后依赖，适用于后一批依赖前一批结果的交接。
-
-批次结束时能取得明确产物与证据，下一批才能判断是否具备开工条件。
+计划列出文件、顺序、风险和证明方法。三个步骤是否独立成批，取决于批末能交付什么。写明每批的前置依赖、预期结果和检查入口。实施路径变化时更新计划，预期行为变化由规格责任人重新确认。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "批次依赖与并行条件"
 ---
 
 ::header::
 
-<p class="course-topic">第 03 课　/　Build · 拆分任务与实现</p>
+<p class="course-topic">第 03 课　/<br>Build · 拆分任务与实现</p>
 
-# 批次依赖与并行条件
+# 批次依赖与<br>并行条件
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/spec-batch-dependencies.svg" alt="依赖前置产物时按序开工。可独立修改时并行推进，再对组合候选做集成核验。" /><figcaption>AI4SE 教案图 · 延伸阅读　<a href="https://kiro.dev/blog/faster-smarter-specs/#run-tasks-in-parallel" target="_blank" rel="noopener">Kiro · 规格与任务依赖</a></figcaption></figure>
-<aside><p>前一批的产物构成开工条件时顺序推进。接口稳定、写入相容且可独立验证时，允许并行，再检查组合结果。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/spec/kiro-parallel-waves.png" alt="右侧时间轴向下。八项任务分四批，中间两批可并行的任务分别连接各自依赖，最后汇入集成测试。" /><figcaption><a href="https://kiro.dev/blog/faster-smarter-specs/#run-tasks-in-parallel" target="_blank" rel="noopener">原图 · Kiro · Parallel Task Execution</a></figcaption></figure>
+<aside><p><b>沿时间轴向下读</b>Wave 1 三项并行。后续任务等各自依赖就绪，最后汇入集成测试。</p><p><b>课程补充 · 并行条件</b>接口稳定、写入相容、可独立验证。汇合后复验组合行为。</p></aside>
 </div>
 
 <!--
-前一批的输出构成后一批输入时按依赖顺序推进。接口稳定、写入范围相容且可以独立验证时可并行。合并前核对共享状态与组合结果。
-
-局部无冲突并不保证组合满足规格。计划需要明确最后在哪个候选上完成集成核验。
+图中从 Wave 0 到 Wave 3。Kiro 将涉及相同文件的任务分开。图下约四倍的数字来自厂商对部分规格的观察，不能据此推断项目提速。计划中要指定集成候选和核对共享状态的负责人。
 -->
 
 ---
@@ -377,16 +365,13 @@ title: "一次委托的输入、范围与证据"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/spec/delegated-scope.svg" alt="接手方读取规格基线和检查环境，实际差异必须处在获准修改范围内。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">AI4SE 教案图 · 交付阶段参见 Anthropic 手册</a></figcaption></figure>
-<aside><p>委托时分别写清可读的资料和获准的动作。换会话后重新核对授权。</p>
-<p>同一候选交回差异、复跑入口和实测结果。超界时暂停并交确认人。</p></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/spec/anthropic-verifier.png" alt="核验者可用 Bash 和 Read。任务要求核对行为，报告实际运行、观察结果和偏差，并明确禁止修复。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s3:~:text=Parallel%20sessions%20and%20subagents" target="_blank" rel="noopener">原文截图 · Anthropic · verifier.md</a></figcaption></figure>
+<aside><p><b>先看工具，再看末句</b>可用 Bash 和 Read。报告执行步骤、实测结果和偏差，不做修复。</p><p><b>课程补充 · 交回证据</b>把差异、复跑入口和实测绑定到同一候选。若要越界，先停下确认。</p></aside>
 </div>
 
 <!--
-接手时检查规格、基线、版本和环境是否可达。交回已完成的检查与未决条件，记录决定人。
-
-交付约定应让新会话从同一基线继续，并能分辨哪些旧结果可用。委托授权不会随会话自动扩大。
+分别约定可读资料和获准动作。工具可用不代表已获修改授权。委托前核对规格、基线和环境，交回已做检查与待决项。换会话后复核授权和旧结果的适用性。
 -->
 
 ---
@@ -405,16 +390,12 @@ title: "按规格实施与复验"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/tdd-red-green-refactor.png" alt="红色表示失败的测试，绿色表示通过，重构后再次验证。" /><figcaption><a href="https://intersect-training.org/testing/01-introduction-to-tdd.html" target="_blank" rel="noopener">INTERSECT Training · 测试驱动开发原图</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p>偏差能用自动断言复现时，先在基线上确认失败，再做获准的最小修复。重构后复跑。</p>
-<p>同时检查差异和回归，交回版本、环境、实测与未验证项。</p></aside>
+<aside><p>把失败断言对应到规格条款。先确认原版本违反了哪条约定，再核对修复后同一断言能否通过。</p>
+<p>重构后复跑，检查差异和回归。交回版本、环境、实测与未验证项。</p></aside>
 </div>
 
 <!--
-无法自动观察时，约定独立复验的观察位置、复核人和证据。
-
-核对基线并确认旧版偏差，在授权范围内实施满足规格的改动，审查实际差异。用同一入口复跑目标检查和回归。交回差异、受检版本、环境、复跑入口、实测与未验证项。
-
-完成修改后先对照批准范围审查差异，剔除无关变化，再用基线相同的入口重跑。目标断言由失败转为通过说明指定偏差得到修正，回归检查约束对其他行为的影响。环境不足的部分连同缺失条件交接。
+沿用第二课的红、绿、重构。这里要让断言回指规格条款，保证修复前后从同一入口观察目标行为。无法自动观察时，约定复核人、观察位置和证据。交接时标出受环境限制而未验证的条款。
 -->
 
 ---
@@ -425,13 +406,13 @@ title: "Test · 检查与验收"
 
 ::header::
 
-<p class="course-topic">第 04 节</p>
+<p class="course-topic">第 04 节　/　Test</p>
 
-# Test · 检查与验收
+# 检查与验收
 
 <p class="course-lead">将已实现的变更绑定到明确的受检候选。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/3-18.svg" alt="Test 阶段交出验收证据。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-test-links.png" alt="左侧选中一次失败测试，右侧工作项列出关联的一条缺陷和两条需求。" /><figcaption><span>从左侧失败测试追到右侧的缺陷和需求。</span><a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/test/requirements-traceability?view=azure-devops#bug-traceability" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure Pipelines</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
 
 <!--
 从每条条件的观察点开始，检查组合证据并诊断偏差。
@@ -459,14 +440,12 @@ title: "验收条件与最早检查点"
 </div>
 
 <!--
-验收条件的稳定标识和候选版本随证据保留。本地断言、真实交互与环境实测回答不同问题。登记剩余风险与接受人，必需检查仍须满足。
-
-越早反馈越容易修正，前提是环境能够观察到承诺的效果。低层断言不能替代目标环境才能取得的证据。
+选择能观察承诺效果的最早检查点。依赖真实连接或目标环境的行为，仍须在相应边界取证。保留条件标识、受检版本和剩余风险的接受人。风险登记不能替代必需检查。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "同一候选的组合验收"
 ---
 
@@ -479,41 +458,38 @@ title: "同一候选的组合验收"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/spec/two-verdicts.svg" alt="按候选与配置是否变化分别判断复验范围，两者都变就分别复验。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">AI4SE 教案图 · 交付阶段参见 Anthropic 手册</a></figcaption></figure>
-<aside><p>按行看产品候选，按列看 Agent 配置。两者都变时，分别复验产品行为和配置效果。</p>
-<p>必需检查失败或缺失时暂停放行，环境恢复后复跑。</p></aside>
+<figure><ProjectionImage src="/figures/spec/gitlab-separate-pipelines.png" alt="A 和 B 分别与目标分支组合时都通过检查，两项一起合入后，目标分支却出现故障。" /><figcaption><a href="https://docs.gitlab.com/ci/pipelines/merge_trains/" target="_blank" rel="noopener">原图截图 · GitLab · 分别检查</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<aside><p><b>沿两条路径向下读</b>A、B 分开检查都通过，合入后却发生故障。要按规格复验组合后的行为。</p><p><b>课程补充 · 分开验收</b>产品和 Agent 配置都变时，另用代表任务复验配置。必需检查未通过，暂停放行。</p></aside>
 </div>
 
 <!--
-按产品规格核验同一候选的组合行为与正常回归。必需检查失败或未验证时停止放行，环境恢复后复跑。Agent 配置变化时按代表任务独立评估机制效果。产品和配置同时变化时分别复验。
+执行或回传不明先补证，环境受阻先解除，确认行为偏差后再返修。补证仍指向原候选。环境恢复后重核基线，返修后在新候选重跑必需检查和相关回归。判据冲突交规则责任人。
 
-产品验收给出候选结论，配置复验给出适用范围内的比较结论。每份检查报告要能解释自己回答的是哪个问题。
+资料　[Anthropic · 产品检查与配置评测](https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s4)
 -->
 
 ---
 layout: explain
-class: lesson-page
-title: "用软件运行轨迹定位偏差"
+class: lesson-page folio
+title: "用运行轨迹定位软件偏差"
 ---
 
 ::header::
 
 <p class="course-topic">第 03 课　/　Test · 检查与验收</p>
 
-# 用软件运行轨迹定位偏差
+# 用运行轨迹<br>定位软件偏差
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/spec/assertion-trace.svg" alt="沿运行顺序定位请求与响应，再从失败断言反向查找首处偏差。" /><figcaption><a href="https://playwright.dev/docs/trace-viewer-intro#viewing-the-trace" target="_blank" rel="noopener">AI4SE 教案图 · 参见 Playwright Trace Viewer</a></figcaption></figure>
-<aside><p>从失败断言回查触发动作、请求和目标响应，找出最早可见的偏差。</p>
-<p>软件轨迹解释运行行为。要解释修改决策，还需查看 Agent 轨迹。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/spec/playwright-failed-test.png" alt="左侧选中出错的点击操作，中央显示当时页面，底部列出定位器错误及匹配的元素。" /><figcaption>原图 · <a href="https://playwright.dev/docs/trace-viewer-intro#viewing-the-trace" target="_blank" rel="noopener">Playwright · Trace Viewer</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>先看左侧失败动作</b>对照中间的页面快照与下方的错误记录，找出最早可见的偏差。</p>
+<p><b>按需追查请求</b>若动作已发出请求，核对网络记录和目标响应。修改决策另查 Agent 轨迹。</p></aside>
 </div>
 
 <!--
-把失败断言与动作、请求、实际响应及业务操作标识关联起来。从首次观察到的偏差回查输入、环境与版本，登记仍缺的证据。
-
-软件运行轨迹解释候选行为。要判断 Agent 为何选择某项修改，还须读取相应决策轨迹。
+先核对触发动作是否执行。图中定位器匹配到多个元素，无法唯一确定点击目标。若失败发生在下游，按操作标识查请求和响应，核实当时的输入、环境与版本。中间记录缺失时标明证据边界。
 -->
 
 ---
@@ -524,13 +500,13 @@ title: "Deploy · 部署与发布"
 
 ::header::
 
-<p class="course-topic">第 05 节</p>
+<p class="course-topic">第 05 节　/　Deploy</p>
 
-# Deploy · 部署与发布
+# 部署与发布
 
 <p class="course-lead">交付对象从受检提交延伸到实际制品、目标环境和开放批次。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/3-22.svg" alt="Deploy 阶段交出发布记录。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-deploy-targets.png" alt="同一工作项的部署记录从测试、预发布向三个生产目标分支，每个目标分别显示状态和时间。" /><figcaption><span>从预发布沿三条分支，分别核对生产目标。</span><a href="https://learn.microsoft.com/en-us/azure/devops/cross-service/end-to-end-traceability?view=azure-devops#deploy-changes-into-production" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure DevOps</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
 
 <!--
 先确认合入组合，再核对部署授权，按事前条件决定开放范围。
@@ -550,16 +526,15 @@ title: "候选组合变化后的证据"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/spec/candidate-refresh.svg" alt="同一变更提交分别与原基线、新基线组合，检查证据关联各自的候选。" /><figcaption><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" target="_blank" rel="noopener">AI4SE 教案图 · 参见 GitHub 合入队列</a></figcaption></figure>
-<aside><p>同一变更遇到新的目标分支基线，就形成新的组合候选。</p>
-<p>复核受影响的依赖与接口，在新组合上重跑必需检查。沿用结果要说明适用范围。</p></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/spec/gitlab-combined-pipelines.png" alt="三条流水线在目标分支上分别检查 A、A 加 B、A 加 B 加 C，各自的候选组合不同。" /><figcaption><a href="https://docs.gitlab.com/ci/pipelines/merge_trains/#merge-train-workflow" target="_blank" rel="noopener">原图截图 · GitLab · Merge train</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<aside><p><b>对照三条流水线</b>同一目标分支上分别检查 A、A＋B、A＋B＋C。每份结果绑定各自的组合。</p><p><b>课程补充 · 组合变化</b>基线或前序变更改变时，核对接口与依赖，在新候选上重跑必需检查。</p></aside>
 </div>
 
 <!--
-目标分支或提交变化会产生新的组合候选，登记它引用的规格与制品。检查哪些接口、行为和依赖受到影响，在新版提交重跑必需检查，再更新放行依据。
+三条流水线可以并行。若队列移除前序变更，后续组合需要重建。登记受检候选、规格与制品。旧记录留作历史，沿用未受影响的结果须说明依赖关系和有效范围。
 
-旧检查保留历史价值。沿用未受影响的结果时，应说明依赖关系与有效范围。
+资料　[GitHub · 合入队列](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)
 -->
 
 ---
@@ -583,11 +558,7 @@ title: "审批、环境保护与目标授权"
 </div>
 
 <!--
-读图时从右侧 GitHub 工作流看向左侧云服务，再沿下方返回方向看访问令牌。环境保护的规则见 GitHub Actions 的 Deployments and environments 文档。
-
-审批记录关联实际制品、目标环境、决定人和有效条件。在 GitHub Actions 中，所有适用环境保护条件满足后，作业才可继续并按条件访问环境密钥。目标系统另验部署身份与权限。
-
-环境准入与资源授权分属不同边界。批准针对的制品或目标改变时，应重新核对决定是否有效。
+环境准入与资源授权分别核验。GitHub Actions 作业满足全部适用保护条件后才可继续。图中右侧工作流向左侧云服务提交身份令牌，云端另验身份和角色。审批记录关联制品、目标环境、决定人与有效条件，制品或目标改变须重核。
 -->
 
 ---
@@ -605,19 +576,17 @@ title: "部署、冒烟与分批开放"
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/references/hodgson-feature-toggles.png" alt="代码中的多个开关点向同一路由器查询。路由器根据请求上下文和环境配置决定开放范围。" annotation="toggle" /><figcaption><a href="https://martinfowler.com/articles/feature-toggles.html" target="_blank" rel="noopener">原图 · Pete Hodgson · Feature Toggles</a> · 上下文副注中文概括 · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><p><b>先验证部署</b>核对制品摘要并完成冒烟检查。图中两个开关点向同一路由器查询开放状态。</p><p><b>再分批开放</b>路由器结合请求上下文和配置做决定。事前约定对照组、观察窗口、放量与停止条件及授权人。</p></aside>
+<figure><ProjectionImage src="/figures/references/hodgson-feature-toggles.png" alt="上方两个开关点查询中央路由器。下方是路由判断所需的请求上下文和环境配置。" /><figcaption>原图 · <a href="https://martinfowler.com/articles/feature-toggles.html" target="_blank" rel="noopener">Pete Hodgson · Feature Toggles</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<aside><p><b>开放前核对部署</b>先查实际制品摘要。冒烟检查只确认基本可用性，失败时停止开放并调查。</p><p><b>沿图看开放范围</b>两个开关点查询同一路由器。它结合下方的请求上下文与配置，按授权分批开放。</p></aside>
 </div>
 
 <!--
-开放前约定批次、对照、指标口径、窗口、最低信息量、放量线、停止线与授权人。关联制品并部署，核对实际版本与冒烟结果，再按批准范围开放。
-
-停止继续暴露、恢复运行版本和处置已生效数据涉及不同操作，需要各自的权限与恢复记录。
+从受检提交查到构建记录和制品摘要，与目标环境实际运行的制品摘要比对。一致且冒烟通过后，才按批准范围开放首批。事前约定批次、对照、指标口径、窗口、最低信息量、放量线、停止线和授权人。停止新增暴露、回退制品和处置已生效数据分别授权并留证。
 -->
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "灰度与对照决定放量范围"
 ---
 
@@ -625,20 +594,18 @@ title: "灰度与对照决定放量范围"
 
 <p class="course-topic">第 03 课　/　Deploy · 部署与发布</p>
 
-# 灰度与对照决定放量范围
+# 灰度与对照<br>决定放量范围
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/spec/traffic-weights.svg" alt="灰度组占全部观测事件的比例为 p，对照组权重为 1 − p。总体错误率按这两个权重计算。" /><figcaption><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">AI4SE 教案图 · 依据 Google SRE 灰度发布</a></figcaption></figure>
-<aside><p>灰度流量占比越小，异常越容易被总量掩盖。按同一窗口和口径分别报告两组分母与错误率。</p>
-<p>达到事前信息量后，按准则放量、观察或暂停。保留决定与恢复记录。</p></aside>
+<figure><ProjectionImage src="/figures/spec/google-sre-canary-by-version.webp" alt="同一时间轴上，紫线为候选版本，绿线为线上版本。纵轴按对数刻度显示 HTTP 500 错误占比。" /><figcaption>原图 · <a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE Workbook · 图 16-4</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
+<aside><p><b>按版本比较</b>紫线是候选版，绿线是线上版。小流量异常容易被总体错误率掩盖。</p>
+<p><b>先查停止条件</b>触发就按授权暂停。两组可比、信息量足够且达标，才可扩大范围。</p></aside>
 </div>
 
 <!--
-图中宽度仅表示权重。分组互斥，覆盖同一窗口全部观测事件。报出各组样本量，决定记录注明责任人。
-
-信息量不足时维持观察，不能把暂时未见异常当作达标。分组还需核对两侧流量构成是否可比。
+纵轴是对数刻度。按同一窗口和口径分别核对流量构成、分母和错误率。分母为零时错误率不可估计。停止条件各自独立判断，无需等待放量所需的信息量。证据不足不放量，仍满足观察条件才继续观察。登记窗口、分母、决定、批准人和恢复记录。
 -->
 
 ---
@@ -649,16 +616,16 @@ title: "Maintain · 线上调查与迭代"
 
 ::header::
 
-<p class="course-topic">第 06 节</p>
+<p class="course-topic">第 06 节　/　Maintain</p>
 
-# Maintain · 线上调查与迭代
+# 线上调查与迭代
 
 <p class="course-lead">将实际运行结果送回受理、设计、实施或工程维护。</p>
 
-<img class="chapter-sketch" src="/figures/chapters/3-27.svg" alt="Maintain 阶段交出调查结论。">
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/google-sre-support-tickets.webp" alt="横轴是每日支持工单数，纵轴是当天消耗的错误预算百分比。五张工单当天消耗 10%，四十张工单当天消耗 0%。两个离群点提示需要调查。" /><figcaption><span>看两个离群点，工单数量与预算消耗未必同步。</span><a href="https://sre.google/workbook/implementing-slos/#graph-showing-the-number-of-support-tickets-per-day" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 2-5</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
 
 <!--
-先界定影响和可查证据，再确定调查如何启动、退出以及结论由谁接手。
+先界定影响和可查证据，再确定调查如何启动、退出以及结论由谁接手。工单数量和预算消耗是同日观测。离群点提示复核指标覆盖范围，不能直接推出因果关系。
 -->
 
 ---
@@ -676,7 +643,7 @@ title: "从影响范围到故障假设"
 ::default::
 
 <div class="atlas tall">
-<figure><ProjectionImage src="/figures/google-sre-troubleshooting.webp" alt="从观察提出假设并检验故障解释" /><figcaption><a href="https://sre.google/sre-book/effective-troubleshooting/" target="_blank" rel="noopener">原图 · Google SRE · 图 12-1</a></figcaption></figure>
+<figure><ProjectionImage src="/figures/google-sre-troubleshooting.webp" alt="从观察提出假设并检验故障解释" /><figcaption><a href="https://sre.google/sre-book/effective-troubleshooting/" target="_blank" rel="noopener">原图 · Google SRE · 图 12-1</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
 <aside><p>确定受影响版本、时间与范围，保存运行证据并核对近期变更。影响扩大时先按授权控制影响。</p><p>提出可反驳的假设，写出预期与相反观察，用实际记录或受控复验缩小范围。</p></aside>
 </div>
 
@@ -699,41 +666,37 @@ title: "关联同一次操作的证据"
 ::default::
 
 <div class="atlas wide">
-<figure><ProjectionImage src="/figures/trace-waterfall-structure.svg" alt="同一条追踪内，父子层级纵向排列，横向区间分别表示每个操作的起止时刻。" /><figcaption><a href="https://opentelemetry.io/docs/concepts/observability-primer/" target="_blank" rel="noopener">AI4SE 教案图 · 据 OpenTelemetry 瀑布图重绘</a> · <a href="./figures/OPENTELEMETRY-CC-BY-4.0.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p>同一 Trace 内，Span 的起止决定横向区间，父子关系定位调用层次。Trace ID 用于找到这条链。</p>
-<p>跨 Trace 的同一操作需要业务标识。版本与窗口缩小调查范围，缺少共同标识时保留不确定性。</p></aside>
+<figure><ProjectionImage src="/figures/spec/google-trace-explorer.png" alt="左侧显示追踪标识与调用层级，右侧蓝条对应各次调用的起止时间，下方列出所选调用的属性。" /><figcaption>原图 · <a href="https://docs.cloud.google.com/trace/docs/finding-traces#explore" target="_blank" rel="noopener">Google Cloud · Trace Explorer</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>同一条追踪</b>用 Trace ID 找到整条链。看左侧调用层级和蓝条起止，再查下方的 Span 属性。</p>
+<p><b>跨追踪关联</b>用业务标识关联同一次操作。版本和时间窗口只能缩小范围。</p></aside>
 </div>
 
 <!--
-Trace ID 关联一条调用链，业务操作标识可连接分散在多条链上的同一操作。用版本与时间窗口界定候选记录。共同标识缺失时，注明关联结论的不确定性。
-
-相近时间的记录可能来自不同操作。确认关联后再对照动作、响应与最终状态。
+图中嵌套的横条表示一次追踪中的调用。排查跨请求的操作时，先按业务标识找到相关追踪，再分别核对动作、响应和最终状态。时间接近的两条记录可能属于不同操作。
 -->
 
 ---
 layout: explain
-class: lesson-page
-title: "自动调查的启动与退出条件"
+class: lesson-page folio process
+title: "自动调查的启动与退出"
 ---
 
 ::header::
 
 <p class="course-topic">第 03 课　/　Maintain · 线上调查与迭代</p>
 
-# 自动调查的启动与退出条件
+# 自动调查的<br>启动与退出
 
 ::default::
 
 <div class="atlas">
-<figure><ProjectionImage src="/figures/spec/retest-window.svg" alt="从越过阈值起连续满足规定时长，才达到自动调查的条件。" /><figcaption><a href="https://docs.cloud.google.com/monitoring/alerts/concepts-indepth#retest-windows" target="_blank" rel="noopener">AI4SE 依据 Google Cloud 复测窗口重绘 · 省略具体数值</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p>图中水平虚线是阈值。条件持续满足约定时长后，可按授权启动只读调查。</p>
-<p>证据充分、权限受限或预算耗尽时退出。改变生产状态需另获授权。</p></aside>
+<figure><ProjectionImage src="/figures/spec/google-retest-window.svg" alt="从上到下，左侧的对齐窗口逐步移动。右侧汇总值连续超过阈值，到第三分钟条件成立。" /><figcaption>原图 · <a href="https://docs.cloud.google.com/monitoring/alerts/concepts-indepth#duration-window" target="_blank" rel="noopener">Google Cloud · 复测窗口</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<aside><p><b>从上到下看右栏</b>对齐后的值持续超过阈值，满规定时长才触发告警。</p>
+<p><b>调查另有授权</b>按授权启动只读调查。证据充分、权限受限或预算耗尽时退出，改变生产状态须另获授权。</p></aside>
 </div>
 
 <!--
-监控信号满足触发条件后，可在获准范围自动进行只读调查。达到证据要求、遇到权限边界或耗尽预算时退出，登记结果并交给处置授权人。
-
-启动调查的许可只覆盖已约定的读取范围。改变生产状态需要独立核对动作授权。
+达到调查条件后，记录触发窗口和获准读取的范围。退出时分别交代已确认的事实、尚未查明的部分和停止原因，方便处置授权人判断是否需要继续取证。
 -->
 
 ---
@@ -750,16 +713,13 @@ title: "调查结论的分流"
 
 ::default::
 
-<div class="atlas">
-<figure><ProjectionImage src="/figures/spec/triage.svg" alt="目标、规格、实现、环境和检查偏差各有对应的复核环节，可同时修复与补查。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">AI4SE 教案图 · 交付阶段参见 Anthropic 手册</a></figcaption></figure>
-<aside><p>先核对目标、规格与实现。再追查环境是否偏离、检查是否漏检。</p>
-<p>修复与补检查可以同时启动，分别登记决定人和复验对象。</p></aside>
+<div class="atlas wide">
+<figure><ProjectionImage src="/figures/spec/anthropic-incident-review.png" alt="故障频道先报告错误率升高，随后提出原因假设并请求回滚。获得同意后报告已回滚，指标恢复并写入复盘。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s6:~:text=Claude%20on%20call%20with%20Claude%20Tag" target="_blank" rel="noopener">原图 · Anthropic · Claude Tag</a></figcaption></figure>
+<aside><p><b>沿消息读处理过程</b>先提出原因假设，再请示回滚。获准后执行，复查错误率并记录复盘。</p><p><b>课程补充 · 分流</b>行为符合规格但目标未达，回查意图。规格有误则退回设计，由规格责任人确认。</p></aside>
 </div>
 
 <!--
-实现符合规格但目标未达时回到意图和成功口径。规格有误回设计，实现偏差进入修订。环境问题校正配置，漏检进入 Harness 维护。分别记录决定人、修复对象与复验条件。
-
-同一发现可以产生修复与补检查两项工作，各自需要明确的交付责任和关闭依据。
+规格责任人更新规则与版本，复查受影响的方案、实现、检查和放行决定。实现偏差按规格修复，环境偏差校正配置，漏检交给 Harness 维护者。可并行修复与补查，分别登记决定人、复验对象与关闭依据。
 -->
 
 ---
@@ -815,7 +775,7 @@ title: "衡量规格交接质量"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "规格变化后复核哪些证据"
 ---
 
@@ -823,18 +783,17 @@ title: "规格变化后复核哪些证据"
 
 <p class="course-topic">第 03 课　/　Maintain · 线上调查与迭代</p>
 
-# 规格变化后复核哪些证据
+# 规格变化后<br>复核哪些证据
 
 ::default::
 
-<div class="atlas wide">
-<figure><ProjectionImage src="/figures/spec/change-impact.svg" alt="沿条款、方案、组合候选与检查、验收和发布依据的依赖关系查找受影响范围。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">AI4SE 教案图 · 交付阶段参见 Anthropic 手册</a></figcaption></figure>
-<aside><p>沿蓝色依赖线复核受影响的方案、候选、检查和决定。规格责任人重新确认行为边界。</p>
-<p>发布授权者复核制品、环境和开放条件。工作项保留旧版依据与新决定。</p></aside>
+<div class="atlas">
+<figure><ProjectionImage src="/figures/spec/azure-work-item-links.png" alt="工作项从左侧关联分支、提交和拉取请求，右侧显示构建关联，底部标明发布阶段的关联。" /><figcaption><a href="https://learn.microsoft.com/en-us/azure/devops/cross-service/end-to-end-traceability?view=azure-devops#traceability-and-linking" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure DevOps</a></figcaption></figure>
+<aside><p><b>从左侧工作项出发</b>沿中间三行找分支、提交和拉取请求。向右查构建记录，沿底线查发布阶段。</p><p><b>课程补充 · 条款变化</b>规格责任人确认新边界，追查受影响的计划、候选和检查。授权人复核放行依据。</p></aside>
 </div>
 
 <!--
-从变更的规格条款追到设计、计划、候选检查和发布决定，界定失效或可沿用的部分。行为由规格责任人重新确认，相关候选重新受检，放行由授权者复核。
+工作项记录变更条款、旧版依据与新决定。逐项判断哪些证据适用，哪些需重验。复验组合候选后，发布授权人核对制品、环境和开放条件。下一课讨论工作项如何跨执行尝试保存这些关联。
 
-会话结束后，这些关联仍要保留。下一课讲工作项、执行尝试和决定记录如何支撑持续推进。
+资料　[Anthropic · 跨阶段产物](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
 -->

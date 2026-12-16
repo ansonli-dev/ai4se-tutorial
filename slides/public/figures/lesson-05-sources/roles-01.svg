@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 396" width="612" height="396" role="img" aria-labelledby="roles-01-title roles-01-desc">
+  <title id="roles-01-title">从人的入口到任务编排</title>
+  <desc id="roles-01-desc">交互入口连接人，执行环境承载工具，编排方跟踪进度并决定下一步。</desc>
+  <rect width="612" height="396" fill="#fff"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M24 134h564" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M24 266h564" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M48 332H68V308H92M68 332V356H92" fill="none" stroke="#7e22ce" stroke-width="4"/>
+    <rect x="32" y="40" width="72" height="56" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <path d="M46 56l12 12-12 12M70 80h18" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+    <rect x="32" y="168" width="72" height="28" rx="5" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+    <circle cx="48" cy="182" r="3" fill="#0e7490" stroke="#0e7490" stroke-width="3"/>
+    <path d="M72 182h18" fill="none" stroke="#0e7490" stroke-width="3"/>
+    <rect x="32" y="208" width="72" height="28" rx="5" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+    <circle cx="48" cy="222" r="3" fill="#0e7490" stroke="#0e7490" stroke-width="3"/>
+    <path d="M72 222h18" fill="none" stroke="#0e7490" stroke-width="3"/>
+    <circle cx="40" cy="332" r="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="3"/>
+    <circle cx="96" cy="308" r="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="3"/>
+    <circle cx="96" cy="356" r="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="3"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="140" y="78" font-size="31" font-weight="600" fill="#1d4ed8" text-anchor="start">交互入口</text>
+    <text x="332" y="77" font-size="27" font-weight="500" fill="#111827" text-anchor="start">人在哪里看结果</text>
+    <text x="140" y="210" font-size="31" font-weight="600" fill="#0e7490" text-anchor="start">执行环境</text>
+    <text x="332" y="209" font-size="27" font-weight="500" fill="#111827" text-anchor="start">工具在哪里运行</text>
+    <text x="140" y="342" font-size="31" font-weight="600" fill="#7e22ce" text-anchor="start">任务编排</text>
+    <text x="332" y="341" font-size="27" font-weight="500" fill="#111827" text-anchor="start">谁决定下一步</text>
+  </g>
+</svg>

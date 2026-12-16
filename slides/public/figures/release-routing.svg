@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 544" width="840" height="544" role="img" aria-labelledby="release-routing-title release-routing-desc">
+  <title id="release-routing-title">按条件决定功能开放范围</title>
+  <desc id="release-routing-desc">多个开关点查询同一路由器，路由器读取当前请求的上下文和已批准的开放配置，返回对应的开关决定。</desc>
+  <rect width="840" height="544" fill="#fff"/>
+  <defs>
+    <marker id="release-routing-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="release-routing-arrow-1d4ed8" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#1d4ed8"/></marker>
+    <marker id="release-routing-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M148 124V196" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#release-routing-arrow-475569)"/>
+    <path d="M204 200V128" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#release-routing-arrow-1d4ed8)"/>
+    <path d="M176 416V340" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#release-routing-arrow-7e22ce)"/>
+    <path d="M636 124V196" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#release-routing-arrow-475569)"/>
+    <path d="M692 200V128" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#release-routing-arrow-1d4ed8)"/>
+    <path d="M664 416V340" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#release-routing-arrow-7e22ce)"/>
+    <rect x="20" y="16" width="312" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="20" y="416" width="312" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="508" y="16" width="312" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="508" y="416" width="312" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="120" y="200" width="600" height="136" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="176" y="80" font-size="28" font-weight="600" fill="#111827">开关点</text>
+    <text x="176" y="480" font-size="28" font-weight="600" fill="#111827">请求上下文</text>
+    <text x="664" y="80" font-size="28" font-weight="600" fill="#111827">开关点</text>
+    <text x="664" y="480" font-size="28" font-weight="600" fill="#111827">获准的开放配置</text>
+    <text x="420" y="260" font-size="28" font-weight="600" fill="#1d4ed8">开关路由器</text>
+    <text x="420" y="300" font-size="24" font-weight="500" fill="#475569">按当前请求判断功能是否开放</text>
+    <text x="420" y="170" font-size="24" font-weight="500" fill="#1d4ed8">查询并取得决定</text>
+    <text x="420" y="384" font-size="24" font-weight="500" fill="#7e22ce">判定依据</text>
+  </g>
+</svg>

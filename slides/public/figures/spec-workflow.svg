@@ -23,7 +23,7 @@
 <text x="1099" y="243.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">交付</text>
 <path d="M898 154H1050" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
 <path d="M849 105V54Q849 32 827 32H621Q599 32 599 54V105" stroke="#dc2626" fill="none" stroke-width="3.6" stroke-dasharray="9 7" marker-end="url(#tipdc2626)"/>
-<text x="724" y="75" font-size="23" font-weight="550" text-anchor="middle" fill="#dc2626">未通过，返工</text>
+<text x="724" y="75" font-size="23" font-weight="550" text-anchor="middle" fill="#dc2626">确认行为偏差后返工</text>
 <rect x="59.0" y="298.0" width="80" height="80" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
 <g transform="translate(67.8 306.8) scale(0.24375)" color="#9333ea"><g fill="currentColor"><path d="m200 88l-72 72H96v-32l72-72Z" opacity=".2"/><path d="m229.66 58.34l-32-32a8 8 0 0 0-11.32 0l-96 96A8 8 0 0 0 88 128v32a8 8 0 0 0 8 8h32a8 8 0 0 0 5.66-2.34l96-96a8 8 0 0 0 0-11.32M124.69 152H104v-20.69l64-64L188.69 88ZM200 76.69L179.31 56L192 43.31L212.69 64ZM224 128v80a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16V48a16 16 0 0 1 16-16h80a8 8 0 0 1 0 16H48v160h160v-80a8 8 0 0 1 16 0"/></g></g>
 <path d="M59 338H25Q11 338 11 324V168Q11 154 25 154H50" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>

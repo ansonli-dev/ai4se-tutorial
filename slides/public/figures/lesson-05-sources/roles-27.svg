@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 596" width="824" height="596" role="img" aria-labelledby="roles-27-title roles-27-desc">
+  <title id="roles-27-title">交接时按版本关联证据</title>
+  <desc id="roles-27-desc">同一工单关联多次运行，运行产出候选提交。每份检查报告和审查决定都指向相应版本，拉取请求保留工单关联。</desc>
+  <rect width="824" height="596" fill="#fff"/>
+  <defs>
+    <marker id="roles-27-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="roles-27-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M204 128V184" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-27-arrow-475569)"/>
+    <path d="M204 272V328" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-27-arrow-475569)"/>
+    <path d="M620 128V184" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#roles-27-arrow-475569)"/>
+    <path d="M620 272V328" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#roles-27-arrow-7e22ce)"/>
+    <rect x="16" y="12" width="792" height="116" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="16" y="188" width="376" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="16" y="332" width="376" height="180" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M60 410h288" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="432" y="188" width="376" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="432" y="332" width="376" height="180" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+    <path d="M476 410h288" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="412" y="62" font-size="32" font-weight="600" fill="#1d4ed8">工单</text>
+    <text x="412" y="102" font-size="24" font-weight="500" fill="#475569">目标、负责人、完成条件与当前进度</text>
+    <text x="204" y="240" font-size="28" font-weight="600" fill="#111827">先前运行</text>
+    <text x="204" y="388" font-size="30" font-weight="600" fill="#111827">历史提交</text>
+    <text x="204" y="452" font-size="25" font-weight="500" fill="#475569">对应的检查结果</text>
+    <text x="204" y="490" font-size="24" font-weight="500" fill="#475569">针对该版本的审查决定</text>
+    <text x="620" y="240" font-size="28" font-weight="600" fill="#111827">后续运行</text>
+    <text x="620" y="388" font-size="30" font-weight="600" fill="#7e22ce">当前候选提交</text>
+    <text x="620" y="452" font-size="25" font-weight="500" fill="#475569">对应的检查结果</text>
+    <text x="620" y="490" font-size="24" font-weight="500" fill="#475569">针对该版本的审查决定</text>
+    <text x="412" y="572" font-size="26" font-weight="500" fill="#111827">拉取请求关联工单，受检提交标识关联证据。</text>
+  </g>
+</svg>

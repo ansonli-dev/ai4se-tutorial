@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 876 588" width="876" height="588" role="img" aria-labelledby="harness-layers-title harness-layers-desc">
+  <title id="harness-layers-title">模型、编码工具与项目 Harness</title>
+  <desc id="harness-layers-desc">模型提出请求，编码工具按授权调度执行，项目维护者将项目规则、隔离环境与检查反馈接入执行流程。</desc>
+  <rect width="876" height="588" fill="#fff"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <rect x="12" y="12" width="852" height="564" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="64" y="164" width="748" height="300" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="120" y="316" width="636" height="96" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="48" y="72" font-size="32" font-weight="600" fill="#1d4ed8" text-anchor="start">项目 Harness</text>
+    <text x="48" y="118" font-size="26" font-weight="500" fill="#111827" text-anchor="start">项目维护者接入现行规则、环境与检查</text>
+    <text x="104" y="222" font-size="30" font-weight="600" fill="#111827" text-anchor="start">编码工具的运行层</text>
+    <text x="104" y="266" font-size="26" font-weight="500" fill="#475569" text-anchor="start">组装输入，核验授权并调度工具</text>
+    <text x="438" y="374" font-size="28" font-weight="600" fill="#7e22ce">模型根据本轮输入提出请求</text>
+    <text x="438" y="532" font-size="27" font-weight="600" fill="#1d4ed8">项目检查结果按受检版本回传</text>
+  </g>
+</svg>

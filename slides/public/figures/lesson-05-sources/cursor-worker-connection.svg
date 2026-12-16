@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 540" width="832" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">Cursor 自托管机器的连接与调用时序</title>
+  <desc id="desc">内网工作进程主动向云端发起 HTTPS 长连接。云端沿已有连接下发工具调用，工作进程在内网执行，再向云端返回结果，供下一轮推理使用。</desc>
+  <defs>
+    <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="18" refY="8" orient="auto"><path d="M0 0 18 8 0 16Z" fill="#2563eb"/></marker>
+    <marker id="purple" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="18" refY="8" orient="auto"><path d="M0 0 18 8 0 16Z" fill="#7e22ce"/></marker>
+  </defs>
+  <rect width="832" height="540" fill="white"/>
+  <g font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="middle">
+    <path d="M144 128V220M144 268V452M688 128V336M688 384V452" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 7"/>
+    <rect x="8" y="8" width="272" height="120" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+    <rect x="552" y="8" width="272" height="120" rx="12" fill="#faf5ff" stroke="#e9d5ff" stroke-width="2"/>
+    <g font-size="30" fill="#111827">
+      <text x="144" y="56">Cursor 云端</text>
+      <text x="688" y="56">团队内网</text>
+    </g>
+    <g font-size="25">
+      <text x="144" y="100" fill="#1d4ed8">Agent 循环</text>
+      <text x="688" y="100" fill="#7e22ce">工作进程</text>
+    </g>
+    <g font-size="27">
+      <text x="416" y="190" fill="#7e22ce">主动建立 HTTPS 长连接</text>
+      <path d="M688 208H144" fill="none" stroke="#7e22ce" stroke-width="4" marker-end="url(#purple)"/>
+      <text x="416" y="302" fill="#1d4ed8">沿已有连接下发工具调用</text>
+      <path d="M144 320H688" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#blue)"/>
+      <text x="416" y="414" fill="#7e22ce">回传工具结果</text>
+      <path d="M688 432H144" fill="none" stroke="#7e22ce" stroke-width="4" marker-end="url(#purple)"/>
+    </g>
+    <g font-size="23" fill="#475569" font-weight="500">
+      <text x="144" y="252">推理与规划</text>
+      <text x="688" y="368">执行工具</text>
+      <text x="144" y="492">进入下一轮推理</text>
+    </g>
+  </g>
+</svg>

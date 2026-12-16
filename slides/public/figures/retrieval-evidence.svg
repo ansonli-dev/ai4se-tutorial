@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1272 360" width="1272" height="360" role="img" aria-labelledby="retrieval-evidence-title retrieval-evidence-desc">
+  <title id="retrieval-evidence-title">检索增强生成的两条数据路径</title>
+  <desc id="retrieval-evidence-desc">文档经解析、转换和索引进入向量库，检索器按查询取回片段，应用排序并选入本轮输入，再核对回答。</desc>
+  <rect width="1272" height="360" fill="#fff"/>
+  <defs>
+    <marker id="retrieval-evidence-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="retrieval-evidence-arrow-1d4ed8" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#1d4ed8"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M384 76h60" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-evidence-arrow-475569)"/>
+    <path d="M672 76h60" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-evidence-arrow-475569)"/>
+    <path d="M960 76h60" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-evidence-arrow-475569)"/>
+    <path d="M384 284h60" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-evidence-arrow-475569)"/>
+    <path d="M672 284h60" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-evidence-arrow-475569)"/>
+    <path d="M960 284h60" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-evidence-arrow-475569)"/>
+    <path d="M1136 132V172Q1136 180 1128 180H568Q560 180 560 188V224" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#retrieval-evidence-arrow-1d4ed8)"/>
+    <rect x="160" y="20" width="224" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="448" y="20" width="224" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="736" y="20" width="224" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="1024" y="20" width="224" height="112" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="160" y="228" width="224" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="448" y="228" width="224" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="736" y="228" width="224" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="1024" y="228" width="224" height="112" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="76" y="84" font-size="29" font-weight="600" fill="#1d4ed8">入库</text>
+    <text x="272" y="86" font-size="28" font-weight="600" fill="#111827">文档解析</text>
+    <text x="560" y="86" font-size="28" font-weight="600" fill="#111827">内容转换</text>
+    <text x="848" y="86" font-size="28" font-weight="600" fill="#111827">建立索引</text>
+    <text x="1136" y="86" font-size="28" font-weight="600" fill="#1d4ed8">向量库</text>
+    <text x="76" y="292" font-size="29" font-weight="600" fill="#7e22ce">回答</text>
+    <text x="272" y="294" font-size="28" font-weight="600" fill="#111827">准备查询</text>
+    <text x="560" y="294" font-size="28" font-weight="600" fill="#111827">召回片段</text>
+    <text x="848" y="294" font-size="28" font-weight="600" fill="#111827">排序与选入</text>
+    <text x="1136" y="294" font-size="28" font-weight="600" fill="#7e22ce">模型实收</text>
+    <text x="836" y="166" font-size="23" font-weight="500" fill="#1d4ed8">按查询返回候选片段</text>
+  </g>
+</svg>

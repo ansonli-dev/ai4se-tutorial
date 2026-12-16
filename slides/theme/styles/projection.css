@@ -49,6 +49,21 @@
   object-fit:contain;
   display:block;
 }
+/* Keep reading cues outside the source image, in the same order as its labels. */
+.course-slide a.projection.guided { grid-template-rows:minmax(0,1fr) auto; gap:14px; }
+.course-slide .projection-key {
+  width:100%; display:grid; grid-auto-flow:column; grid-auto-columns:1fr;
+  color:#1d4ed8; font-size:23px; font-weight:600; line-height:1.4; text-align:center;
+}
+.course-slide .projection-key > span + span { border-left:2px solid #dbeafe; }
+.course-slide a.projection.key-right { grid-template:minmax(0,1fr) / minmax(0,1fr) 240px; }
+.course-slide a.key-right img { object-position:right center; }
+.course-slide .key-right .projection-key {
+  height:100%; grid-auto-flow:row; grid-auto-rows:1fr; align-items:center; text-align:left;
+}
+.course-slide .key-right .projection-key > span { padding-left:16px; border-left:4px solid #93c5fd; }
+.course-slide .key-right .projection-key > span:last-child { color:#7e22ce; border-color:#d8b4fe; }
+.projection img[src$="claude-sdk-permissions.svg"] + .projection-key { grid-template-columns:0.68fr repeat(6,1fr); }
 .course-slide .atlas figcaption { font-size:18px; color:#4b5563; line-height:1.36; }
 .course-slide .atlas figcaption a { text-decoration:underline; text-underline-offset:4px; color:inherit; }
 .course-slide .atlas aside { padding-left:25px; border-left:3px solid #d1d5db; }
@@ -66,6 +81,8 @@
 .course-slide .atlas.wide aside p { font-size:26px; line-height:1.44; }
 .course-slide .atlas.wide aside :is(p+p,div+div) { margin:0; }
 .course-slide .atlas.wide aside b { display:inline; margin-right:12px; }
+.course-slide .atlas.wide.paired-charts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 38px; }
+.course-slide .paired-charts aside { grid-column:1/-1; }
 
 /* A compact reading column frees the full slide height for dense originals. */
 .slidev-layout.course-slide.folio {
@@ -114,7 +131,6 @@
   --line:#475569;
 }
 .course-slide.course-section .course-topic { color:#93c5fd; }
-.course-slide.course-section .chapter-sketch { border-radius:18px; }
 .course-slide.course-section .course-header {grid-template-columns:1.25fr 1fr; gap:0 52px;}
 .course-slide.course-section .course-lead {color:#e5e7eb; text-wrap:balance;}
 .course-slide.course-cover .cover-copy {border-color:#2563eb;}
@@ -132,7 +148,7 @@
 .course-slide .course-contents-number {color:var(--accent);font-weight:600;}
 .course-slide .course-page-range {color:#4b5563;}
 .course-slide .delivery-table.three {table-layout:fixed;}
-.course-slide .delivery-table.three th {color:#2563eb;border-color:#2563eb;}
+.course-slide .delivery-table.three thead th {color:#2563eb;border-color:#2563eb;}
 .course-slide .delivery-table.three th:first-child {width:22%;}
 .course-slide .delivery-table.three th:not(:first-child) {width:39%;}
 .course-slide .delivery-table.three tbody tr {height:117px;}
@@ -147,15 +163,8 @@
 .course-slide .delivery-patterns figure+figure b {color:#9333ea;}
 .course-slide .delivery-patterns figure img {object-position:right center;}
 .course-slide .delivery-credit {color:#4b5563;}
-.course-slide .atlas:has(img[src$="delegation-handoff.svg"]) figure {gap:0;}
-.course-slide .atlas:has(.projection svg) figure, .course-slide .atlas:has(.projection svg) figure a.projection {height:100% !important;}
-.course-slide .atlas:has(svg image[href$="anthropic-agent-memory.webp"]) {grid-template-columns:2.4fr 1fr; gap:24px;}
-.course-slide .atlas:has(svg image[href$="anthropic-agent-memory.webp"]) aside p {font-size:25px;}
-.course-slide .atlas:has(svg image[href$="anthropic-agent-memory.webp"]) figure {grid-template-rows:422px auto;}
-.course-slide.course-section .course-header:has(img:is([src$="/5-13.svg"],[src$="/3-27.svg"])) {grid-template-columns:762px 1fr; gap:0 42px;}
 .course-slide .course-contents:has(li:nth-child(4):last-child) a>span:nth-child(2) {font-size:33px;}
 .course-slide .course-contents:has(li:nth-child(4):last-child) .page-map {height:10px;}
-.course-slide .atlas.wide:has(img:is([src$="work-item-lifecycle.svg"],[src$="delivery-evidence-milestones.svg"],[src$="orchestration-modes.svg"],[src$="run-dimensions.svg"],[src$="decision-authorization-gates.svg"],[src$="16-delivery-control.svg"])) figure {height:420px;align-self:center;}
 .course-slide .course-contents:has(li:nth-child(4):last-child) {grid-template-columns:1fr;margin:0 54px;}
 .course-slide .course-contents:has(li:nth-child(4):last-child) a {padding-block:21px;row-gap:12px;}
 
@@ -168,3 +177,65 @@
 .course-slide.folio.vertical .atlas figure {justify-items:center;}
 .course-slide.folio.vertical .atlas figure a.projection img {object-position:center;}
 .course-slide.folio .atlas:has(img[src$="aws-application-pipeline.svg"]) figure a.projection { color-scheme: light; }
+
+/* Lesson 05 · Compare workbenches on a common set of dimensions. */
+/* Match the two halves of the ADE comparison to the lecture's blue and purple cues. */
+.course-slide .concise table { table-layout:fixed; }
+.course-slide .concise thead th { font-size:25px; color:var(--accent); border-color:var(--accent); }
+.course-slide .concise tbody th { font-size:26px; color:var(--ink); vertical-align:middle; border-bottom:1px solid var(--line); }
+.course-slide .concise tbody td { text-wrap:pretty; }
+.course-slide .concise tbody i { display:inline-block; color:var(--accent); font-size:31px; vertical-align:-0.18em; margin-right:14px; }
+.course-slide .concise .three tbody tr:nth-child(2) i { color:#7e22ce; }
+.course-slide .concise .three tbody tr:nth-child(3) i { color:#0e7490; }
+.course-slide .ade-matrix th:first-child { width:21%; }
+.course-slide .ade-matrix :is(td,th) { vertical-align:middle; font-size:24px; padding:9px 10px 9px 0; line-height:1.35; }
+.course-slide .ade-matrix tbody th { font-size:24px; }
+.course-slide .ade-matrix tbody td { border-color:var(--line); }
+.course-slide .ade-matrix tbody tr:nth-child(n+5) i { color:#7e22ce; }
+.course-slide .ade-matrix tbody tr:nth-child(5) > * { border-top:2px solid #c4b5fd; }
+.course-slide .ade .delivery-take, .course-slide .concise .delivery-take { font-size:26px; }
+.course-slide .ade-score { display:grid; gap:24px; }
+.course-slide .ade-score > div {
+  display:grid; grid-template-columns:300px 1fr; align-items:center;
+  padding:26px 32px; border-left:5px solid var(--accent); background:#eff6ff;
+}
+.course-slide .ade-score > div:last-child {
+  background:#faf5ff; border-color:var(--violet);
+}
+.course-slide .ade :is(.ade-score,.ade-formula) { font-size:28px; line-height:1.5; }
+.course-slide .ade b { font-weight:600; color:#1d4ed8; }
+.course-slide .ade-score > div:last-child b { color:#7e22ce; }
+.course-slide .ade-score a { display:inline-flex; align-items:baseline; gap:18px; color:inherit; border:0; }
+.course-slide .ade-score a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:5px; }
+.course-slide .ade-score small { font-size:21px; font-weight:500; }
+.course-slide .ade-formula { display:grid; grid-template-columns:300px 1fr; padding:22px 32px; align-items:center; }
+.course-slide .ade-formula b { color:var(--ink); }
+.course-slide .ade-formula strong { color:var(--ink); font-size:35px; font-weight:600; }
+.course-slide .ade-formula span { grid-column:2; margin-top:10px; font-size:25px; color:#475569; }
+
+/* Two separate GitHub screenshots, each with its own full-size link and attribution. */
+.course-slide .atlas.gate-pair { grid-template-columns:minmax(0,2fr) minmax(0,1fr); grid-template-rows:1fr 1fr; gap:16px 42px; }
+.course-slide .gate-pair aside { grid-area:1/2/3/3; }
+.course-slide .gate-pair figure { grid-column:1; align-self:center; }
+
+.course-slide .duty-index thead th { color:#1d4ed8; border-color:#2563eb; }
+.course-slide .duty-index tbody th { width:21%; border-bottom:1px solid var(--line); }
+.course-slide .duty-index tbody :is(th,td) { height:72px; vertical-align:middle; padding-right:32px; }
+.course-slide .duty-index th a { display:flex; align-items:baseline; justify-content:space-between; color:var(--ink); font-size:27px; text-decoration:none; }
+.course-slide .duty-index small { color:#1d4ed8; font-size:21px; font-weight:500; }
+.course-slide .duty-index a:is(:hover,:focus-visible) small { text-decoration:underline; }
+
+/* Section art keeps the publisher's full aspect ratio, with the reading cue below it. */
+.course-slide .chapter-art { margin:0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:20px; }
+.course-slide .chapter-art a.projection { display:flex; justify-content:center; width:100%; height:auto; }
+.course-slide .chapter-art a.projection img { display:block; width:100%; height:auto; max-height:400px; }
+.course-slide .chapter-art figcaption { font-size:18px; line-height:1.4; text-align:center; color:#475569; text-wrap:balance; }
+.course-slide .chapter-art figcaption span { display:block; color:var(--ink); font-size:23px; margin-bottom:7px; font-weight:500; }
+.course-slide .chapter-art figcaption a { color:inherit; text-decoration:underline; text-underline-offset:4px; }
+.course-slide.course-section .chapter-art { grid-area:1/2/4/3; }
+.course-slide.course-section .course-header:has(.chapter-art) { grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); }
+.course-slide.course-section .chapter-art a.projection img { max-height:520px; width:auto; max-width:100%; }
+.course-slide.course-section .chapter-art figcaption { color:#b9cff4; }
+.course-slide.course-cover.continuous-work .course-body > .full-figure-layout { grid-template-columns:1fr; row-gap:20px; grid-template-rows:auto auto; align-content:center; }
+.continuous-work .cover-copy { max-width:none; }
+.continuous-work .chapter-art a.projection img { max-height:236px; }

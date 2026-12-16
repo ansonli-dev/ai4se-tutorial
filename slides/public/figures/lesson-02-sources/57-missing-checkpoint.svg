@@ -1,26 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="name">
-<title id="name">按触发、调用、断言、回传的先后顺序排查第一个证据缺口。</title>
-<defs><marker id="tip2563eb" viewBox="0 0 18 14" refX="18" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path fill="#2563eb" d="M0 0 L18 7 L0 14 Z"/></marker></defs>
-<rect width="1200" height="340" fill="#ffffff"/>
-<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<rect x="73.0" y="70.0" width="144" height="144" rx="14" fill="#eff6ff" stroke="#dbeafe" stroke-width="2"/>
-<g transform="translate(88.84 85.84) scale(0.43875)" color="#2563eb"><g fill="currentColor"><path d="M208 192H48a8 8 0 0 1-6.88-12C47.71 168.6 56 139.81 56 104a72 72 0 0 1 144 0c0 35.82 8.3 64.6 14.9 76a8 8 0 0 1-6.9 12" opacity=".2"/><path d="M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216m-80-32c7.7-13.24 16-43.92 16-80a64 64 0 1 1 128 0c0 36.05 8.28 66.73 16 80Z"/></g></g>
-<text x="145" y="254.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">触发</text>
-<text x="145" y="292.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">事件记录</text>
-<rect x="376.0" y="70.0" width="144" height="144" rx="14" fill="#faf5ff" stroke="#ede9fe" stroke-width="2"/>
-<g transform="translate(391.84 85.84) scale(0.43875)" color="#9333ea"><g fill="currentColor"><path d="M224 56v144a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8V56a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8" opacity=".2"/><path d="M128 128a8 8 0 0 1-3 6.25l-40 32a8 8 0 1 1-10-12.5L107.19 128L75 102.25a8 8 0 1 1 10-12.5l40 32a8 8 0 0 1 3 6.25m48 24h-40a8 8 0 0 0 0 16h40a8 8 0 0 0 0-16m56-96v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-16 144V56H40v144z"/></g></g>
-<text x="448" y="254.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">调用</text>
-<text x="448" y="292.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">入口与依赖</text>
-<path d="M217 142H376" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
-<rect x="680.0" y="70.0" width="144" height="144" rx="14" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="2"/>
-<g transform="translate(695.84 85.84) scale(0.43875)" color="#0e7490"><g fill="currentColor"><path d="M216 64v128h-88V64Z" opacity=".2"/><path d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.69L45.66 58.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></g></g>
-<text x="752" y="254.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">断言</text>
-<text x="752" y="292.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">目标结果</text>
-<path d="M520 142H680" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
-<rect x="983.0" y="70.0" width="144" height="144" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
-<g transform="translate(998.84 85.84) scale(0.43875)" color="#c2410c"><g fill="currentColor"><path d="M224 56v152l-32-16l-32 16l-32-16l-32 16l-32-16l-32 16V56a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8" opacity=".2"/><path d="M72 104a8 8 0 0 1 8-8h96a8 8 0 0 1 0 16H80a8 8 0 0 1-8-8m8 40h96a8 8 0 0 0 0-16H80a8 8 0 0 0 0 16m152-88v152a8 8 0 0 1-11.58 7.15L192 200.94l-28.42 14.21a8 8 0 0 1-7.16 0L128 200.94l-28.42 14.21a8 8 0 0 1-7.16 0L64 200.94l-28.42 14.21A8 8 0 0 1 24 208V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-16 0H40v139.06l20.42-10.22a8 8 0 0 1 7.16 0L96 199.06l28.42-14.22a8 8 0 0 1 7.16 0L160 199.06l28.42-14.22a8 8 0 0 1 7.16 0L216 195.06Z"/></g></g>
-<text x="1055" y="254.0" font-size="29" font-weight="600" text-anchor="middle" fill="#111827">回传</text>
-<text x="1055" y="292.0" font-size="23" font-weight="450" text-anchor="middle" fill="#6b7280">原始报告</text>
-<path d="M824 142H983" stroke="#2563eb" fill="none" stroke-width="3.6" marker-end="url(#tip2563eb)"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="57-missing-checkpoint-title 57-missing-checkpoint-desc">
+  <title id="57-missing-checkpoint-title">沿检查路径找出最早缺失的证据</title>
+  <desc id="57-missing-checkpoint-desc">沿同一候选的触发、调用、断言、回传记录定位首个缺口，若记录齐全仍漏检，就回查断言实际观察的行为。</desc>
+  <defs>
+    <marker id="checkpoint-next" viewBox="0 0 14 12" markerWidth="14" markerHeight="12" refX="14" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 14 6 0 12Z" fill="#2563eb"/></marker>
+    <marker id="checkpoint-back" viewBox="0 0 14 12" markerWidth="14" markerHeight="12" refX="14" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 14 6 0 12Z" fill="#7e22ce"/></marker>
+    <marker id="checkpoint-gap" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" refX="12" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 12 5 0 10Z" fill="#9a3412"/></marker>
+  </defs>
+  <rect width="1200" height="340" fill="#fff"/>
+  <rect x="8" y="144" width="1184" height="76" rx="8" fill="#eff6ff"/>
+  <rect x="8" y="256" width="1184" height="76" rx="8" fill="#fff7ed"/>
+  <path d="M156 144V220M412 144V220M668 144V220M924 144V220" stroke="#cadcf6" stroke-width="2"/>
+  <path d="M156 256V332M412 256V332M668 256V332M924 256V332" stroke="#f1d9c7" stroke-width="2"/>
+  <g stroke-linejoin="round" fill="none">
+    <g stroke="#2563eb" stroke-width="3" marker-end="url(#checkpoint-next)">
+      <path d="M352 104H468"/>
+      <path d="M608 104H724"/>
+      <path d="M864 104H980"/>
+    </g>
+    <path d="M1012 80V60Q1012 52 1004 52H764Q756 52 756 60V80" stroke="#7e22ce" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#checkpoint-back)"/>
+    <g stroke="#9a3412" stroke-width="2.5" marker-end="url(#checkpoint-gap)">
+      <path d="M284 220V252"/>
+      <path d="M540 220V252"/>
+      <path d="M796 220V252"/>
+      <path d="M1052 220V252"/>
+    </g>
+  </g>
+  <g fill="#1d4ed8">
+    <circle cx="244" cy="104" r="20"/><circle cx="500" cy="104" r="20"/>
+    <circle cx="756" cy="104" r="20"/><circle cx="1012" cy="104" r="20"/>
+  </g>
+  <g font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#111827">
+    <text x="20" y="40" text-anchor="start" font-size="25" fill="#475569" font-weight="500">按候选版本与运行标识关联记录</text>
+    <rect x="688" y="4" width="392" height="40" fill="#fff"/>
+    <text x="884" y="33" font-size="24" font-weight="600" fill="#7e22ce">记录齐全仍漏检，回查断言边界</text>
+    <g font-size="22" font-weight="600" fill="white">
+      <text x="244" y="112">1</text><text x="500" y="112">2</text><text x="756" y="112">3</text><text x="1012" y="112">4</text>
+    </g>
+    <g font-size="28" font-weight="600">
+      <text x="308" y="114">触发</text>
+      <text x="564" y="114">调用</text>
+      <text x="820" y="114">断言</text>
+      <text x="1076" y="114">回传</text>
+    </g>
+    <g font-size="24" font-weight="500">
+      <text x="82" y="191" font-weight="600" fill="#1d4ed8">应有记录</text>
+      <text x="284" y="191">事件与触发规则</text>
+      <text x="540" y="191">检查入口与执行日志</text>
+      <text x="796" y="191">预期值与实测值</text>
+      <text x="1052" y="191">原始报告与接收时间</text>
+      <text x="82" y="303" font-weight="600" fill="#9a3412">排查方向</text>
+      <text x="284" y="303">核对规则适用范围</text>
+      <text x="540" y="303">排查权限和依赖</text>
+      <text x="796" y="303">查断言是否执行</text>
+      <text x="1052" y="303">查报告生成与投递</text>
+    </g>
+  </g>
 </svg>

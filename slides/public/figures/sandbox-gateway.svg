@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" aria-labelledby="sandbox-gateway-title sandbox-gateway-desc">
+  <title id="sandbox-gateway-title">沙箱外的网关代理外部请求</title>
+  <desc id="sandbox-gateway-desc">运行层与计算环境位于同一沙箱。网关在沙箱外持有凭证并代理获准请求，目标服务按实际身份核验权限。</desc>
+  <rect width="760" height="520" fill="#fff"/>
+  <defs>
+    <marker id="sandbox-gateway-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="sandbox-gateway-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <rect x="8" y="12" width="336" height="496" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <path d="M176 232V340" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#sandbox-gateway-arrow-475569)"/>
+    <path d="M316 410H436" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#sandbox-gateway-arrow-7e22ce)"/>
+    <path d="M596 344V236" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#sandbox-gateway-arrow-7e22ce)"/>
+    <rect x="36" y="100" width="280" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="36" y="344" width="280" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="440" y="344" width="312" height="132" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+    <rect x="440" y="100" width="312" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="176" y="68" font-size="28" font-weight="600" fill="#1d4ed8">沙箱边界内</text>
+    <text x="596" y="68" font-size="28" font-weight="600" fill="#475569">沙箱边界外</text>
+    <text x="176" y="158" font-size="28" font-weight="600" fill="#111827">运行层</text>
+    <text x="176" y="198" font-size="24" font-weight="500" fill="#475569">调度工具</text>
+    <text x="176" y="402" font-size="28" font-weight="600" fill="#111827">计算环境</text>
+    <text x="176" y="442" font-size="24" font-weight="500" fill="#475569">运行工具与进程</text>
+    <text x="596" y="402" font-size="28" font-weight="600" fill="#7e22ce">出口网关</text>
+    <text x="596" y="442" font-size="24" font-weight="500" fill="#475569">持有凭证，代理请求</text>
+    <text x="596" y="158" font-size="28" font-weight="600" fill="#111827">目标服务</text>
+    <text x="596" y="198" font-size="24" font-weight="500" fill="#475569">按实际身份核验授权</text>
+    <text x="376" y="384" font-size="22" font-weight="500" fill="#7e22ce">请求</text>
+    <text x="620" y="296" font-size="23" font-weight="500" fill="#7e22ce" text-anchor="start">获准访问</text>
+  </g>
+</svg>

@@ -1,32 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" role="img" aria-labelledby="name">
-<title id="name">从开工到可合并的整项成本</title>
-<defs></defs>
-<rect width="1200" height="390" fill="#ffffff"/>
-<g font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<text x="25" y="40" font-size="25" font-weight="550" text-anchor="start" fill="#6b7280">按同一交付范围归集，时间、质量与货币成本分别计量</text>
-<text x="26" y="109" font-size="25" font-weight="550" text-anchor="start" fill="#111827">交付区间</text>
-<path d="M248 100H248 M1160 100H1160" stroke="#d1d5db" fill="none" stroke-width="2"/>
-<rect x="248" y="74" width="912" height="53" rx="8" fill="#dbeafe" stroke="none" stroke-width="2"/>
-<rect x="248" y="74" width="8" height="53" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/>
-<text x="704.0" y="110" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">开工至可合并</text>
-<text x="26" y="215" font-size="25" font-weight="550" text-anchor="start" fill="#111827">直接投入</text>
-<path d="M248 206H248 M1160 206H1160" stroke="#d1d5db" fill="none" stroke-width="2"/>
-<rect x="248" y="180" width="912" height="53" rx="8" fill="#ede9fe" stroke="none" stroke-width="2"/>
-<rect x="248" y="180" width="8" height="53" rx="3" fill="#9333ea" stroke="none" stroke-width="2"/>
-<text x="704.0" y="216" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">执行、人工复核与返工</text>
-<text x="26" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#111827">共享投入</text>
-<path d="M248 312H248 M1160 312H1160" stroke="#d1d5db" fill="none" stroke-width="2"/>
-<rect x="248" y="286" width="912" height="53" rx="8" fill="#ccfbf1" stroke="none" stroke-width="2"/>
-<rect x="248" y="286" width="8" height="53" rx="3" fill="#0e7490" stroke="none" stroke-width="2"/>
-<text x="704.0" y="322" font-size="24" font-weight="550" text-anchor="middle" fill="#111827">按约定口径分摊维护成本</text>
-<path d="M248 363H1160" stroke="#6b7280" fill="none" stroke-width="2"/>
-<path d="M248 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
-<path d="M400 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
-<path d="M552 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
-<path d="M704 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
-<path d="M856 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
-<path d="M1008 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
-<path d="M1160 357v12" stroke="#6b7280" fill="none" stroke-width="2"/>
-<text x="26" y="371" font-size="22" font-weight="550" text-anchor="start" fill="#6b7280">核算范围</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="404" viewBox="0 0 1200 404" role="img" aria-labelledby="61-cost-scope-title 61-cost-scope-desc">
+  <title id="61-cost-scope-title">截止时，哪些工作进入统计</title>
+  <desc id="61-cost-scope-desc">只有可合并的工作有完整用时，仍在推进和已中止的工作也要计入完成比例的分母，并核算已经发生的成本。</desc>
+  <defs>
+    <pattern id="pending" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#ede9fe"/>
+      <path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" stroke="#8b5cf6" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="404" fill="white"/>
+  <g font-family="Inter,Helvetica Neue,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif" text-anchor="middle" font-size="24" fill="#111827">
+    <g font-size="22" font-weight="600" fill="#475569">
+      <text x="12" y="32" text-anchor="start">截止时状态</text>
+      <text x="184" y="32">开工</text>
+      <text x="380" y="32">工作进程（示意）</text>
+      <text x="608" y="32">观察截止</text>
+      <text x="760" y="32">完整用时</text>
+      <text x="924" y="32">完成项数</text>
+      <text x="1104" y="32">已发生成本</text>
+    </g>
+    <rect x="4" y="52" width="1192" height="72" rx="4" fill="#eff6ff"/>
+    <rect x="4" y="132" width="1192" height="152" rx="4" fill="#f8f7ff"/>
+    <path d="M184 52V284 M608 52V284" stroke="#64748b" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M680 52V284 M840 52V284 M1008 52V284" stroke="#cbd5e1" fill="none"/>
+    <g font-weight="600">
+      <text x="12" y="97" text-anchor="start" fill="#1d4ed8">已可合并</text>
+      <text x="12" y="177" text-anchor="start" fill="#6d28d9">仍在推进</text>
+      <text x="12" y="257" text-anchor="start" fill="#6d28d9">已中止</text>
+    </g>
+    <g stroke="#2563eb">
+      <rect x="184" y="80" width="276" height="16" rx="8" fill="#2563eb"/>
+      <circle cx="184" cy="88" r="9" fill="white" stroke-width="3"/>
+      <circle cx="460" cy="88" r="13" fill="#2563eb"/>
+      <path d="M453 88L458 93L467 83" fill="none" stroke="white" stroke-width="3"/>
+    </g>
+    <text x="544" y="96" fill="#1d4ed8" font-size="21">达到条件</text>
+    <g stroke="#7c3aed">
+      <path d="M184 160H606V176H184Z M184 240H392V256H184Z" fill="url(#pending)" stroke="none"/>
+      <circle cx="184" cy="168" r="9" fill="white" stroke-width="3"/>
+      <circle cx="184" cy="248" r="9" fill="white" stroke-width="3"/>
+      <path d="M608 151V185 M392 231V265" stroke-width="4" fill="none"/>
+    </g>
+    <text x="500" y="256" fill="#6d28d9" font-size="21">未达可合并条件</text>
+    <g font-weight="600" fill="#1d4ed8">
+      <text x="760" y="97">计入</text><text x="924" y="97">计入</text><text x="1104" y="97">计入</text>
+    </g>
+    <g fill="#475569">
+      <text x="760" y="177">不计入</text><text x="924" y="177">不计入</text>
+      <text x="760" y="257">不计入</text><text x="924" y="257">不计入</text>
+    </g>
+    <g font-weight="600" fill="#6d28d9"><text x="1104" y="177">计入</text><text x="1104" y="257">计入</text></g>
+    <path d="M4 308H1196" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="12" y="362" text-anchor="start" font-weight="600" fill="#1d4ed8">完成比例</text>
+    <text x="144" y="362">=</text>
+    <text x="316" y="340">本组已可合并项数</text>
+    <path d="M188 354H444" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="316" y="388">本组全部纳入项数</text>
+    <text x="516" y="362" text-anchor="start" font-weight="600" fill="#6d28d9">整项成本</text>
+    <text x="648" y="362">=</text>
+    <text x="816" y="362">所有尝试的直接成本</text>
+    <text x="972" y="362">+</text>
+    <text x="1100" y="362">分摊的维护成本</text>
+  </g>
 </svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1264 372" width="1264" height="372" role="img" aria-labelledby="retrieval-flow-title retrieval-flow-desc">
+  <title id="retrieval-flow-title">检索增强生成的数据流</title>
+  <desc id="retrieval-flow-desc">检索器查询索引，应用核对片段的来源和权限，将选用的资料、问题和指令组装成本轮输入，交给模型生成回答。</desc>
+  <rect width="1264" height="372" fill="#fff"/>
+  <defs>
+    <marker id="retrieval-flow-arrow-475569" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#475569"/></marker>
+    <marker id="retrieval-flow-arrow-1d4ed8" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#1d4ed8"/></marker>
+    <marker id="retrieval-flow-arrow-7e22ce" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#7e22ce"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <rect x="220" y="8" width="752" height="356" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M164 260H248" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-flow-arrow-475569)"/>
+    <path d="M348 196V152" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-flow-arrow-475569)"/>
+    <path d="M420 148V192" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-flow-arrow-475569)"/>
+    <path d="M786 148V192" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#retrieval-flow-arrow-475569)"/>
+    <path d="M516 260H632" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#retrieval-flow-arrow-1d4ed8)"/>
+    <path d="M936 260H1024" fill="none" stroke="#7e22ce" stroke-width="3" marker-end="url(#retrieval-flow-arrow-7e22ce)"/>
+    <rect x="8" y="212" width="156" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="252" y="196" width="264" height="128" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="252" y="76" width="264" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="636" y="76" width="300" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="636" y="196" width="300" height="128" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="1028" y="196" width="228" height="128" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="252" y="54" font-size="26" font-weight="600" fill="#475569" text-anchor="start">应用编排</text>
+    <text x="86" y="270" font-size="28" font-weight="600" fill="#111827">用户问题</text>
+    <text x="384" y="252" font-size="28" font-weight="600" fill="#111827">检索器</text>
+    <text x="384" y="292" font-size="24" font-weight="500" fill="#475569">查询并筛选片段</text>
+    <text x="384" y="122" font-size="26" font-weight="600" fill="#111827">资料索引</text>
+    <text x="786" y="122" font-size="26" font-weight="600" fill="#111827">指令与问题</text>
+    <text x="786" y="252" font-size="28" font-weight="600" fill="#1d4ed8">组装本轮输入</text>
+    <text x="786" y="292" font-size="24" font-weight="500" fill="#475569">保留来源与限定</text>
+    <text x="1142" y="252" font-size="28" font-weight="600" fill="#7e22ce">模型</text>
+    <text x="1142" y="292" font-size="24" font-weight="500" fill="#475569">生成回答</text>
+    <text x="576" y="238" font-size="23" font-weight="500" fill="#1d4ed8">选入</text>
+  </g>
+</svg>

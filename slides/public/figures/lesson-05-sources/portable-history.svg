@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="portable-history-title portable-history-desc" width="1320" height="432" viewBox="0 0 1320 432" style="min-width:1320px" id="portable-history-root">
+<title id="portable-history-title">T3 Code 长对话的历史交接</title>
+<desc id="portable-history-desc">交接优先保留原始请求、近期对话和重要结果，未选的历史可回查，新提示单独保留，原始工具调用状态和附件不会复制。</desc>
+<defs>
+  <pattern id="portable-history-hatch" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#f1f5f9"/><path d="M-1 1L1 -1M0 10L10 0M9 11L11 9" stroke="#cbd5e1" stroke-width="2"/>
+  </pattern>
+  <marker id="portable-history-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2563eb"/></marker>
+</defs>
+<rect width="1320" height="432" fill="white"/>
+<g font-family="Inter, Helvetica, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#111827">
+  <path d="M204 34V24H1000V34" stroke="#94a3b8" fill="none" stroke-width="2"/>
+  <text x="8" y="32" fill="#475569" font-size="23">长对话中的内容</text>
+  <text x="1168" y="32" text-anchor="middle" fill="#7e22ce" font-size="23">本次请求</text>
+  <path d="M1024 12V324" stroke="#cbd5e1" stroke-dasharray="6 6" stroke-width="2"/>
+  <g fill="none" stroke="#2563eb" stroke-width="3">
+    <path d="M290 120V168H652V120M471 120V168"/>
+    <path d="M471 168V224" marker-end="url(#portable-history-arrow)"/>
+  </g>
+  <path d="M875 120V232" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 7"/>
+  <path d="M1168 120V218" stroke="#9333ea" stroke-width="3"/><path d="M1157 212L1168 229L1179 212Z" fill="#9333ea"/>
+  <rect x="204" y="56" width="172" height="64" rx="6" fill="#dbeafe"/>
+  <rect x="384" y="56" width="174" height="64" rx="6" fill="#dbeafe"/>
+  <rect x="566" y="56" width="172" height="64" rx="6" fill="#dbeafe"/>
+  <rect x="750" y="56" width="250" height="64" rx="6" fill="url(#portable-history-hatch)"/>
+  <rect x="1044" y="56" width="248" height="64" rx="6" fill="#f3e8ff"/>
+  <g font-weight="600"><text x="8" y="96">工作台记录</text><text x="8" y="276">新会话输入</text></g>
+  <g text-anchor="middle">
+    <text x="290" y="97">原始请求</text><text x="471" y="97">近期对话</text><text x="652" y="97">重要操作结果</text><text x="875" y="97">其余历史</text>
+    <text x="1168" y="97" fill="#6b21a8">新提示</text>
+    <rect x="752" y="152" width="246" height="40" fill="white"/><text x="875" y="180" fill="#475569" font-size="23">未选入的消息</text>
+    <rect x="1044" y="152" width="248" height="40" fill="white"/><text x="1168" y="180" fill="#7e22ce" font-size="23">不因历史过长而截短</text>
+    <rect x="204" y="232" width="534" height="68" rx="6" fill="#1d4ed8"/>
+    <rect x="750" y="232" width="250" height="68" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
+    <rect x="1044" y="232" width="248" height="68" rx="6" fill="#7e22ce"/>
+    <g fill="white"><text x="471" y="276">在历史预算内优先保留</text><text x="1168" y="276">完整保留</text></g>
+    <text x="875" y="276" fill="#475569">留下回查引用</text>
+  </g>
+  <path d="M204 312v16h796v-16" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <rect x="370" y="312" width="464" height="40" fill="white"/>
+  <text x="602" y="338" text-anchor="middle" fill="#1d4ed8" font-size="24">初始历史预算默认 16,000 词元，可配置</text>
+  <path d="M8 366H1296" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="8" y="410" font-weight="600">不随历史复制</text>
+  <text x="204" y="410">原始工具调用状态、历史附件、推理轨迹</text>
+  <text x="1292" y="410" text-anchor="end" fill="#64748b" font-size="21">宽度不表示词元数</text>
+</g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 584" width="1024" height="584" role="img" aria-labelledby="mcp-connections-title mcp-connections-desc">
+  <title id="mcp-connections-title">MCP 宿主、客户端与服务端</title>
+  <desc id="mcp-connections-desc">宿主管理多个客户端，每个客户端维持与一个服务端的连接，同一远程服务端可以同时接收多条连接。</desc>
+  <rect width="1024" height="584" fill="#fff"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <rect x="8" y="12" width="1008" height="272" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <path d="M144 248V404" fill="none" stroke="#475569" stroke-width="4"/>
+    <path d="M388 248V404" fill="none" stroke="#475569" stroke-width="4"/>
+    <path d="M636 248V404" fill="none" stroke="#7e22ce" stroke-width="4"/>
+    <path d="M880 248V404" fill="none" stroke="#7e22ce" stroke-width="4"/>
+    <rect x="44" y="164" width="200" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="144" cy="252" r="6" fill="#475569" stroke="#475569" stroke-width="3"/>
+    <circle cx="144" cy="400" r="6" fill="#475569" stroke="#475569" stroke-width="3"/>
+    <rect x="288" y="164" width="200" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="388" cy="252" r="6" fill="#475569" stroke="#475569" stroke-width="3"/>
+    <circle cx="388" cy="400" r="6" fill="#475569" stroke="#475569" stroke-width="3"/>
+    <rect x="536" y="164" width="200" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="636" cy="252" r="6" fill="#7e22ce" stroke="#7e22ce" stroke-width="3"/>
+    <circle cx="636" cy="400" r="6" fill="#7e22ce" stroke="#7e22ce" stroke-width="3"/>
+    <rect x="780" y="164" width="200" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="880" cy="252" r="6" fill="#7e22ce" stroke="#7e22ce" stroke-width="3"/>
+    <circle cx="880" cy="400" r="6" fill="#7e22ce" stroke="#7e22ce" stroke-width="3"/>
+    <rect x="32" y="404" width="224" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="276" y="404" width="224" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="524" y="404" width="468" height="100" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  </g>
+  <g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="48" y="72" font-size="34" font-weight="600" fill="#1d4ed8" text-anchor="start">MCP 宿主</text>
+    <text x="48" y="118" font-size="26" font-weight="500" fill="#475569" text-anchor="start">管理客户端，按能力与授权选择工具、资源和提示模板</text>
+    <text x="144" y="216" font-size="28" font-weight="600" fill="#111827">客户端</text>
+    <text x="388" y="216" font-size="28" font-weight="600" fill="#111827">客户端</text>
+    <text x="636" y="216" font-size="28" font-weight="600" fill="#111827">客户端</text>
+    <text x="880" y="216" font-size="28" font-weight="600" fill="#111827">客户端</text>
+    <text x="144" y="464" font-size="28" font-weight="600" fill="#111827">本地服务端</text>
+    <text x="388" y="464" font-size="28" font-weight="600" fill="#111827">本地服务端</text>
+    <text x="758" y="464" font-size="28" font-weight="600" fill="#7e22ce">同一远程服务端</text>
+    <text x="266" y="562" font-size="26" font-weight="500" fill="#475569">各自连接本地进程</text>
+    <text x="758" y="562" font-size="26" font-weight="500" fill="#7e22ce">分别维护连接状态</text>
+  </g>
+</svg>

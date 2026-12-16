@@ -631,13 +631,7 @@
 .integrated-slide:has(.course-contents) .full-figure-layout { height: auto; }
 .integrated-slide .course-contents + .nav-lead { margin-top: 30px; font-size: 26px; }
 
-/* Opening drawings introduce the relationship discussed on the following pages. */
-.course-slide .chapter-sketch {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
+/* Cover and chapter introductions. */
 .course-slide.course-cover .course-body > .full-figure-layout,
 .course-slide.course-cover .explain-content {
   display: grid;
@@ -645,7 +639,6 @@
   column-gap: 52px;
   align-items: center;
 }
-.course-slide.course-cover .chapter-sketch { max-height: 400px; }
 .course-slide.course-cover .cover-copy p { text-wrap: balance; }
 .course-slide.course-section .course-header {
   display: grid;
@@ -657,7 +650,6 @@
 }
 .course-slide.course-section .course-topic { align-self: end; }
 .course-slide.course-section .course-lead { align-self: start; line-height: 1.55; text-wrap: pretty; }
-.course-slide.course-section .chapter-sketch { grid-column: 2; grid-row: 1 / 4; }
 .slidev-layout.course-slide.course-section .course-header h1 {
   font-size: 62px;
   text-wrap: balance;
