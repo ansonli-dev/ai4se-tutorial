@@ -5,7 +5,7 @@ presenter: true
 wakeLock: false
 remoteAssets: false
 favicon: /favicon.png
-duration: 50min
+duration: 55min
 htmlAttrs:
   lang: zh-CN
 layout: full-figure
@@ -43,12 +43,12 @@ title: "六组可以组合的职责"
 
 ::default::
 
-<CourseContents :entries="[{ no: 4, title: '本地开发入口' }, { no: 8, title: '规格驱动与流程化' }, { no: 12, title: '跨会话编排' }, { no: 22, title: '运行环境线上化' }, { no: 29, title: '工单与交付验收' }, { no: 35, title: '跨团队平台' }]" />
+<CourseContents :entries="[{ no: 4, title: '本地开发入口' }, { no: 8, title: '规格驱动与流程化' }, { no: 12, title: '跨会话编排' }, { no: 22, title: '运行环境线上化' }, { no: 29, title: '工单验收与 BMad Loop' }, { no: 38, title: '跨团队平台' }]" />
 
 <p class="nav-lead">一个产品可覆盖多组职责。各组按所维护的状态和可作出的决定划分。</p>
 
 <!--
-六组职责可分别组合。先讲单次运行和工作流，接着讲委派、持久运行与组合验收，最后扩大到跨团队共享。
+六组职责可分别组合。先讲单次运行和工作流，接着讲委派、持久运行和 BMad Loop 如何接续工单，最后扩大到跨团队共享。
 -->
 
 ---
@@ -699,7 +699,82 @@ title: "从工作项定位可审查变更"
 </div>
 
 <!--
-工单中的报告帮助定位变更。接手者还要验证链接指向当前候选、结果对应实际受检版本，并核对哪些行为已有独立证据，哪些仍待确认。
+工单中的报告帮助定位变更。接手者还要验证链接指向当前候选、结果对应实际受检版本，并核对哪些行为已有独立证据，哪些仍待确认。下面看 BMad Loop 如何从一批已就绪的工单组织多轮尝试。
+-->
+
+---
+layout: explain
+class: lesson-page folio process loop-board
+title: "BMad Loop 如何连续执行工单"
+---
+
+::header::
+
+<p class="course-topic">第 04 课　/　工单与交付验收</p>
+
+# BMad Loop 如何<br>连续执行工单
+
+::default::
+
+<div class="atlas">
+<figure><ProjectionImage src="/figures/spec/bmad-loop-dashboard.png" alt="BMad Loop 看板顶部列出每项任务的阶段、开发与评审轮数，右下日志记录状态变化。" /><figcaption><a href="https://github.com/bmad-code-org/bmad-loop" target="_blank" rel="noopener">原图 · BMad Loop · Dashboard</a> · <a href="./figures/spec/BMAD-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>看工单的阶段</b>执行器逐项读取就绪工单，在新会话中调用 <code>bmad-build-auto</code>。下方是看板里的三种状态。</p><ProjectionDetail source="/figures/spec/bmad-loop-dashboard.png" :region="[1653, 418, 413, 155]" alt="阶段列最下方显示评审中、开发中和暂缓" /><p><b>先预览，再授权</b><code>bmad-loop validate</code> 预检，<code>bmad-loop run --dry-run</code> 预览。正式运行会提交代码。</p></aside>
+</div>
+
+<!--
+第三课的 BMad Method 负责把要求整理成工单。独立执行器 BMad Loop 从就绪队列取工单，用 bmad-loop-setup 核对工作区隔离和重试上限。图示为 Sprint 模式，v7 工单树需另配。读 phase 列末三项，依次为评审中、开发中和暂缓。预算耗尽的工单暂缓处理。BMad Loop 尚在测试期。
+
+资料　[BMad Loop](https://github.com/bmad-code-org/bmad-loop) · [bmad-build-auto](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build-auto/SKILL.md) · [bmad-loop-setup](https://github.com/bmad-code-org/bmad-loop/blob/main/skills/bmad-loop-setup/SKILL.md) · [BMad Loop · 工单树](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/tickets-guide.md)
+-->
+
+---
+layout: explain
+class: lesson-page loop-stages
+title: "一张工单要经过几次验证？"
+---
+
+::header::
+
+<p class="course-topic">第 04 课　/　工单与交付验收</p>
+
+# 一张工单要经过几次验证？
+
+::default::
+
+<div class="delivery-page concise spec-ops">
+<figure class="spec-source"><ProjectionImage src="/figures/spec/bmad-loop-stages.png" alt="BMad Loop 官方 Sprint 流程从就绪工单进入 DEV、VERIFY、按策略触发的 REVIEW、复验和 COMMIT。" /><figcaption><a href="https://github.com/bmad-code-org/bmad-loop#how-a-story-flows" target="_blank" rel="noopener">原文截图 · BMad Loop · How a story flows</a> · <a href="./figures/spec/BMAD-MIT.txt" target="_blank" rel="noopener">MIT</a>　·　<a href="./lesson-04-bmad-loop.md" download>下载编排速查表（Markdown）</a></figcaption></figure>
+<p class="delivery-take">看两处 <code>VERIFY</code>。实施后先验，评审有补丁就再验。通过后合成一次提交，部署另行审批。</p>
+</div>
+
+<!--
+图中 Sprint 工单以 ready-for-dev 起步。DEV 和 REVIEW 可以各开一次新会话。执行器负责核对规格状态、基线、差异、看板和项目检查。失败时带原始输出重试，达到上限则暂缓。环境故障暂停，不扣尝试次数。
+
+资料　[Loop · 工单流程](https://github.com/bmad-code-org/bmad-loop#how-a-story-flows) · [bmad-build-auto](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build-auto/SKILL.md) · [BMad Loop · 暂停处置](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/escalations-guide.md)
+-->
+
+---
+layout: explain
+class: lesson-page folio process loop-choice
+title: "BMad Loop 如何处理暂停和积压"
+---
+
+::header::
+
+<p class="course-topic">第 04 课　/　工单与交付验收</p>
+
+# BMad Loop 如何<br>处理暂停和积压
+
+::default::
+
+<div class="atlas">
+<figure><ProjectionImage src="/figures/spec/bmad-loop-decision.png" alt="BMad Loop 的延后工作决策框列出立即构建、保持打开和关闭三种选项。" /><figcaption><a href="https://github.com/bmad-code-org/bmad-loop" target="_blank" rel="noopener">原图 · BMad Loop · Decision</a> · <a href="./figures/spec/BMAD-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<aside><p><b>积压事项</b><code>bmad-loop sweep</code> 可触发实施与提交。图中可选立即处理、保持打开或关闭。</p><ProjectionDetail source="/figures/spec/bmad-loop-decision.png" :region="[1728, 563, 552, 61]" alt="第一项建议立即处理" /><ProjectionDetail source="/figures/spec/bmad-loop-decision.png" :region="[1808, 906, 327, 59]" alt="第二项保持打开" /><ProjectionDetail source="/figures/spec/bmad-loop-decision.png" :region="[1819, 1147, 219, 61]" alt="第三项关闭" /><p><b>规格冲突</b>用 <code>bmad-loop resolve</code> 加运行编号，与人澄清后再重试。</p></aside>
+</div>
+
+<!--
+sweep 会调用内部 bmad-loop-sweep 核对积压，可能继续实施和提交。用 bmad-loop decisions 回答图中的积压问题。若因 CRITICAL 暂停，resolve 调用 bmad-loop-resolve，和人一起澄清规格后重试。
+
+资料　[BMad Loop](https://github.com/bmad-code-org/bmad-loop) · [BMad Loop · 积压处理](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/sweep-guide.md) · [bmad-loop-sweep](https://github.com/bmad-code-org/bmad-loop/blob/main/skills/bmad-loop-sweep/SKILL.md) · [bmad-loop-resolve](https://github.com/bmad-code-org/bmad-loop/blob/main/skills/bmad-loop-resolve/SKILL.md) · [BMad Loop · 暂停处置](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/escalations-guide.md)
 -->
 
 ---
@@ -722,7 +797,7 @@ title: "独立行为检查与批准权"
 </div>
 
 <!--
-复核方独立维护预期、评价协议、允许误差和覆盖范围。使用受控依赖运行候选，从观察位置取回原始结果。机器人的评审结论、行为检查和合入授权分别留证。
+即使 BMad Loop 已提交代码，仍要独立核对行为证据和批准权。复核方独立维护预期、评价协议、允许误差和覆盖范围。使用受控依赖运行候选，从观察位置取回原始结果。机器人的评审结论、行为检查和合入授权分别留证。
 -->
 
 ---
@@ -935,8 +1010,8 @@ title: "用状态、推进条件与决定权连接六组职责"
 <tr><th scope="row"><Link :to="10">工作流<small>10 ↗</small></Link></th><td>规格版本与检查结果</td><td>工作流按规则推进，争议交责任人</td></tr>
 <tr><th scope="row"><Link :to="20">跨会话编排<small>20 ↗</small></Link></th><td>有效尝试与接手人</td><td>协调者确认归属后转交推进权</td></tr>
 <tr><th scope="row"><Link :to="25">在线运行<small>25 ↗</small></Link></th><td>事件、检查点与外部效果</td><td>工作进程确认唤醒条件，再安全接续</td></tr>
-<tr><th scope="row"><Link :to="32">工单验收<small>32 ↗</small></Link></th><td>组合候选、报告与审批</td><td>获授权者依据当前证据作出决定</td></tr>
-<tr><th scope="row"><Link :to="37">共享平台<small>37 ↗</small></Link></th><td>身份、资源与例外记录</td><td>平台执行既定规则，有权者批准例外</td></tr>
+<tr><th scope="row"><Link :to="35">工单验收<small>35 ↗</small></Link></th><td>组合候选、报告与审批</td><td>获授权者依据当前证据作出决定</td></tr>
+<tr><th scope="row"><Link :to="40">共享平台<small>40 ↗</small></Link></th><td>身份、资源与例外记录</td><td>平台执行既定规则，有权者批准例外</td></tr>
 </tbody></table>
 <p class="delivery-take">从工作项找到有效尝试，再核对产物版本、检查证据和最新决定。六组职责可以按需组合。</p>
 </div>

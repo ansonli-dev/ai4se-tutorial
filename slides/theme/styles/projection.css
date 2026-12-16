@@ -374,3 +374,49 @@
   font-size: 26px;
   margin-bottom: 14px;
 }
+
+/* Lesson 03 · Keep commands together and the original document above its reading cues. */
+.course-slide .spec-ops { gap:18px; }
+.course-slide .spec-ops .delivery-table :is(th,td) {
+  vertical-align:middle; padding-block:14px; font-size:26px; line-height:1.42;
+}
+.course-slide .spec-ops .delivery-table tbody td { border-color:var(--line); }
+.course-slide .spec-ops code, .course-slide .atlas aside code {
+  font:500 23px/1.42 ui-monospace, monospace; color:#5b21b6;
+  white-space:nowrap; background:transparent; padding:0;
+}
+.course-slide .spec-ops .delivery-take { border:0; padding:0; text-wrap:pretty; }
+.course-slide .spec-ops .spec-source { display:grid; gap:6px; justify-items:center; }
+.course-slide .spec-ops .spec-source a.projection,
+.course-slide .spec-ops .spec-source a.projection img { height:auto; }
+.course-slide .spec-ops:has(.spec-source) .delivery-table :is(th,td) { padding-block:10px; }
+.course-slide .spec-ops .delivery-table a { color:var(--accent); text-decoration:none; }
+.course-slide .spec-ops .delivery-table a:is(:hover,:focus-visible) { text-decoration:underline; }
+.course-slide .spec-ops.skill-index .delivery-table :is(th,td) { padding-block:10px; font-size:25px; }
+.course-slide .spec-ops.skill-index td a { color:var(--ink); }
+.course-slide .spec-ops.skill-index td a:is(:focus-visible,:hover) { color:var(--accent); }
+.course-slide .spec-ops.skill-index .delivery-table a { border:0; }
+.course-slide.loop-board .atlas .projection-detail { width:286px; }
+.course-slide.loop-choice .atlas .projection-detail { width:auto; height:43px; }
+.course-slide.loop-choice .atlas .projection-detail + .projection-detail { margin-top:4px; }
+.course-slide .chapter-art img[src$="/speckit-story.png"] { height:auto; background:white; padding:18px; }
+.course-slide .atlas.wide.paired-charts.skill-files { grid-template-columns: 33% minmax(0,1fr); }
+.course-slide .stage-choices .delivery-table { table-layout:fixed; }
+.course-slide .stage-choices .delivery-table :is(td,th) { padding-block:11px; font-size:25px; }
+.course-slide .stage-choices .delivery-table tbody th { border-color:var(--line); color:var(--ink); }
+.course-slide .stage-choices .delivery-table thead th { color:#334155; border-color:#94a3b8; }
+.course-slide .stage-choices thead th:nth-child(2),
+.course-slide .stage-choices td:nth-child(2) code { color:#1d4ed8; }
+.course-slide .stage-choices thead th:nth-child(3),
+.course-slide .stage-choices td:nth-child(3) code { color:#087866; }
+.course-slide .stage-choices td:nth-child(3) code.native { color:#1d4ed8; }
+.course-slide .stage-choices .included,
+.course-slide .stage-choices td:nth-child(2) .included + code { color:#7e22ce; }
+.course-slide .stage-choices .included { font-size:21px; font-weight:600; }
+.course-slide.skill-path .explain-content {
+  display:flex; flex-direction:column; gap:30px; justify-content:center;
+  border:0; padding:0; height:100%; min-height:0;
+}
+.course-slide.skill-path .delivery-credit { font-size:17px; color:#56615e; }
+.course-slide.skill-path .delivery-credit a { color:inherit; text-decoration:underline; }
+.course-slide.loop-stages .spec-source img { max-height:465px; }

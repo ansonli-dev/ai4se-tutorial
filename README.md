@@ -1,6 +1,6 @@
 # AI4SE · AI 与软件工程
 
-五节中文课程，从大语言模型与单个 Agent 的工作原理，讲到如何把 Agent 接入软件工程流程。课件使用 [Slidev](https://sli.dev/) 制作，共 **229 页，建议授课时间 4 小时 30 分钟**。每页都附有讲者备注。
+五节中文课程，从大语言模型与单个 Agent 的工作原理，讲到如何把 Agent 接入软件工程流程。课件使用 [Slidev](https://sli.dev/) 制作，共 **275 页，建议授课时间 5 小时 30 分钟**。每页都附有讲者备注。
 
 ## 在线放映
 
@@ -10,9 +10,13 @@
 | --- | --- | ---: | ---: | --- | --- |
 | 01 | [LLM 与单个 Agent 的运行原理](https://ansonli-dev.github.io/ai4se-tutorial/lesson-01/) | 48 | 60 分钟 | [源码](slides/lesson-01.md) | `npm run dev:lesson-01` |
 | 02 | [Agent 与项目 Harness](https://ansonli-dev.github.io/ai4se-tutorial/lesson-02/) | 63 | 60 分钟 | [源码](slides/lesson-02.md) | `npm run dev:lesson-02` |
-| 03 | [用 Agent 做规格驱动开发](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/) | 34 | 45 分钟 | [源码](slides/lesson-03.md) | `npm run dev:lesson-03` |
-| 04 | [Agent 编排与运行](https://ansonli-dev.github.io/ai4se-tutorial/lesson-04/) | 40 | 50 分钟 | [源码](slides/lesson-04.md) | `npm run dev:lesson-04` |
+| 03 | [用 Agent 做规格驱动开发](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/) | 77 | 100 分钟 | [源码](slides/lesson-03.md) | `npm run dev:lesson-03` |
+| 04 | [Agent 编排与运行](https://ansonli-dev.github.io/ai4se-tutorial/lesson-04/) | 43 | 55 分钟 | [源码](slides/lesson-04.md) | `npm run dev:lesson-04` |
 | 05 | [Agent 的演进与选型](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/) | 44 | 55 分钟 | [源码](slides/lesson-05.md) | `npm run dev:lesson-05` |
+
+第三课从[四款终端 Agent](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/6)的内置命令和随附 Skill 讲到[外部工作流](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/16)、[并行实施](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/29)、[对抗评审](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/44)与[多轮复核](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/49)。三张图串起[规格与任务](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/25)、[构建与复验](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/52)、[发布与维护](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/75)。按[工具](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/76)或[开发阶段](https://ansonli-dev.github.io/ai4se-tutorial/lesson-03/#/77)回查，也可下载[六阶段操作速查表](slides/public/lesson-03-quickref.md)。
+
+第四课结合[BMad Loop](https://ansonli-dev.github.io/ai4se-tutorial/lesson-04/#/31)讲解工单如何跨会话实施、验证、评审和提交，以及何时暂停并交人决定。参见[工单编排速查表](slides/public/lesson-04-bmad-loop.md)。
 
 第五课从 [ADE 工作台](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/#/9) 讲到[八项能力对照](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/#/12)。[接手任务](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/#/14)可回查前四课的会话、检查、规格和推进权。[选型方法](https://ansonli-dev.github.io/ai4se-tutorial/lesson-05/#/29)说明准入条件与评分依据。
 
