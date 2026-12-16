@@ -26,7 +26,7 @@ title: "Agent 编排与运行"
 <figure class="chapter-art"><ProjectionImage src="/figures/chapters/temporal-processes.png" alt="同一工作流程跨三个进程执行。第一次在 C 中断，第二次在 D 中断，第三次完成 D 和 E。" /><figcaption><span>进程一在 C 中断。进程二从 C 继续，在 D 中断。进程三从 D 继续，完成 E。</span><a href="https://temporal.io/blog/what-is-durable-execution" target="_blank" rel="noopener">原图 · Tom Wheeler / Temporal</a></figcaption></figure>
 
 <!--
-第三课把规格与候选证据关联起来。会话结束后，推进者还要确定接下来由谁接手、满足什么条件才能继续。原图展示进程接续。工作项、会话和运行属于不同的记录，跨尝试延续责任需要单独登记。
+第三课用工单关联规格、候选和检查结果。工单是跟踪工作项的一种方式。同一工作项可以多次派工，每次尝试都要登记执行者、版本和结果，接手时先核对哪次仍然有效。原图展示的是同一工作流在不同进程中的接续。
 -->
 
 ---
@@ -182,11 +182,11 @@ title: "工作流读取有效规格"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/references/spec-kit-commands.png" alt="Spec Kit 原表列出规格、计划、任务、实施和复核命令，并注明可选的质量检查。" /><figcaption><a href="https://github.github.com/spec-kit/reference/agentic-sdd.html#command-overview" target="_blank" rel="noopener">原文截图 · GitHub Spec Kit · Command overview</a> · <a href="./figures/references/SPEC-KIT-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><p><b>沿第一列找命令</b>specify 定义需求，plan 制订方案，tasks 拆任务。实施后，converge 对照产物找遗漏。</p><p><b>课程补充 · 版本</b>工作流每一步都要指向已确认的规格。规格变化时，复核受影响的检查和决定。</p></aside>
+<aside><p><b>看中列的 Skill 名</b>左列是文档记法。analyze 在实施前查一致性，converge 在实施后补任务。</p><p><b>课程补充 · 接续条件</b>核对计划和任务引用的规格版本。条款更新后，先找出需要重验的部分。</p></aside>
 </div>
 
 <!--
-表格列出命令用途，执行顺序和可选检查见原文。规格定义预期行为与验收条件，工作流规定进入条件和退出分支。先确认步骤读取的规格版本，保留旧版证据，再判断是否需要重验。
+沿用第三课第 18 页的调用方式，Claude Code 在中列名称前加斜杠，Codex 加美元符号。表格按用途排列，analyze 虽在下方，实际在拆任务后、实施前按需运行。接手时若发现任务仍引用旧条款，先确认适用范围，再修订受影响的任务和检查。
 -->
 
 ---
@@ -297,11 +297,11 @@ title: "一次委派的输入、权限与回传"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/openai-codex-handoffs.png" alt="项目经理与不同执行角色之间双向交接，任务文件列在右侧，各执行角色通过下方 Codex MCP 使用工具。" /><figcaption><a href="https://developers.openai.com/cookbook/examples/codex/codex_mcp_agents_sdk/building_consistent_workflows_codex_cli_agents_sdk" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Multi-Agent Codex Workflow</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><p><b>上下交接</b>负责人把工作交给设计、前端、后端和测试。右侧列出资料，下方共用 Codex MCP。</p><p><b>课程补充 · 委派约定</b>派发时注明目标、资料版本、授权和暂停条件。回传时交付产物、证据与未决事项。</p></aside>
+<aside><p><b>上下交接</b>负责人把工作交给设计、前端、后端和测试。右侧列出资料，下方共用 Codex MCP。</p><p><b>课程补充 · 谁来验收</b>各角色只接收获准的资料与权限。负责人按任务核对回传的产物、证据和未决事项。</p></aside>
 </div>
 
 <!--
-图中各角色按约定交接控制权，执行角色完成后交回负责人。委派时明确哪些上下文可传递、哪些工具能调用。主方复核回传的证据，继续承担整体验收责任。转交批准权需要另行授权。
+第三课的一次委托已经限定了输入、权限和交回证据。这里要把这些约定分别落实到每个角色。图中执行者完成后交回负责人。共用工具不代表授权相同，转交执行权也不会自动转交批准权。工作项责任人仍须复核整体结果。
 -->
 
 ---
@@ -488,11 +488,11 @@ title: "局部通过后的集成验收"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/github-merge-queue.png" alt="合并队列按顺序列出待合入的变更。列表显示各项的排队状态，右侧显示队列统计。" /><figcaption><a href="https://github.blog/changelog/2023-02-08-pull-request-merge-queue-public-beta/" target="_blank" rel="noopener">原图 · GitHub · Merge queue</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" target="_blank" rel="noopener">检查条件</a></figcaption></figure>
-<aside><p><b>沿队列从上往下看</b>图中 8 项变更排队合入 main。每项都要与目标分支、排在它前面的变更一起检查。</p><ProjectionDetail source="/figures/references/github-merge-queue.png" :region="[195, 183, 462, 203]" alt="主分支合入队列有 8 项，当前失败数为 0" /><p><b>课程补充 · 组合验收</b>核对各产物版本和接口依赖。按共同目标复验组合行为，登记结果、缺口与责任人。</p></aside>
+<aside><p><b>沿队列从上往下看</b>图中 8 项变更排队合入 main。每项都要与目标分支、排在它前面的变更一起检查。</p><ProjectionDetail source="/figures/references/github-merge-queue.png" :region="[195, 183, 462, 203]" alt="主分支合入队列有 8 项，当前失败数为 0" /><p><b>课程补充 · 汇总责任</b>负责人核对每项产物来自哪次有效尝试，再按共同目标复验组合行为，登记缺口和接手人。</p></aside>
 </div>
 
 <!--
-图中是 GitHub 发布的队列界面。实际检查规则以仓库配置为准。即使各项单独通过，组合后仍可能冲突。依赖或队列顺序改变时，要重新识别候选，按当前组合决定哪些检查须重跑。
+图中是 GitHub 的队列界面，实际检查规则以仓库配置为准。第三课讲过重建组合候选。如果其中一项重新派工，负责人先将迟到回执归回旧尝试，再核对进入队列的实际版本。组合变化后，在新候选上重跑必需检查。
 -->
 
 ---
@@ -718,11 +718,11 @@ title: "BMad Loop 如何连续执行工单"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/bmad-loop-dashboard.png" alt="BMad Loop 看板顶部列出每项任务的阶段、开发与评审轮数，右下日志记录状态变化。" /><figcaption><a href="https://github.com/bmad-code-org/bmad-loop" target="_blank" rel="noopener">原图 · BMad Loop · Dashboard</a> · <a href="./figures/spec/BMAD-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><p><b>看工单的阶段</b>执行器逐项读取就绪工单，在新会话中调用 <code>bmad-build-auto</code>。下方是看板里的三种状态。</p><ProjectionDetail source="/figures/spec/bmad-loop-dashboard.png" :region="[1653, 418, 413, 155]" alt="阶段列最下方显示评审中、开发中和暂缓" /><p><b>先预览，再授权</b><code>bmad-loop validate</code> 预检，<code>bmad-loop run --dry-run</code> 预览。正式运行会提交代码。</p></aside>
+<aside><p><b>先认工单来源</b>图中用 Sprint 看板，第三课的 v7 工单树用 <code>tickets</code>。就绪项交给 <code>bmad-build-auto</code> 实施。</p><ProjectionDetail source="/figures/spec/bmad-loop-dashboard.png" :region="[1653, 418, 413, 155]" alt="阶段列最下方显示评审中、开发中和暂缓" /><p><b>工单树预览也会运行项目脚本</b><code>bmad-loop validate</code> 预检，<code>bmad-loop run --dry-run</code> 预览。正式执行可提交代码。</p></aside>
 </div>
 
 <!--
-第三课的 BMad Method 负责把要求整理成工单。独立执行器 BMad Loop 从就绪队列取工单，用 bmad-loop-setup 核对工作区隔离和重试上限。图示为 Sprint 模式，v7 工单树需另配。读 phase 列末三项，依次为评审中、开发中和暂缓。预算耗尽的工单暂缓处理。BMad Loop 尚在测试期。
+第三课用 BMad Method 整理工单。用 bmad-loop-setup 配置隔离和重试上限，执行器为就绪工单启动新会话。图中 phase 末三项是评审中、开发中和暂缓。Loop 仍在测试期。v7 工单树属实验功能，预览也会运行项目脚本，须先核对授权。
 
 资料　[BMad Loop](https://github.com/bmad-code-org/bmad-loop) · [bmad-build-auto](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build-auto/SKILL.md) · [bmad-loop-setup](https://github.com/bmad-code-org/bmad-loop/blob/main/skills/bmad-loop-setup/SKILL.md) · [BMad Loop · 工单树](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/tickets-guide.md)
 -->
@@ -862,7 +862,7 @@ title: "部署后的观察与结案"
 
 <div class="atlas wide paired-charts">
 <figure><ProjectionImage src="/figures/references/google-sre-rollout.webp" alt="直接发布后，整体 HTTP 500 错误比例上升至约两成。" /><figcaption><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 16-2</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · 直接发布</figcaption></figure><figure><ProjectionImage src="/figures/references/google-sre-canary.webp" alt="同一纵轴尺度下，金丝雀发布的整体错误比例接近底部。" /><figcaption><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 16-3</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · 金丝雀发布</figcaption></figure>
-<aside><p><b>总体错误率</b>左图直接发布后升至约 20%，右图小流量发布时接近 0。还要按版本检查候选本身。</p><p><b>课程补充 · 结案条件</b>在约定窗口复核恢复证据。仍有影响就登记范围与接手人，证据不足则继续观察。</p></aside>
+<aside><p><b>总体错误率</b>左图直接发布后升至约 20%，右图小流量发布时接近 0。还要按版本检查候选本身。</p><p><b>课程补充 · 结案条件</b>触及停止线先按授权止损。恢复证据不足就暂缓结案，登记剩余影响与接手人。</p></aside>
 </div>
 
 <!--

@@ -1,0 +1,130 @@
+﻿开发阶段,用途,来源,宿主或工具包,类型,名称或入口,具体作用,前提与注意事项,参考资料
+准备,查找与安装,内置,Claude Code,命令,/skills,按来源浏览已加载的技能,本地列表不列随附技能，要查命令表的 Skill 标记,https://code.claude.com/docs/en/skills#bundled-skills
+准备,查找与安装,内置,Claude Code,命令,/plugin install,按插件名安装扩展,核对来源与安装范围，技能可带插件前缀,https://code.claude.com/docs/en/commands
+准备,查找与安装,内置,Codex CLI,命令,/skills,浏览可用技能并选择,用 $ 点名，先核对技能来源,https://developers.openai.com/codex/cli/slash-commands/
+准备,查找与安装,内置,Codex CLI,Skill,$skill-installer,安装其他技能,确认仓库、安装路径及写入权限,https://developers.openai.com/codex/skills/
+准备,查找与安装,内置,OpenCode,工具,skill,按需读取 SKILL.md,自定义命令可能覆盖同名内置命令,https://opencode.ai/docs/skills/
+准备,查找与安装,内置,Oh My Pi,命令,/extensions,核对扩展与来源,区分已加载项和注册表安装项,https://omp.sh/docs/slash
+准备,查找与安装,内置,Oh My Pi,命令,/skills installed,查注册表安装项,不覆盖所有加载来源,https://omp.sh/docs/skills
+准备,查找与安装,内置,Oh My Pi,命令,/skills learned,查学习到的技能,按需复核内容和生效范围,https://omp.sh/docs/skills
+准备,查找与安装,内置,Oh My Pi,命令,/skill:<name>,显式选用技能,用实际名称替换占位符,https://omp.sh/docs/skills
+准备,查找与安装,外装,Matt Pocock,Skill,setup-matt-pocock-skills,配置工单系统、标签与文档位置,确认写入目标和发单权限,https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md
+准备,查找与安装,外装,pstack,Skill,/setup-pstack,为 pstack 选模型与预算,Cursor 先用 /add-plugin pstack 安装,https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md
+准备,查找与安装,外装,pstack,Skill,/poteto-mode,按需选择技能与操作手册,Cursor 回车只用于本条消息，Use as Mode 持续生效,https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode
+准备,查找与安装,外装,BMad Method,工作流,bmad setup,初始化已安装的模块,按安装方式选择前缀，先核对目标仓库,https://docs.bmad-method.org/start/install-bmad/
+准备,查找与安装,外装,BMad Method,工作流,bmad status,核对模块与版本,区分项目配置与用户级安装,https://docs.bmad-method.org/start/install-bmad/
+准备,核对项目约束,内置,Claude Code,命令,/memory,查看或编辑项目约定,编辑前确认作用范围和权限,https://code.claude.com/docs/en/commands
+准备,核对项目约束,内置,Claude Code,命令,/init,起草 CLAUDE.md,先读已有约定，写入后复核差异,https://code.claude.com/docs/en/commands
+准备,核对项目约束,内置,Codex CLI,命令,/init,引导配置 AGENTS.md,先读已有约定，写入后复核差异,https://developers.openai.com/codex/cli/slash-commands/
+准备,核对项目约束,内置,OpenCode,命令,/init,引导配置 AGENTS.md,先读已有约定，写入后复核差异,https://opencode.ai/docs/cli/tui
+准备,核对项目约束,内置,Oh My Pi,命令,/init,引导配置 AGENTS.md,先读已有约定，写入后复核差异,https://omp.sh/docs/slash
+准备,核对项目约束,内置,Claude Code,命令,/permissions,核对权限与审批范围,更改审批规则前确认授权,https://code.claude.com/docs/en/commands
+准备,核对项目约束,内置,Codex CLI,命令,/permissions,核对权限与审批范围,更改审批规则前确认授权,https://developers.openai.com/codex/cli/slash-commands/
+准备,核对项目约束,外装,Spec Kit,Skill,/speckit-constitution,写明项目级工程原则,按团队约定复核规则及生效范围,https://github.github.com/spec-kit/reference/agentic-sdd.html
+准备,核对项目约束,外装,BMad Method,Skill,bmad-project-context,汇总已有工程规则与检查入口,先对照仓库实际约定和测试命令,https://docs.bmad-method.org/reference/skills-and-agents/
+计划,查现状与影响,内置,OpenCode,子代理,Explore,只读查找相关实现,查代码能确认现状，业务取舍交确认人,https://opencode.ai/docs/agents/
+计划,查现状与影响,外装,pstack,Skill,/how,查当前行为怎样实现,交回入口、调用链和数据变化,https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md
+计划,查现状与影响,外装,pstack,Skill,/why,追溯历史决策,只读获准资料，区分已有依据与推断,https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md
+计划,查现状与影响,外装,pstack,Skill,/blast-radius,追查受旧行为影响的调用方,用实际检查验证兼容性假设,https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md
+计划,查现状与影响,外装,OpenSpec,Skill,/openspec-explore,对照当前规格与实现,点明此次应保留的行为,https://openspec.dev/docs/skills
+计划,澄清目标,内置,Claude Code,命令,/plan,进入计划模式,提交计划后确认范围与检查入口,https://code.claude.com/docs/en/commands
+计划,澄清目标,内置,Codex CLI,命令,/plan,进入计划模式,先确认边界、争议项和验收口径,https://developers.openai.com/codex/cli/slash-commands/
+计划,澄清目标,内置,Oh My Pi,命令,/plan,进入计划模式,暂停不等于退出，设目标前先完全退出计划模式,https://omp.sh/docs/plan
+计划,澄清目标,内置,OpenCode,命令,/agents,选择 Plan 或 Build,计划确认且获准执行后才切回 Build,https://opencode.ai/docs/cli/tui
+计划,澄清目标,外装,Matt Pocock,Skill,grill-with-docs,逐项追问需求分歧,先看代码，更新术语与决策记录前核对范围,https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md
+计划,澄清目标,外装,Superpowers,Skill,brainstorming,比较设计取舍,先确认设计，未获批不改代码,https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md
+计划,澄清目标,外装,BMad Method,角色,bmad-agent-pm,明确需求、目标和排除项,确认成功条件和负责决策的人,https://docs.bmad-method.org/reference/skills-and-agents/
+设计,起草规格,内置,Claude Code,命令,/branch,分出对话讨论不同方案,不会自动隔离工作区,https://code.claude.com/docs/en/commands
+设计,起草规格,内置,Codex CLI,命令,/fork,基于当前讨论另开会话,对话分叉不隔离文件,https://developers.openai.com/codex/cli/slash-commands/
+设计,起草规格,外装,Matt Pocock,Skill,to-spec,整理规格并创建工单,会写入工单系统，只需草稿时先不用,https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md
+设计,起草规格,外装,Spec Kit,Skill,/speckit-specify,写出行为规格和验收条件,核对 spec.md 中的范围和观察位置,https://github.github.com/spec-kit/integrations/claude.html
+设计,起草规格,外装,Spec Kit,Skill,/speckit-clarify,澄清含糊的规格条款,确认答案后写回同一份规格,https://github.github.com/spec-kit/reference/agentic-sdd.html
+设计,起草规格,外装,OpenSpec,Skill,/openspec,按意图选择变更流程,2.2 起需更新技能，核对实际选中的步骤,https://github.com/Fission-AI/OpenSpec/blob/main/CHANGELOG.md#220
+设计,起草规格,外装,OpenSpec,Skill,/openspec-propose,为已有行为提出增量变更,审查新增、修改和删除的条款,https://openspec.dev/docs/quickstart
+设计,审查方案,内置,Oh My Pi,命令,/plan-review,重新打开当前计划供批注,限计划模式，核对计划版本,https://omp.sh/docs/review
+设计,审查方案,外装,pstack,Skill,/architect,从调用方审接口与类型,确认输入、输出及模块边界,https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md
+设计,审查方案,外装,Spec Kit,Skill,/speckit-plan,将行为规格转成实施方案,查 plan.md 中的接口、依赖和技术约束,https://github.github.com/spec-kit/reference/agentic-sdd.html
+设计,审查方案,外装,Spec Kit,Skill,/speckit-checklist,检查需求质量,表述完整不能代替测试结果,https://github.github.com/spec-kit/reference/agentic-sdd.html
+设计,审查方案,外装,OpenSpec,Skill,/openspec-update-change,修订进行中的提案和计划,逐份确认，修改提案不等于实施,https://openspec.dev/docs/skills
+设计,审查方案,外装,BMad Method,角色,bmad-agent-architect,核对跨模块架构决定,关注接口、迁移与恢复条件,https://docs.bmad-method.org/reference/skills-and-agents/
+设计,拆任务与查漏,外装,Matt Pocock,Skill,to-tickets,将规格按可验收行为拆成工单,标明父项和阻塞项，发单需授权,https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md
+设计,拆任务与查漏,外装,Superpowers,Skill,writing-plans,为每项任务写出步骤与检查,每步注明文件、预期及验证命令,https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md
+设计,拆任务与查漏,外装,Spec Kit,Skill,/speckit-tasks,按实施计划创建任务清单,在 tasks.md 里逐条回查验收条件,https://github.github.com/spec-kit/reference/agentic-sdd.html
+设计,拆任务与查漏,外装,Spec Kit,Skill,/speckit-analyze,对照规格、计划和任务,生成任务清单后再查遗漏与冲突,https://github.github.com/spec-kit/reference/agentic-sdd.html
+设计,拆任务与查漏,外装,BMad Method,角色,bmad-agent-po,把需求拆成有依赖的故事,核对就绪条件和验收依据,https://docs.bmad-method.org/reference/skills-and-agents/
+构建,控制执行,内置,Claude Code,命令,/goal,用完成条件持续推进,只看会话证据，clear 清除。先查工作区信任与钩子,https://code.claude.com/docs/en/goal
+构建,控制执行,内置,Codex CLI,命令,/goal,用完成条件持续推进,pause 暂停，resume 继续，clear 清除,https://developers.openai.com/codex/cli/slash-commands/
+构建,控制执行,内置,OpenCode,命令,/goal,用完成条件持续推进,先确认服务端支持，pause 暂停，resume 继续，clear 清除,https://github.com/anomalyco/opencode/blob/dev/packages/core/src/plugin/goal.ts
+构建,控制执行,内置,Oh My Pi,命令,/goal,用完成条件持续推进,先退出计划模式。show 看进度，budget 含已用量，drop 移除,https://omp.sh/docs/goal
+构建,控制执行,内置,Oh My Pi,命令,/loop,按次数、时长或退出码重复,次数从首轮后算起，--until 返回 0 停止，--while 相反,https://omp.sh/docs/goal
+构建,控制执行,外装,Superpowers,Skill,executing-plans,按已批准计划连续实施,整分支复核，无法委派时说明自审范围,https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md
+构建,控制执行,外装,BMad Method,Skill,bmad-build,实施和验证单项变更,通过后会本地提交，推送和开 PR 另需授权,https://docs.bmad-method.org/build/build-a-change/
+构建,实施与测试,内置,Claude Code,Skill,/run,启动并操作应用,观察真实行为，测试断言需要另写,https://code.claude.com/docs/en/skills#run-and-verify-your-app
+构建,实施与测试,内置,Claude Code,Skill,/run-skill-generator,记录复杂启动步骤,会生成并提交项目技能，先核授权,https://code.claude.com/docs/en/skills#run-and-verify-your-app
+构建,实施与测试,外装,Matt Pocock,Skill,implement,实现一张工单并验证,提交到当前分支，复核后另交修复,https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md
+构建,实施与测试,外装,Matt Pocock,Skill,tdd,用一条失败断言驱动实现,先确认失败原因，重构后复跑,https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md
+构建,实施与测试,外装,pstack,Skill,/tdd,用回归测试驱动缺陷修复,先确认根因和快速本地测试入口,https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md
+构建,实施与测试,外装,Superpowers,Skill,test-driven-development,先验失败再做最小实现,失败必须来自目标行为缺失,https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md
+构建,实施与测试,外装,Spec Kit,Skill,/speckit-implement,按依赖实施任务,复核授权、条款和覆盖范围,https://github.github.com/spec-kit/reference/agentic-sdd.html
+构建,实施与测试,外装,Spec Kit,Skill,/speckit-converge,追加尚未完成的工作,复核新增任务与原规格的关系,https://github.github.com/spec-kit/reference/agentic-sdd.html
+构建,实施与测试,外装,OpenSpec,Skill,/openspec-apply-change,实施增量并记录进度,逐项留实测结果,https://openspec.dev/docs/skills
+构建,实施与测试,外装,BMad Method,Skill,bmad-qa-generate-e2e-tests,为已有行为补充验证,复查 API 或端到端断言,https://docs.bmad-method.org/reference/skills-and-agents/
+构建,并行与隔离,内置,Claude Code,命令,/tasks,管理后台任务,确认任务归属、依赖和写入范围,https://code.claude.com/docs/en/commands
+构建,并行与隔离,内置,Codex CLI,命令,/agents,切换目标会话,确认任务归属、依赖和写入范围,https://developers.openai.com/codex/cli/slash-commands/
+构建,并行与隔离,内置,Codex CLI,命令,/subagents,查看子线程,确认任务归属、依赖和写入范围,https://developers.openai.com/codex/cli/slash-commands/
+构建,并行与隔离,内置,Oh My Pi,命令,/jobs,查看后台工作,确认任务归属、依赖和写入范围,https://omp.sh/docs/slash
+构建,并行与隔离,内置,Claude Code,Skill,/batch,将同类改动分到不同工作区,批准拆分后可修改、测试和开 PR,https://code.claude.com/docs/en/commands
+构建,并行与隔离,外装,Matt Pocock,Skill,implement-spec,按整份规格的任务图分派,会创建 PR、合并或更新工单，先核对权限,https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md
+构建,并行与隔离,外装,pstack,Skill,/arena,比较同一个问题的多种解法,先固定共同的评判标准,https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md
+构建,并行与隔离,外装,pstack,Skill,/swarm,分派多份工作并汇总,明确分工及汇总负责人,https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md
+构建,并行与隔离,外装,Superpowers,Skill,using-git-worktrees,隔离工作目录,确认分支策略，先跑基线,https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/SKILL.md
+构建,并行与隔离,外装,Superpowers,Skill,subagent-driven-development,逐项分派给新上下文,先审单项，再复核整分支,https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md
+评审,圈定差异,内置,Claude Code,命令,/diff,查看工作区差异,核对基线，另查未跟踪文件,https://code.claude.com/docs/en/commands
+评审,圈定差异,内置,Codex CLI,命令,/diff,查看工作区差异,核对基线，另查未跟踪文件,https://developers.openai.com/codex/cli/slash-commands/
+评审,圈定差异,内置,Oh My Pi,命令,/git,查差异与暂存区,也能暂存或提交，先看操作范围,https://omp.sh/docs/slash
+评审,圈定差异,外装,Superpowers,Skill,requesting-code-review,发起独立评审,交给评审者计划、起止提交和检查结果,https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md
+评审,圈定差异,外装,BMad Method,Skill,bmad-walkthrough,引导责任人分段查看差异,标记仍待核实的部分,https://docs.bmad-method.org/reference/skills-and-agents/
+评审,独立找错,内置,Claude Code,Skill,/code-review,检查当前改动引入的缺陷,先查同名覆盖，内置版加 --fix 会改代码,https://code.claude.com/docs/en/code-review-local
+评审,独立找错,内置,Claude Code,命令,/security-review,查看分支的安全风险,需要 origin，核对远端默认分支,https://code.claude.com/docs/en/commands
+评审,独立找错,内置,Codex CLI,命令,/review,按选择的范围审查,区分工作区、指定提交、相对基线,https://github.com/openai/codex/blob/main/codex-rs/tui/src/chatwidget/review_popups.rs
+评审,独立找错,内置,OpenCode,命令,/review,核对未提交改动,默认审本地，注意自定义覆盖,https://github.com/anomalyco/opencode/blob/dev/packages/core/src/plugin/command/review.txt
+评审,独立找错,内置,Oh My Pi,命令,/review,审本地差异、提交或 PR,固定受审提交，复核目标是否更新,https://omp.sh/docs/review
+评审,独立找错,外装,Matt Pocock,Skill,code-review,独立核对规范和预期行为,缺规格时明确标记行为未审,https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md
+评审,独立找错,外装,BMad Method,Skill,bmad-code-review,快速或多视角查缺陷,仅要报告选 no-code，非交互可能自动修复,https://docs.bmad-method.org/build/review-a-change/
+评审,复现与复验,内置,Oh My Pi,命令,/annotate,将人工批注交回,核对批注针对的版本,https://omp.sh/docs/review
+评审,复现与复验,内置,Claude Code,Skill,/verify,运行应用验证行为,可能写入同名项目技能，运行后重查工作区,https://code.claude.com/docs/en/skills#run-and-verify-your-app
+评审,复现与复验,内置,Claude Code,Skill,/simplify,检查并执行代码清理,会改代码，纯只读评审不要用,https://code.claude.com/docs/en/commands
+评审,复现与复验,外装,pstack,Skill,/interrogate,独立复跑并尝试反例,只报可验证的问题，修复交实现者,https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md
+评审,复现与复验,外装,Superpowers,Skill,receiving-code-review,处理有争议的评审意见,先验证，再修复或提出反证,https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md
+评审,复现与复验,外装,Superpowers,Skill,verification-before-completion,提交结论前重跑验证,检查命令、版本、退出码和完整输出,https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md
+评审,复现与复验,外装,OpenSpec,Skill,/openspec-verify-change,检查实现与计划的一致性,可选流程，未默认安装，仍须跑测试,https://openspec.dev/docs/profiles
+发布,交付分支,内置,Oh My Pi,命令,/commit,提交会话及子代理的改动,先查暂存区和目标分支,https://omp.sh/docs/slash
+发布,交付分支,外装,Superpowers,Skill,finishing-a-development-branch,确认测试并选择分支处置,合入、开 PR 或清理都要确认授权,https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md
+发布,交付分支,外装,pstack,操作手册,shipping,逐层合入已独立验证的 PR,依赖云端验证，可能改写和推送分支,https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/shipping.md
+发布,跟进检查,内置,Oh My Pi,命令,/green,尝试修复 CI 并推送,可能移动并推送标签，只查状态时不用,https://omp.sh/docs/review
+发布,跟进检查,内置,Claude Code,Skill,/loop,在会话中重复执行提示,只读查询要限定范围、间隔和停止条件,https://code.claude.com/docs/en/commands
+发布,跟进检查,外装,pstack,操作手册,babysit,跟进冲突、讨论与 CI,check 只查一次，drive 可推进到可合入,https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/babysit.md
+维护,复现故障,内置,OpenCode,命令,/undo,撤销上一轮消息及相关改动,操作前核对受影响的文件,https://opencode.ai/docs/cli/tui
+维护,复现故障,内置,OpenCode,命令,/redo,恢复上次撤销的改动,先检查当前工作区,https://opencode.ai/docs/cli/tui
+维护,复现故障,内置,Claude Code,命令,/rewind,回到支持的会话或文件检查点,无法撤销已部署的变更,https://code.claude.com/docs/en/commands
+维护,复现故障,内置,Claude Code,Skill,/doctor,诊断宿主配置和扩展,先读诊断再决定是否修复,https://code.claude.com/docs/en/skills#bundled-skills
+维护,复现故障,内置,Claude Code,Skill,/debug,读取会话调试日志,排查宿主自身，临时记录从开启时开始,https://code.claude.com/docs/en/skills#bundled-skills
+维护,复现故障,外装,Matt Pocock,Skill,diagnosing-bugs,稳定复现并缩小故障范围,先保留原入口、输入和失败信号,https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md
+维护,复现故障,外装,pstack,操作手册,bug-fix,按复现、定位、修复和复测排障,先排除不同解释，再写回归检查,https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md
+维护,交接与恢复,内置,Claude Code,命令,/context,查上下文占用,接手后复核授权、当前提交和原始记录,https://code.claude.com/docs/en/commands
+维护,交接与恢复,内置,Claude Code,命令,/compact,压缩会话内容,接手后复核授权、当前提交和原始记录,https://code.claude.com/docs/en/commands
+维护,交接与恢复,内置,Codex CLI,命令,/compact,压缩会话内容,接手后复核授权、当前提交和原始记录,https://developers.openai.com/codex/cli/slash-commands/
+维护,交接与恢复,内置,Claude Code,命令,/resume,恢复对话,接手后复核授权、当前提交和原始记录,https://code.claude.com/docs/en/commands
+维护,交接与恢复,内置,Codex CLI,命令,/resume,恢复对话,接手后复核授权、当前提交和原始记录,https://developers.openai.com/codex/cli/slash-commands/
+维护,交接与恢复,内置,OpenCode,命令,/sessions,选择会话,接手后复核授权、当前提交和原始记录,https://opencode.ai/docs/cli/tui
+维护,交接与恢复,内置,OpenCode,命令,/new,新建会话,接手后复核授权、当前提交和原始记录,https://opencode.ai/docs/cli/tui
+维护,交接与恢复,内置,Oh My Pi,命令,/tree,切换会话分支,接手后复核授权、当前提交和原始记录,https://omp.sh/docs/slash
+维护,交接与恢复,内置,Oh My Pi,命令,/fork,复制会话,接手后复核授权、当前提交和原始记录,https://omp.sh/docs/slash
+维护,交接与恢复,内置,Oh My Pi,命令,/handoff,生成交接摘要并压缩,接手后复核授权、当前提交和原始记录,https://omp.sh/docs/slash
+维护,更新规格,外装,OpenSpec,Skill,/openspec-sync-specs,将增量同步到现行规格,变更仍在进行中时可只同步,https://openspec.dev/docs/skills
+维护,更新规格,外装,OpenSpec,Skill,/openspec-archive-change,归档已验收的变更,确认是否同步，核对现行规格和归档差异,https://github.com/Fission-AI/OpenSpec/blob/main/skills/openspec-archive-change/SKILL.md
+维护,复盘与改进,内置,Codex CLI,Skill,$skill-creator,创建或更新技能,先确定失败标准和复测范围,https://developers.openai.com/codex/skills/
+维护,复盘与改进,外装,pstack,Skill,/reflect,把反复纠正的步骤写回技能,获准后改可编辑副本，保留缓存原件,https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md
+维护,复盘与改进,外装,pstack,操作手册,eval,对比提示或技能改动,固定评判标准，匿名比较输出,https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md
+维护,复盘与改进,外装,Matt Pocock,Skill,retro,从会话提炼项目改进建议,优先修复导航、规则或可自动化检查,https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md
+维护,复盘与改进,外装,BMad Method,Skill,bmad-retrospective,按整个 Epic 回顾交付,用需求与证据决定接受、补做或重排,https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-retrospective/SKILL.md

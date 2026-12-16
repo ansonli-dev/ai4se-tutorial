@@ -68,3 +68,20 @@ for (const asset of assets) {
   }
 }
 console.log(assets.size, 'referenced assets verified across all courses')
+
+// The slide and the spreadsheet download share the same plain CSV records.
+const catalog = 'lesson-03-skills.csv'
+const csv = read('slides/public/' + catalog)
+assert.equal(read('dist/lesson-03/' + catalog), csv, 'Rebuild the downloadable catalog')
+const [, ...records] = csv.trim().split(/\r?\n/)
+const names = new Set()
+for (const line of records) {
+  const fields = line.split(',')
+  assert.ok(fields.length === 9 && fields.every(Boolean) && !line.includes('"'), line)
+  const [, , origin, tool, , name, , , url] = fields
+  assert.ok(['内置', '外装'].includes(origin) && url.startsWith('https://'), line)
+  const key = tool + ' ' + name
+  assert.ok(!names.has(key), 'Duplicate catalog entry ' + key)
+  names.add(key)
+}
+console.log(names.size, 'distinct command and skill entries verified')

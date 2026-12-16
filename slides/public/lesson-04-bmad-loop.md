@@ -1,6 +1,6 @@
 # 第 04 课 · 用 BMad Loop 编排工单
 
-对应第 31–33 页。先用 BMad Method 确认工单的目标、依赖和验收条件。Loop 读取就绪项，编排隔离执行、验证、按策略评审和提交。需求争议、合入政策及生产授权由各自的责任人处理。
+对应第四课第 31–33 页。接续[第三课的 BMad Method](./lesson-03-quickref.md)时，先核对工单目标、依赖、有效规格和验收入口。Loop 选取就绪项，编排实施、验证、评审和提交。接受哪版结果、能否合入及是否部署，分别按项目授权决定。
 
 ## 选对安装路径
 
@@ -10,15 +10,15 @@
 uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
 ```
 
-- **Sprint 路径**　确认 Method 版本与 `bmad-build-auto` 的兼容性。项目内用 `bmad-loop init` 配套安装技能、钩子和策略。检查 `sprint-status.yaml` 中的就绪状态。
-- **v7 工单树路径**　依下面的模块流程安装，在策略中选用 tickets。不要把 Sprint 看板当作工单树的输入。
+- **Sprint 看板（第四课原图）**　确认 Method 版本与 `bmad-build-auto` 的兼容性。项目内用 `bmad-loop init` 配套安装技能、钩子和策略。检查 `sprint-status.yaml` 中的就绪状态。
+- **v7 工单树（第三课路径）**　按[模块配置指南](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/setup-guide.md)在终端用 `npx skills add bmad-code-org/bmad-loop` 安装，再在会话中执行 `/bmad setup bmad-loop` 和 `/bmad-loop-setup`。由 `bmad-agent-po` 准备工单树，在 `.bmad-loop/policy.toml` 的 `[stories]` 下配置 `source = "tickets"`。
 
 ## 预检、试排和运行
 
-[BMad Loop](https://github.com/bmad-code-org/bmad-loop) 是含配套 Skill 的独立执行器，处于测试期。固定版本并检查适配的终端、工作区隔离、验证命令和重试预算。先完成 Method 项目配置。v7 的[工单树模式](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/tickets-guide.md)仍属实验功能，勿直接套用默认 Sprint 配置。
+[BMad Loop](https://github.com/bmad-code-org/bmad-loop) 处于测试期。先检查版本、终端适配、工作区隔离、项目验证命令和重试预算。v7 的[工单树模式](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/tickets-guide.md)仍属实验功能。
 
-1. v7 项目按[配置指南](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/setup-guide.md)安装 Loop 模块。可在终端用 `npx skills add bmad-code-org/bmad-loop` 安装，再在会话中执行 `/bmad setup bmad-loop` 和 `/bmad-loop-setup`。使用工单树时在 `.bmad-loop/policy.toml` 的 `[stories]` 下配置 `source = "tickets"`。
-2. 在终端逐条预检，确认会派发哪些工单。后一个命令只打印执行计划。
+1. v7 项目另查 `_bmad/custom/config.user.toml` 中 `active_initiative` 指向的目录。工单树模式要求使用仓库存储（`repo`），不支持从外部跟踪系统直接取单。确认获准执行项目脚本后，可用 `bmad-loop validate --probes` 检查工单脚本能力。
+2. 在终端预检并预览派发计划。`--dry-run` 不启动编码会话，但在工单树模式下会执行项目的 `tickets.py` 和相关配置脚本。
 
 ```sh
 bmad-loop validate
@@ -30,7 +30,7 @@ bmad-loop run --dry-run
 
 ## 用同一张工单核对每次尝试
 
-[官方执行顺序](https://github.com/bmad-code-org/bmad-loop#how-a-story-flows)中，执行器保存工单状态和轮次。开发和评审可以在不同的临时会话中运行。
+[官方 Sprint 流程](https://github.com/bmad-code-org/bmad-loop#how-a-story-flows)把开发和评审安排在不同的临时会话中。交接时把工单、尝试编号、受检版本与原始报告关联起来。迟到的回执归入原尝试，先核对当前候选再作决定。
 
 | 阶段 | 检查什么 | 不满足时 |
 | --- | --- | --- |
