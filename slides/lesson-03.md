@@ -21,9 +21,9 @@ title: "用 Agent 做规格驱动开发"
 
 ::default::
 
-<div class="cover-copy"><p>交接时，核对规格和受检版本。</p><p>用已确认的行为规格指导实现与验收。影响多方、边界有争议或风险高时正式维护规格。小改动可以合并记录规格与设计。</p></div>
+<div class="cover-copy"><p>交接时，核对规格<br>和受检版本。</p><p>用已确认的行为规格指导实现与验收。影响多方、边界有争议或风险高时正式维护规格。小改动可以合并记录规格与设计。</p></div>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/anthropic-sdlc-bottleneck.png" alt="上下两排沿六个阶段对照。作者将引入 Agent 后缩短的构建阶段标为橙色，前后仍保留需求、评审和发布。" /><figcaption><span>上下对照橙色构建段，再看前后还需哪些交接。</span><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#code-is-no-longer-the-bottleneck" target="_blank" rel="noopener">原图 · Anthropic</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/anthropic-sdlc-bottleneck.png" alt="上下两排沿六个阶段对照。作者将引入 Agent 后缩短的构建阶段标为橙色，前后仍保留需求、评审和发布。" /><figcaption><span>对照橙色构建段。构建提速后，需求、评审和发布仍需交接。</span><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#code-is-no-longer-the-bottleneck" target="_blank" rel="noopener">原图 · Anthropic</a></figcaption></figure>
 
 <!--
 项目已经提供检查。本课沿一次变更的交接关系，说明检查为何适用、实际验证哪个版本、条件变化后谁重新确认。图中的阶段宽度表达作者的判断，不能据此估算项目提速比例。
@@ -84,9 +84,9 @@ title: "Plan · 确认变更意图"
 
 # 确认变更意图
 
-<p class="course-lead">确定现状、目标，以及有权确认边界的人。</p>
+<p class="course-lead">明确现状、目标，<br>以及有权确认边界的人。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-user-story.png" alt="用户故事顶部显示标题和经办人。描述、验收条件及讨论分别记录在左侧。" /><figcaption><span>标题已填。描述和验收条件还有哪些空白？</span><a href="https://learn.microsoft.com/en-us/azure/devops/boards/work-items/guidance/agile-process-workflow?view=azure-devops#define-user-stories" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure Boards</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-user-story.png" alt="用户故事顶部显示标题和经办人。描述、验收条件及讨论分别记录在左侧。" /><figcaption><span>左上方已有标题，下方的描述<br>和验收条件仍为空白。</span><a href="https://learn.microsoft.com/en-us/azure/devops/boards/work-items/guidance/agile-process-workflow?view=azure-devops#define-user-stories" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure Boards</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
 
 <!--
 受理意图后，将已确认部分和仍需决定的问题分别交给设计阶段。经办人和有权确认变更的人需要分别核实。
@@ -133,7 +133,7 @@ title: "待决问题与确认人"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/anthropic-intent-draft.png" alt="意图文档标为草稿。约束限定认证方式，末尾另列第三方定损员是否需要访问权限。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s1:~:text=Capture%20as%20intent.md" target="_blank" rel="noopener">原文截图 · Anthropic · intent.md</a></figcaption></figure>
-<aside><p><b>从上往下读</b>开头标明草稿。末尾仍在问第三方定损员是否也需访问。</p><p><b>课程补充 · 谁来定</b>已确认且独立的部分可继续设计。受影响部分等授权人裁定，记录依据与生效版本。</p></aside>
+<aside><p><b>从上往下读</b>开头标明草稿。已限定沿用现有认证，第三方定损员是否需要访问仍待确认。</p><p><b>课程补充 · 谁来定</b>已确认且独立的部分可继续设计。受影响部分等授权人裁定，记录依据与生效版本。</p></aside>
 </div>
 
 <!--
@@ -142,7 +142,7 @@ title: "待决问题与确认人"
 
 ---
 layout: explain
-class: course-section
+class: course-section portrait-art dark-art
 title: "Design · 确认行为规格"
 ---
 
@@ -152,9 +152,9 @@ title: "Design · 确认行为规格"
 
 # 确认行为规格
 
-<p class="course-lead">把受理意图转成可复查、可引用的行为边界。</p>
+<p class="course-lead">把受理意图转成可复查、<br>可引用的行为边界。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/kiro-refining-requirements.png" alt="左侧五条验收条件经修订变为右侧八条。原图底端区分两条不变、三条修订和三条新增。" /><figcaption><span>从五条到八条，先看底部的保留、修订与新增。</span><a href="https://kiro.dev/blog/deep-spec-analysis/#refinement-getting-requirements-to-the-right-level-of-detail" target="_blank" rel="noopener">原图 · Kiro · Requirements analysis</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/kiro-refining-requirements.png" alt="左侧五条验收条件经修订变为右侧八条。原图底端区分两条不变、三条修订和三条新增。" /><figcaption><span>验收条件从左侧 5 条变为右侧 8 条。<br>灰色保留 2 条，黄色修订 3 条，<br>绿色新增 3 条。</span><a href="https://kiro.dev/blog/deep-spec-analysis/#refinement-getting-requirements-to-the-right-level-of-detail" target="_blank" rel="noopener">原图 · Kiro · Requirements analysis</a></figcaption></figure>
 
 <!--
 先明确哪份记录有效，再把行为、方案与交接所需的证据连接起来。
@@ -235,7 +235,7 @@ title: "技术方案的内容与深度"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "契约、状态转换与恢复"
 ---
 
@@ -243,11 +243,11 @@ title: "契约、状态转换与恢复"
 
 <p class="course-topic">第 03 课　/　Design · 确认行为规格</p>
 
-# 契约、状态转换与恢复
+# 契约、<br>状态转换与恢复
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/spec/aws-idempotent-response.png" alt="首次响应未送达。客户端用相同标识 123 重试，服务端查到已完成的操作并返回语义等价的结果。" /><figcaption><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" target="_blank" rel="noopener">原图 · AWS Builders’ Library · 幂等请求</a></figcaption></figure>
 <aside><p><b>沿红叉向下读</b>首次响应丢失。重试沿用标识 123，服务端核对记录，返回等价结果。</p><p><b>课程补充 · 恢复前</b>先查目标端。已生效就补记，效果未知且防重无保障就暂停查证。</p></aside>
 </div>
@@ -276,7 +276,7 @@ title: "设计评审后的交接产物"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/kiro-quick-plan.png" alt="从澄清到需求、设计和任务，右端评审可通过或要求修订，下方标出按影响更新产物的回路。" /><figcaption><a href="https://kiro.dev/blog/faster-smarter-specs/#fast-track-specs-with-quick-plan-mode" target="_blank" rel="noopener">原图 · Kiro · Quick Plan</a></figcaption></figure>
-<aside><p><b>从左读到评审</b>需求、设计和任务生成后，统一评审。需要修订时，回查右下方的更新范围。</p><p><b>课程补充 · 交接</b>注明获批版本、检查入口和接收人。待决项标明阻塞范围。</p></aside>
+<aside><p><b>从左读到评审</b>黄色两端由人澄清和评审，紫色三步生成需求、设计和任务。右下绿框只更新受影响的产物。</p><ProjectionDetail source="/figures/spec/kiro-quick-plan.png" :region="[1856, 995, 501, 127]" alt="只重新生成受影响的产物" /><p><b>课程补充 · 交接</b>注明获批版本、检查入口和接收人。待决项标明阻塞范围。</p></aside>
 </div>
 
 <!--
@@ -287,7 +287,7 @@ title: "设计评审后的交接产物"
 
 ---
 layout: explain
-class: course-section
+class: course-section wide-art
 title: "Build · 拆分任务与实现"
 ---
 
@@ -297,9 +297,9 @@ title: "Build · 拆分任务与实现"
 
 # 拆分任务与实现
 
-<p class="course-lead">从已确认规格进入可独立核对的实施批次。</p>
+<p class="course-lead">依据已确认的规格拆分批次，<br>每批都能独立核对。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-boards-develop.png" alt="看板将待办、分析、开发和测试分列，红箭头指向刚移入开发列的工作。" /><figcaption><span>红箭头指向开发列，交付版本还要另查。</span><a href="https://learn.microsoft.com/en-us/azure/devops/boards/work-items/guidance/agile-process-workflow?view=azure-devops#update-status-with-the-board-or-taskboard" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure Boards</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-boards-develop.png" alt="看板将待办、分析、开发和测试分列，红箭头指向刚移入开发列的工作。" /><figcaption><span>红箭头从分析列指向开发列。<br>交付版本还要另查。</span><a href="https://learn.microsoft.com/en-us/azure/devops/boards/work-items/guidance/agile-process-workflow?view=azure-devops#update-status-with-the-board-or-taskboard" target="_blank" rel="noopener">原图 · Microsoft Azure Boards</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
 
 <!--
 先确定批次与依赖，再限定委托范围，最后在授权边界内做改动并复跑。看板列表示工作状态，不能替代提交和检查记录。
@@ -321,7 +321,7 @@ title: "实施计划的批次边界"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/anthropic-plan-proof.png" alt="实施计划列出修改文件和三步顺序，先加接口，再接入面板和导航。下方列有风险、测试和截图依据。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s3:~:text=What%20it%20looks%20like%20%28plan.md%29" target="_blank" rel="noopener">原文截图 · Anthropic · plan.md</a></figcaption></figure>
-<aside><p><b>先读顺序，再读证据</b>接口先行，面板和导航随后接入。末尾列出测试与截图要求。</p><p><b>课程补充 · 划分批次</b>按可独立核验的产物分批。后续工作依赖的产物通过检查后才能接续。</p></aside>
+<aside><p><b>先读顺序，再读证据</b>先加接口，再接面板和导航。末尾要求测试覆盖四种状态，截图与获批设计一致。</p><p><b>课程补充 · 划分批次</b>按可独立核验的产物分批。后续工作依赖的产物通过检查后才能接续。</p></aside>
 </div>
 
 <!--
@@ -344,7 +344,7 @@ title: "批次依赖与并行条件"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/kiro-parallel-waves.png" alt="右侧时间轴向下。八项任务分四批，中间两批可并行的任务分别连接各自依赖，最后汇入集成测试。" /><figcaption><a href="https://kiro.dev/blog/faster-smarter-specs/#run-tasks-in-parallel" target="_blank" rel="noopener">原图 · Kiro · Parallel Task Execution</a></figcaption></figure>
-<aside><p><b>沿时间轴向下读</b>Wave 1 三项并行。后续任务等各自依赖就绪，最后汇入集成测试。</p><p><b>课程补充 · 并行条件</b>接口稳定、写入相容、可独立验证。汇合后复验组合行为。</p></aside>
+<aside><p><b>沿时间轴向下读</b>第二行的路由、认证和校验可并行。后续任务各等自己的依赖，最后汇入集成测试。</p><ProjectionDetail source="/figures/spec/kiro-parallel-waves.png" :region="[829, 974, 565, 240]" alt="两条依赖线汇入集成测试" /><p><b>课程补充 · 并行条件</b>接口稳定、写入相容、可独立验证。汇合后复验组合行为。</p></aside>
 </div>
 
 <!--
@@ -410,9 +410,9 @@ title: "Test · 检查与验收"
 
 # 检查与验收
 
-<p class="course-lead">将已实现的变更绑定到明确的受检候选。</p>
+<p class="course-lead">将已实现的变更绑定到<br>明确的受检候选。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-test-links.png" alt="左侧选中一次失败测试，右侧工作项列出关联的一条缺陷和两条需求。" /><figcaption><span>从左侧失败测试追到右侧的缺陷和需求。</span><a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/test/requirements-traceability?view=azure-devops#bug-traceability" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure Pipelines</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-test-links.png" alt="左侧选中一次失败测试，右侧工作项列出关联的一条缺陷和两条需求。" /><figcaption><span>左侧选中失败测试，右侧关联了<br>1 条缺陷和 2 条需求。</span><a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/test/requirements-traceability?view=azure-devops#bug-traceability" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure Pipelines</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
 
 <!--
 从每条条件的观察点开始，检查组合证据并诊断偏差。
@@ -420,7 +420,7 @@ title: "Test · 检查与验收"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "验收条件与最早检查点"
 ---
 
@@ -428,7 +428,7 @@ title: "验收条件与最早检查点"
 
 <p class="course-topic">第 03 课　/　Test · 检查与验收</p>
 
-# 验收条件与最早检查点
+# 验收条件与<br>最早检查点
 
 ::default::
 
@@ -484,7 +484,7 @@ title: "用运行轨迹定位软件偏差"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/playwright-failed-test.png" alt="左侧选中出错的点击操作，中央显示当时页面，底部列出定位器错误及匹配的元素。" /><figcaption>原图 · <a href="https://playwright.dev/docs/trace-viewer-intro#viewing-the-trace" target="_blank" rel="noopener">Playwright · Trace Viewer</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>先看左侧失败动作</b>对照中间的页面快照与下方的错误记录，找出最早可见的偏差。</p>
+<aside><p><b>先看左侧失败动作</b>底部报错显示定位器匹配了 5 个元素，点击失败。对照中间快照核对目标。</p><ProjectionDetail source="/figures/spec/playwright-failed-test.png" :region="[116, 902, 756, 151]" alt="左侧红色 Click 对应出错的定位操作" /><ProjectionDetail source="/figures/spec/playwright-failed-test.png" :region="[2366, 1791, 614, 50]" alt="定位器匹配了五个元素" />
 <p><b>按需追查请求</b>若动作已发出请求，核对网络记录和目标响应。修改决策另查 Agent 轨迹。</p></aside>
 </div>
 
@@ -504,9 +504,9 @@ title: "Deploy · 部署与发布"
 
 # 部署与发布
 
-<p class="course-lead">交付对象从受检提交延伸到实际制品、目标环境和开放批次。</p>
+<p class="course-lead">交付对象从受检提交延伸到<br>实际制品、目标环境和开放批次。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-deploy-targets.png" alt="同一工作项的部署记录从测试、预发布向三个生产目标分支，每个目标分别显示状态和时间。" /><figcaption><span>从预发布沿三条分支，分别核对生产目标。</span><a href="https://learn.microsoft.com/en-us/azure/devops/cross-service/end-to-end-traceability?view=azure-devops#deploy-changes-into-production" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure DevOps</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/azure-deploy-targets.png" alt="同一工作项的部署记录从测试、预发布向三个生产目标分支，每个目标分别显示状态和时间。" /><figcaption><span>从测试到预发布，再看右侧<br>3 个生产目标的部署状态。</span><a href="https://learn.microsoft.com/en-us/azure/devops/cross-service/end-to-end-traceability?view=azure-devops#deploy-changes-into-production" target="_blank" rel="noopener">原图 · Microsoft Learn · Azure DevOps</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
 
 <!--
 先确认合入组合，再核对部署授权，按事前条件决定开放范围。
@@ -551,7 +551,7 @@ title: "审批、环境保护与目标授权"
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas wide compact">
 <figure><ProjectionImage src="/figures/spec/oidc.png" alt="工作流提交身份令牌与角色信息，云提供商验证后签发访问令牌。" /><figcaption><a href="https://docs.github.com/en/actions/concepts/security/openid-connect" target="_blank" rel="noopener">GitHub Docs · OIDC 云端信任关系原图</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments" target="_blank" rel="noopener">GitHub Actions · 环境保护条件</a></figcaption></figure>
 <aside><p>作业先满足环境保护条件，才能继续执行并按条件取得环境密钥。</p>
 <p>采用 OIDC 时，云端另验身份令牌与角色信任关系，再授予相应的访问权限。</p></aside>
@@ -600,7 +600,7 @@ title: "灰度与对照决定放量范围"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/google-sre-canary-by-version.webp" alt="同一时间轴上，紫线为候选版本，绿线为线上版本。纵轴按对数刻度显示 HTTP 500 错误占比。" /><figcaption>原图 · <a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE Workbook · 图 16-4</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
-<aside><p><b>按版本比较</b>紫线是候选版，绿线是线上版。小流量异常容易被总体错误率掩盖。</p>
+<aside><p><b>按版本比较</b>纵轴为 HTTP 500 错误占比，按对数刻度读。紫色候选版升至约 20%，绿色线上版低于 1%。小流量异常易被总量掩盖。</p>
 <p><b>先查停止条件</b>触发就按授权暂停。两组可比、信息量足够且达标，才可扩大范围。</p></aside>
 </div>
 
@@ -620,9 +620,9 @@ title: "Maintain · 线上调查与迭代"
 
 # 线上调查与迭代
 
-<p class="course-lead">将实际运行结果送回受理、设计、实施或工程维护。</p>
+<p class="course-lead">将实际运行结果送回受理、<br>设计、实施或工程维护。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/google-sre-support-tickets.webp" alt="横轴是每日支持工单数，纵轴是当天消耗的错误预算百分比。五张工单当天消耗 10%，四十张工单当天消耗 0%。两个离群点提示需要调查。" /><figcaption><span>看两个离群点，工单数量与预算消耗未必同步。</span><a href="https://sre.google/workbook/implementing-slos/#graph-showing-the-number-of-support-tickets-per-day" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 2-5</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/google-sre-support-tickets.webp" alt="横轴是每日支持工单数，纵轴是当天消耗的错误预算百分比。五张工单当天消耗 10%，四十张工单当天消耗 0%。两个离群点提示需要调查。" /><figcaption><span>对照两个离群点的错误预算消耗。<br>5 张工单那天消耗了 10%。<br>40 张工单那天消耗了 0%。</span><a href="https://sre.google/workbook/implementing-slos/#graph-showing-the-number-of-support-tickets-per-day" target="_blank" rel="noopener">原图 · SRE Workbook 图 2-5</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
 
 <!--
 先界定影响和可查证据，再确定调查如何启动、退出以及结论由谁接手。工单数量和预算消耗是同日观测。离群点提示复核指标覆盖范围，不能直接推出因果关系。
@@ -630,7 +630,7 @@ title: "Maintain · 线上调查与迭代"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "从影响范围到故障假设"
 ---
 
@@ -638,11 +638,11 @@ title: "从影响范围到故障假设"
 
 <p class="course-topic">第 03 课　/　Maintain · 线上调查与迭代</p>
 
-# 从影响范围到故障假设
+# 从影响范围<br>到故障假设
 
 ::default::
 
-<div class="atlas tall">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/google-sre-troubleshooting.webp" alt="从观察提出假设并检验故障解释" /><figcaption><a href="https://sre.google/sre-book/effective-troubleshooting/" target="_blank" rel="noopener">原图 · Google SRE · 图 12-1</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
 <aside><p>确定受影响版本、时间与范围，保存运行证据并核对近期变更。影响扩大时先按授权控制影响。</p><p>提出可反驳的假设，写出预期与相反观察，用实际记录或受控复验缩小范围。</p></aside>
 </div>
@@ -653,7 +653,7 @@ title: "从影响范围到故障假设"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "关联同一次操作的证据"
 ---
 
@@ -661,13 +661,13 @@ title: "关联同一次操作的证据"
 
 <p class="course-topic">第 03 课　/　Maintain · 线上调查与迭代</p>
 
-# 关联同一次操作的证据
+# 关联同一次<br>操作的证据
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/spec/google-trace-explorer.png" alt="左侧显示追踪标识与调用层级，右侧蓝条对应各次调用的起止时间，下方列出所选调用的属性。" /><figcaption>原图 · <a href="https://docs.cloud.google.com/trace/docs/finding-traces#explore" target="_blank" rel="noopener">Google Cloud · Trace Explorer</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>同一条追踪</b>用 Trace ID 找到整条链。看左侧调用层级和蓝条起止，再查下方的 Span 属性。</p>
+<aside><p><b>同一条追踪</b>用 Trace ID 查整条链。图中共 8 个 Span，耗时 2.207 秒。沿蓝条找调用，再查下方属性。</p><ProjectionDetail source="/figures/spec/google-trace-explorer.png" :region="[286, 5, 245, 54]" alt="追踪共 8 个 Span，历时 2.207 秒" />
 <p><b>跨追踪关联</b>用业务标识关联同一次操作。版本和时间窗口只能缩小范围。</p></aside>
 </div>
 
@@ -677,7 +677,7 @@ title: "关联同一次操作的证据"
 
 ---
 layout: explain
-class: lesson-page folio process
+class: lesson-page folio
 title: "自动调查的启动与退出"
 ---
 
@@ -691,7 +691,7 @@ title: "自动调查的启动与退出"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/spec/google-retest-window.svg" alt="从上到下，左侧的对齐窗口逐步移动。右侧汇总值连续超过阈值，到第三分钟条件成立。" /><figcaption>原图 · <a href="https://docs.cloud.google.com/monitoring/alerts/concepts-indepth#duration-window" target="_blank" rel="noopener">Google Cloud · 复测窗口</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>从上到下看右栏</b>对齐后的值持续超过阈值，满规定时长才触发告警。</p>
+<aside><p><b>从上到下看右栏</b>窗口求和依次为 4、5、4，都高于阈值 2。连续超出满 3 分钟才触发告警。</p>
 <p><b>调查另有授权</b>按授权启动只读调查。证据充分、权限受限或预算耗尽时退出，改变生产状态须另获授权。</p></aside>
 </div>
 
@@ -715,7 +715,7 @@ title: "调查结论的分流"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/spec/anthropic-incident-review.png" alt="故障频道先报告错误率升高，随后提出原因假设并请求回滚。获得同意后报告已回滚，指标恢复并写入复盘。" /><figcaption><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s6:~:text=Claude%20on%20call%20with%20Claude%20Tag" target="_blank" rel="noopener">原图 · Anthropic · Claude Tag</a></figcaption></figure>
-<aside><p><b>沿消息读处理过程</b>先提出原因假设，再请示回滚。获准后执行，复查错误率并记录复盘。</p><p><b>课程补充 · 分流</b>行为符合规格但目标未达，回查意图。规格有误则退回设计，由规格责任人确认。</p></aside>
+<aside><p><b>沿消息读处理过程</b>22:07 提出原因假设并请示回滚。22:08 获准，22:12 报告已回滚、错误率恢复并写下复盘。</p><p><b>课程补充 · 分流</b>行为符合规格但目标未达，回查意图。规格有误则退回设计，由规格责任人确认。</p></aside>
 </div>
 
 <!--
@@ -763,8 +763,8 @@ title: "衡量规格交接质量"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/dora-software-value-stream.png" alt="交付主路径和失败恢复分支对应不同的观测区间。" /><figcaption><a href="https://dora.dev/guides/value-stream-management/" target="_blank" rel="noopener">Andrew Davis、Rob Edwards / Google LLC · DORA 价值流原图</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p>沿交付路径定位交接点，另取状态时间戳比较等待、澄清和返工。</p>
-<p>同时看后续缺陷和恢复。比较前固定范围、起止点与验收口径。</p></aside>
+<aside><p>主路径看交付前置时间和部署频率。另取状态时间戳，比较各次交接的等待、澄清和返工。</p>
+<p>右下红线看失败率，橙线看恢复时间。比较前固定范围、起止点与验收口径。</p></aside>
 </div>
 
 <!--
@@ -775,7 +775,7 @@ title: "衡量规格交接质量"
 
 ---
 layout: explain
-class: lesson-page folio process
+class: lesson-page folio
 title: "规格变化后复核哪些证据"
 ---
 

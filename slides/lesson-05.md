@@ -21,9 +21,9 @@ title: "Agent 的演进与选型"
 
 ::default::
 
-<div class="cover-copy"><p>人从哪里介入？<br>系统能接手多少工作？</p><p>从入口、执行环境和任务编排看，人能交出一轮修改、一项任务，还是一类工作。</p></div>
+<div class="cover-copy"><p>人从哪里介入？<br>系统能接手多少工作？</p><p>看入口、执行环境和任务编排。<br>人能交出一轮修改、一项任务，<br>还是一类工作？</p></div>
 
-<div class="atlas" style="grid-template-columns:minmax(0,1fr)"><figure><ProjectionImage src="/figures/lesson-05-sources/t3-code.webp" alt="T3 Code 桌面端显示多条会话和改动，手机端显示另一条会话的命令审批请求。" /><figcaption>原图 · <a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">T3 Code</a> · 桌面查看改动，手机审批命令</figcaption></figure></div>
+<figure class="chapter-art"><ProjectionImage src="/figures/lesson-05-sources/t3-code.webp" alt="T3 Code 桌面端显示多条会话和改动，手机端显示另一条会话的命令审批请求。" /><figcaption><span>左侧桌面查看改动，右侧手机审批命令。</span><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">原图 · T3 Code</a></figcaption></figure>
 
 <!--
 图中桌面和手机显示不同的会话。一个入口可以查看改动，另一个入口可以处理授权。入口、执行环境和任务编排可以分别变化。沿用第四课的分工，先看代码在哪里运行、谁负责接续，再判断人交出多少决定权。
@@ -141,7 +141,7 @@ title: "CLI、IDE 和 App 改变人的操作入口"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio vertical
 title: "换到手机，代码可以留在原来的电脑上"
 ---
 
@@ -149,13 +149,13 @@ title: "换到手机，代码可以留在原来的电脑上"
 
 <p class="course-topic">第 05 课　/　入口、执行与编排</p>
 
-# 换到手机，代码可以留在原来的电脑上
+# 换到手机，代码可以<br>留在原来的电脑上
 
 ::default::
 
-<div class="atlas tall">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/codex-remote-worktree.jpg" alt="移动端的工作区选择器同时显示已连接的机器、项目和工作树。" /><figcaption>原图 · <a href="https://developers.openai.com/blog/mastering-codex-remote-for-engineering" target="_blank" rel="noopener">OpenAI · Codex Remote</a> · 另见 <a href="https://code.claude.com/docs/en/remote-control" target="_blank" rel="noopener">Claude Code Remote Control</a></figcaption></figure>
-<aside><p><b>从上往下看</b>手机端依次选择已连接的电脑、项目和工作树。</p><p><b>执行位置可以不变</b>手机用来发指令、看进度。命令在所选电脑的工作区执行，那台电脑须保持可用。</p></aside>
+<aside><p><b>从上往下看</b>手机连到 Office 电脑，再选项目 codex-apps 和新工作树。</p><p><b>执行位置可以不变</b>手机用来发指令、看进度。命令在所选电脑的工作区执行，那台电脑须保持可用。</p></aside>
 </div>
 
 <!--
@@ -164,7 +164,7 @@ Git 工作树是同一仓库下可独立编辑的工作目录。手机提供远�
 
 ---
 layout: explain
-class: lesson-page folio process
+class: lesson-page folio report
 title: "云端负责协调，内网负责执行"
 ---
 
@@ -187,7 +187,7 @@ Cursor 正文明确由工作进程向云端发起出站 HTTPS 长连接。云端
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "ADE 如何管理多个编程 Agent"
 ---
 
@@ -195,13 +195,13 @@ title: "ADE 如何管理多个编程 Agent"
 
 <p class="course-topic">第 05 课　/　Agent Development Environment</p>
 
-# ADE 如何管理多个编程 Agent
+# ADE 如何管理<br>多个编程 Agent
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/herdr-tui.png" alt="Herdr 在左下列出各 Agent 的工作、空闲、阻塞和完成状态。中间是所选会话，右侧是另一个终端。" /><figcaption>官网截图 · <a href="https://herdr.dev/tui/" target="_blank" rel="noopener">Herdr TUI</a> · 另见 <a href="https://herdr.dev/tui/docs/agent-automation/" target="_blank" rel="noopener">Herdr 会话控制</a> · <a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">T3 Code</a></figcaption></figure>
-<aside><p><b>Herdr · 查状态</b>左下列出多个 Agent 的状态。中间是所选会话，右侧可同时看服务输出。</p><p><b>T3 Code · 查改动</b>线程关联工作区。选用独立工作树后，可按线程核对差异和提交。</p></aside>
+<aside><p><b>Herdr · 查状态</b>左下依次是工作中、空闲、受阻、完成。中间看会话，右侧看服务输出。</p><ProjectionDetail source="/figures/lesson-05-sources/herdr-tui.png" :region="[0, 817, 335, 87]" alt="web-dashboard 的 Agent 处于受阻状态" /><p><b>T3 Code · 查改动</b>线程关联工作区。选用独立工作树后，可按线程核对差异和提交。</p></aside>
 </div>
 
 <!--
@@ -212,7 +212,7 @@ title: "ADE 如何管理多个编程 Agent"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "Orca 把一次派发和任务本身分开"
 ---
 
@@ -220,13 +220,13 @@ title: "Orca 把一次派发和任务本身分开"
 
 <p class="course-topic">第 05 课　/　ADE 工作台</p>
 
-# Orca 把一次派发和任务本身分开
+# Orca 把一次派发<br>和任务本身分开
 
 ::default::
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/orca-orchestration.jpg" alt="Orca 左侧列出工作区和两个执行者，右侧协调会话先后收到两条工作回报。" /><figcaption>原图 · <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">Orca</a> · 另见 <a href="https://orca.dev/docs/cli/orchestration#core-model" target="_blank" rel="noopener">Orca 编排模型</a></figcaption></figure>
-<aside><p><b>图中 · 执行与汇总</b>左侧列出执行者，右侧协调会话分别收到两份回报。</p><p><b>编排文档 · 实验功能</b>Task 保留任务身份，每次派发另记一条 Dispatch。文档标明实验开关暂不可用。</p></aside>
+<aside><p><b>图中 · 执行与汇总</b>左侧有两名执行者。右侧先收到 tax-rules 的回报，再收到 promo-tests 的回报。</p><p><b>编排文档 · 实验功能</b>Task 保留任务身份，每次派发另记一条 Dispatch。文档标明实验开关暂不可用。</p></aside>
 </div>
 
 <!--
@@ -305,7 +305,7 @@ title: "另外四款 ADE，从哪里查工作进度？"
 
 <p class="course-topic">第 05 课　/　ADE 工作台</p>
 
-# 另外四款 ADE，从哪里查工作进度？
+# 另外四款 ADE，<br>从哪里查工作进度？
 
 ::default::
 
@@ -342,7 +342,7 @@ title: "从工作台接手任务，要核对哪些记录？"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "常驻助手在两次对话之间跟进工作"
 ---
 
@@ -350,7 +350,7 @@ title: "常驻助手在两次对话之间跟进工作"
 
 <p class="course-topic">第 05 课　/　入口、执行与编排</p>
 
-# 常驻助手在两次对话之间跟进工作
+# 常驻助手在<br>两次对话之间<br>跟进工作
 
 ::default::
 
@@ -377,7 +377,7 @@ title: "Multica 把团队记录和执行机连接起来"
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas wide compact">
 <figure><ProjectionImage src="/figures/lesson-05-sources/multica-architecture.png" alt="Multica 多种客户端接入同一服务，服务连接数据库，并经守护进程调用开发工具。" /><figcaption>官网截图 · <a href="https://multica.ai/docs/developers/architecture" target="_blank" rel="noopener">Multica · Project architecture</a> · <a href="https://multica.ai/docs/tasks" target="_blank" rel="noopener">运行与领取</a></figcaption></figure>
 <aside><p><b>共享记录</b>网页、桌面、手机和 CLI 连接同一服务。数据库保留工单和协作记录。</p><p><b>派发与领取</b>服务将一次运行排入队列。执行机上的守护进程领取后，启动开发工具并回报进度。</p></aside>
 </div>
@@ -388,7 +388,7 @@ title: "Multica 把团队记录和执行机连接起来"
 
 ---
 layout: explain
-class: lesson-page folio process
+class: lesson-page folio report
 title: "Paperclip 把责任和审批放进任务流"
 ---
 
@@ -396,13 +396,13 @@ title: "Paperclip 把责任和审批放进任务流"
 
 <p class="course-topic">第 05 课　/　入口、执行与编排</p>
 
-# Paperclip 把责任和审批放进任务流
+# Paperclip 把责任<br>和审批放进任务流
 
 ::default::
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/paperclip-pillars.png" alt="Paperclip 官方能力图将任务管理、组织关系、能力维护和运行支持分开。" /><figcaption>原图 · <a href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener">Paperclip</a> · <a href="https://docs.paperclip.ing/guides/power/execution-policy/" target="_blank" rel="noopener">Paperclip 评审策略</a></figcaption></figure>
-<aside><p><b>右上 · 谁可以接单</b>按角色、权限和分工核对接单范围。</p><p><b>左上 · 谁能确认完成</b>工单可以配置评审与批准阶段。评审人能要求修改，批准人决定是否通过。</p></aside>
+<aside><p><b>右上 · 谁可以接单</b>在组织图里按角色、权限和分工核对接单范围。</p><p><b>左上 · 谁能确认完成</b>工单可以配置评审与批准阶段。评审人能要求修改，批准人决定是否通过。</p><ProjectionDetail source="/figures/lesson-05-sources/paperclip-pillars.png" :region="[206, 715, 869, 235]" alt="任务、审批、审阅与可审计记录" /></aside>
 </div>
 
 <!--
@@ -413,7 +413,7 @@ title: "Paperclip 把责任和审批放进任务流"
 
 ---
 layout: explain
-class: lesson-page folio process
+class: lesson-page folio
 title: "软件工厂如何接单与派工"
 ---
 
@@ -421,7 +421,7 @@ title: "软件工厂如何接单与派工"
 
 <p class="course-topic">第 05 课　/　入口、执行与编排</p>
 
-# 软件工厂如何接单与派工
+# 软件工厂如何<br>接单与派工
 
 ::default::
 
@@ -510,7 +510,7 @@ title: "人一次把多少工作交给系统"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "并行增加同时开工的数量"
 ---
 
@@ -518,13 +518,13 @@ title: "并行增加同时开工的数量"
 
 <p class="course-topic">第 05 课　/　从逐轮协作到持续委托</p>
 
-# 并行增加同时开工的数量
+# 并行增加同时<br>开工的数量
 
 ::default::
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/orca-parallel-worktrees.jpg" alt="Orca 的新建工作树窗口显示项目、运行主机、创建来源和可选的 Agent。" /><figcaption>原图 · <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">Orca</a> · 另见 <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener">Git worktree</a></figcaption></figure>
-<aside><p><b>图中 · 分配工作区</b>上方选项目和运行主机，下方指定创建来源和 Agent。</p><p><b>并行条件</b>先核对基线，再用独立工作树隔离写入。人仍可逐项决定下一轮。有依赖时须等前置结果。</p></aside>
+<aside><p><b>图中 · 分配工作区</b>上方选择项目，运行主机为 mac-mini。下方可选创建来源和执行者，图中为 Claude Code。</p><p><b>并行条件</b>先核对基线，再用独立工作树隔离写入。人仍可逐项决定下一轮。有依赖时须等前置结果。</p></aside>
 </div>
 
 <!--
@@ -577,7 +577,7 @@ title: "持续跟进依靠保存进度和按需唤醒"
 
 ::default::
 
-<div class="atlas">
+<div class="atlas wide">
 <figure><ProjectionImage src="/figures/lesson-05-sources/anthropic-agent-timeline.gif" alt="时间轴中每次短运行由事件唤醒。会话读取保存的状态，执行后写回，供下一次运行接续。" /><figcaption>原图 · <a href="https://claude.com/resources/articles/building-always-on-agents" target="_blank" rel="noopener">William Hu / Anthropic · Building always-on agents</a></figcaption></figure>
 <aside><p><b>看上方时间轴</b>事件到达才唤醒运行，两次运行之间可以休眠。</p><p><b>看下方读写</b>启动时读回任务状态，结束前写回进度、等待条件和待决事项。</p></aside>
 </div>
@@ -602,7 +602,7 @@ title: "从自动触发到软件工厂，还差哪些连接"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/vercel-factory-panel.png" alt="Vercel 的工厂面板左侧列出工单与状态，右上按版本展示复现、修复和关联的拉取请求。" /><figcaption>原图 · <a href="https://vercel.com/blog/building-a-software-factory-for-ai-sdk" target="_blank" rel="noopener">Vercel · AI SDK Factory</a></figcaption></figure>
-<aside><p><b>左侧 · 持续接单</b>按规则接收新工单，可以只覆盖一道工序。</p><p><b>右上 · 工厂衔接工序</b>按版本看复现与修复。下游依据上游结果推进。还需约定返工上限、人工接手点和放行责任。</p></aside>
+<aside><p><b>左侧 · 持续接单</b>按规则接收工单。选中项标为 Done。</p><p><b>右上 · 工厂衔接工序</b>SDK 7 已合入修复，6 和 5 仍待复现。各工序要约定接手和放行条件。</p><ProjectionDetail source="/figures/lesson-05-sources/vercel-factory-panel.png" :region="[1998, 838, 428, 93]" alt="AI SDK 6 的修复仍在等待复现" /></aside>
 </div>
 
 <!--
@@ -658,7 +658,7 @@ title: "方向还在变，缩短反馈周期"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "同时改多处，先隔离工作区，再安排集成"
 ---
 
@@ -666,7 +666,7 @@ title: "同时改多处，先隔离工作区，再安排集成"
 
 <p class="course-topic">第 05 课　/　按工作条件选型与建设</p>
 
-# 同时改多处，先隔离工作区，再安排集成
+# 同时改多处，<br>先隔离工作区，<br>再安排集成
 
 ::default::
 
@@ -812,7 +812,7 @@ title: "跨人交接，把工单、运行和版本对齐"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/multica-issue.webp" alt="Multica 工单中部记录活动，右侧依次列出负责人、关联的拉取请求和执行日志。" /><figcaption>原图 · <a href="https://github.com/multica-ai/multica" target="_blank" rel="noopener">Multica</a> · 另见 <a href="https://multica.ai/docs/github-integration" target="_blank" rel="noopener">Multica 与 GitHub</a></figcaption></figure>
-<aside><p><b>图中 · 从工单查运行</b>中间看讨论，右侧查负责人、拉取请求和执行日志。</p><p><b>交接时 · 核对版本</b>从拉取请求查到受检提交和报告。重新提交后更新关联，保留旧记录。</p></aside>
+<aside><p><b>图中 · 从工单查运行</b>讨论与右栏同指 #482，右下可查执行日志。</p><ProjectionDetail source="/figures/lesson-05-sources/multica-issue.webp" :region="[1204, 108, 240, 92]" alt="工单仍在评审中，由 Frontend 负责" /><p><b>交接时 · 核对版本</b>从拉取请求查到提交和检查报告。重新提交后更新关联，保留旧记录。</p></aside>
 </div>
 
 <!--
@@ -896,7 +896,7 @@ title: "三种委托方式的工作流"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "逐轮协作，人在看到差异后决定下一步"
 ---
 
@@ -904,13 +904,13 @@ title: "逐轮协作，人在看到差异后决定下一步"
 
 <p class="course-topic">第 05 课　/　三种委托方式的工作流</p>
 
-# 逐轮协作，人在看到差异后决定下一步
+# 逐轮协作，<br>人在看到差异后<br>决定下一步
 
 ::default::
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/orca-inline-review.jpg" alt="Orca 左侧显示代码差异和行内批注，右侧会话收到文件、行号和意见，并显示后续编辑。" /><figcaption>原图 · <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">Orca</a> · 另见 <a href="https://learn.chatgpt.com/docs/code-review?surface=app" target="_blank" rel="noopener">OpenAI · Code review</a></figcaption></figure>
-<aside><p><b>图中 · 从差异到下一轮</b>左侧批注指向改动行，右侧会话收到文件、行号和意见，继续修改。</p><p><b>人保留方向判断</b>按受检版本核对差异与检查结果，再决定补充要求、接手编辑或接受本轮修改。</p></aside>
+<aside><p><b>图中 · 从差异到下一轮</b>左侧批注指向第 27 行，右侧收到文件、行号和意见，继续修改 validators.ts。</p><p><b>人保留方向判断</b>按受检版本核对差异与检查结果，再决定补充要求、接手编辑或接受本轮修改。</p></aside>
 </div>
 
 <!--
@@ -919,7 +919,7 @@ title: "逐轮协作，人在看到差异后决定下一步"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "单项委托，先约定交回什么"
 ---
 
@@ -927,7 +927,7 @@ title: "单项委托，先约定交回什么"
 
 <p class="course-topic">第 05 课　/　三种委托方式的工作流</p>
 
-# 单项委托，先约定交回什么
+# 单项委托，<br>先约定交回什么
 
 ::default::
 
@@ -956,7 +956,7 @@ title: "单项委托，验收时从结果追到证据"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/multica-run.webp" alt="Multica 运行详情上方显示时间线，左边选中命令，右边显示该次命令的输入和失败输出。" /><figcaption>原图 · <a href="https://github.com/multica-ai/multica" target="_blank" rel="noopener">Multica</a> · 另见 <a href="https://docs.paperclip.ing/guides/power/execution-policy/" target="_blank" rel="noopener">Paperclip 评审策略</a></figcaption></figure>
-<aside><p><b>图中 · 从步骤查输出</b>沿时间轴找到左侧高亮命令。右侧 FAIL 显示 Retry-After 预期为 1，实际为 0。</p><p><b>验收时 · 再核对候选</b>核对当前提交和独立检查报告。满足完成条件后，由获授权者验收。</p></aside>
+<aside><p><b>图中 · 从步骤查输出</b>左侧选中第 8 分 15 秒启动的测试。右侧 FAIL 显示 Retry-After 预期为 1，实际为 0。</p><ProjectionDetail source="/figures/lesson-05-sources/multica-run.webp" :region="[1132, 616, 208, 20]" alt="Retry-After 的实际值为 0，预期值为 1" /><p><b>验收时 · 再核对候选</b>核对当前提交和独立检查报告。满足完成条件后，由获授权者验收。</p></aside>
 </div>
 
 <!--
@@ -988,7 +988,7 @@ title: "持续委托，系统按规则接单和分流"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "检查、审批和合入是三个决定"
 ---
 
@@ -996,13 +996,13 @@ title: "检查、审批和合入是三个决定"
 
 <p class="course-topic">第 05 课　/　三种委托方式的工作流</p>
 
-# 检查、审批和合入是三个决定
+# 检查、审批和合入<br>是三个决定
 
 ::default::
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/github-workflow-approval.png" alt="GitHub 页面同时显示变更已通过评审、工作流等待批准，以及分支无合并冲突。" /><figcaption>原图 · <a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github" target="_blank" rel="noopener">GitHub · Copilot cloud agent</a></figcaption></figure>
-<aside><p><b>评审通过，执行仍待批准</b>上方绿勾表示评审通过，底部绿勾表示分支无冲突。黄色提示工作流仍待批准，检查结果需另核。</p><p><b>按证据决定能否合入</b>缺证就补查，阻塞就等待处理，确认偏差才返修。条件齐备后按规则合入。</p></aside>
+<aside><p><b>评审通过，执行仍待批准</b>两处绿勾表示评审通过、分支无冲突。51 项检查成功、14 项跳过，仍有 1 项工作流等待批准。</p><p><b>按证据决定能否合入</b>缺证就补查，阻塞就等待处理，确认偏差才返修。条件齐备后按规则合入。</p></aside>
 </div>
 
 <!--
@@ -1011,7 +1011,7 @@ title: "检查、审批和合入是三个决定"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "工厂参与得更多，能证明什么"
 ---
 
@@ -1019,13 +1019,13 @@ title: "工厂参与得更多，能证明什么"
 
 <p class="course-topic">第 05 课　/　三种委托方式的工作流</p>
 
-# 工厂参与得更多，能证明什么
+# 工厂参与得更多，<br>能证明什么
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-05-sources/vercel-factory-pull-requests.png" alt="每根柱子表示一周合入主分支的拉取请求中由工厂创建的占比。标注周为 35%，随后几周回落。" /><figcaption>原图 · <a href="https://vercel.com/blog/building-a-software-factory-for-ai-sdk" target="_blank" rel="noopener">Vercel · AI SDK Factory</a></figcaption></figure>
-<aside><p><b>分母是该周合入主分支的全部 PR</b>其中 35% 由工厂创建。占比只说明已合入的改动来自哪里。</p><p><b>扩大采用另需比较</b>先约定主要目标、质量底线与总投入上限。比较同类工作的完成率、用时、返工和成本。</p></aside>
+<aside><p><b>每根柱子代表一周</b>标注周合入主分支的全部 PR 中，35% 由工厂创建。占比只说明改动来源。</p><p><b>扩大采用另需比较</b>先约定主要目标、质量底线与总投入上限。比较同类工作的完成率、用时、返工和成本。</p></aside>
 </div>
 
 <!--

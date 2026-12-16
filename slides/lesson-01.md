@@ -23,7 +23,7 @@ title: "LLM 与单个 Agent 的运行原理"
 
 <div class="cover-copy"><p>模型提出动作，<br>应用执行并核验。</p><p>从一次调用开始，核对模型实际收到的输入、获准执行的动作和交付后的外部状态。</p></div>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-codex-loop.svg" alt="从用户输入到模型推理，向左生成答复，向右调用工具并把结果带回推理。" /><figcaption><span>先看右侧工具回路，再看左侧答复出口。</span><a href="https://openai.com/index/unrolling-the-codex-agent-loop/#the-agent-loop" target="_blank" rel="noopener">原图 · OpenAI</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-codex-loop.svg" alt="从用户输入到模型推理，向左生成答复，向右调用工具并把结果带回推理。" /><figcaption><span>右侧将工具结果送回模型，左侧输出答复。</span><a href="https://openai.com/index/unrolling-the-codex-agent-loop/#the-agent-loop" target="_blank" rel="noopener">原图 · OpenAI</a></figcaption></figure>
 
 <!--
 从一次推理开始，逐步加入反馈、历史和执行环境。最后用同一条运行记录区分停止、达标与失败原因。
@@ -51,7 +51,7 @@ title: "目录"
 
 ---
 layout: explain
-class: course-section
+class: course-section portrait-art
 title: "模型与工具"
 ---
 
@@ -61,9 +61,9 @@ title: "模型与工具"
 
 # 模型与工具
 
-<p class="course-lead">从模型生成的请求，到工具执行后可以观察的结果。</p>
+<p class="course-lead">从模型提出工具请求，<br>到应用返回执行结果。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-function-calling.png" alt="开发者侧和模型侧之间依次传递工具定义、请求、结果与最终答复，第 3 步在应用侧执行函数。" /><figcaption><span>看第 3 步，执行函数的是应用。</span><a href="https://developers.openai.com/api/docs/guides/function-calling#the-tool-calling-flow" target="_blank" rel="noopener">原图 · OpenAI · Function calling</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-function-calling.png" alt="开发者侧和模型侧之间依次传递工具定义、请求、结果与最终答复，第 3 步在应用侧执行函数。" /><figcaption><span>第 2 步，模型请求调用。<br>第 3 步，应用执行函数。<br>第 4 步，应用送回结果。</span><a href="https://developers.openai.com/api/docs/guides/function-calling#the-tool-calling-flow" target="_blank" rel="noopener">原图 · OpenAI · Function calling</a></figcaption></figure>
 
 <!--
 先界定模型可以生成的输出，再看应用如何提供资料并执行工具请求。
@@ -170,7 +170,7 @@ title: "工作流的固定步骤与中间门槛"
 
 ---
 layout: explain
-class: course-section
+class: course-section portrait-art
 title: "本轮上下文"
 ---
 
@@ -180,9 +180,9 @@ title: "本轮上下文"
 
 # 本轮上下文
 
-<p class="course-lead">工具返回成为可用资料，应用决定哪些内容进入下一轮请求。</p>
+<p class="course-lead">应用从工具返回的资料中，<br>选出下一轮请求要带的内容。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-context-window.png" alt="随着前轮输入和输出带入下一轮，绿色输入部分增大。第三轮输出超出窗口的部分被截断。" /><figcaption><span>沿三轮输入往右读，再看窗口下方的截断。</span><a href="https://developers.openai.com/api/docs/guides/conversation-state#managing-context-for-text-generation" target="_blank" rel="noopener">原图 · OpenAI · Conversation state</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-context-window.png" alt="随着前轮输入和输出带入下一轮，绿色输入部分增大。第三轮输出超出窗口的部分被截断。" /><figcaption><span>从左到右，绿色输入逐轮增加。<br>第三轮超出虚线的输出被截断。</span><a href="https://developers.openai.com/api/docs/guides/conversation-state#managing-context-for-text-generation" target="_blank" rel="noopener">原图 · OpenAI · Conversation state</a></figcaption></figure>
 
 <!--
 同一会话可以留下多轮记录。接下来要区分可查的历史、本轮的输入和为输出预留的空间。截断只是原图展示的一种情况，超出窗口的实际处理取决于产品配置。
@@ -302,7 +302,7 @@ title: "压缩后回查原文与产物"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/lesson-01-sources/context-compaction.svg" alt="ADK 原图的括号表示一份摘要覆盖的调用区间" /><figcaption><a href="https://adk.dev/context/compaction/#example-of-context-compaction" target="_blank" rel="noopener">原图 · Google ADK · Context compaction</a> · <a href="./figures/APACHE-2.0.txt" target="_blank" rel="noopener">Apache-2.0</a></figcaption></figure>
-<aside><p>括号表示摘要覆盖的调用范围。编号表示原图中的调用次序；压缩后仍需保留可回查的原始事件。</p>
+<aside><p>摘要 1 覆盖调用 1–3，摘要 2 覆盖调用 3–6。两段都含第 3 次调用，压缩后要能回查原始事件。</p>
 <p>接续时按摘要索引找到权威原文、当前产物与最近检查，复核版本和未决条件。</p></aside>
 </div>
 
@@ -312,7 +312,7 @@ title: "压缩后回查原文与产物"
 
 ---
 layout: explain
-class: course-section
+class: course-section portrait-art
 title: "会话、记忆与检索"
 ---
 
@@ -322,9 +322,9 @@ title: "会话、记忆与检索"
 
 # 会话、记忆与检索
 
-<p class="course-lead">从本轮实收内容，转向下一轮还能找到哪些资料。</p>
+<p class="course-lead">本轮收到的资料，<br>下一轮还能找到哪些？</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-agent-memory.jpg" alt="两列对比同一段后续对话。左侧重新询问背景，右侧利用先前保存的设备与问题信息接续。" /><figcaption><span>对照两列最后一条回复，看哪些信息被沿用。</span><a href="https://developers.openai.com/cookbook/examples/agents_sdk/session_memory#why-context-management-matters" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Session Memory</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-agent-memory.jpg" alt="两列对比同一段后续对话。左侧重新询问背景，右侧利用先前保存的设备与问题信息接续。" /><figcaption><span>对照最后一条回复。<br>左列再次询问设备信息，<br>右列沿用此前的记录。</span><a href="https://developers.openai.com/cookbook/examples/agents_sdk/session_memory#why-context-management-matters" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Session Memory</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
 
 <!--
 会话保存事件，长期记忆保存经选择的事实，检索为当前问题寻找相关资料。两列对照说明可见回复的差异，具体读取了哪些记录要查实际输入。
@@ -344,7 +344,7 @@ title: "从会话历史选取本轮输入"
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas wide compact">
 <figure><ProjectionImage src="/figures/claude-session-context-window.webp" alt="运行层从持久会话读取事件历史" /><figcaption><a href="https://www.anthropic.com/research/managed-agents#the-session-is-not-claudes-context-window" target="_blank" rel="noopener">原图 · Anthropic</a></figcaption></figure>
 <aside><p>宿主把消息、工具请求与返回记录为会话事件。运行层可以按需读取事件历史。</p><p>一次会话可承接多次运行。选取哪些事件进入本轮请求，由宿主策略决定。</p></aside>
 </div>
@@ -381,7 +381,7 @@ title: "跨会话恢复任务"
 
 ---
 layout: explain
-class: lesson-page folio
+class: lesson-page
 title: "值得长期保留的信息"
 ---
 
@@ -389,13 +389,13 @@ title: "值得长期保留的信息"
 
 <p class="course-topic">第 01 课　/　会话、记忆与检索</p>
 
-# 值得长期<br>保留的信息
+# 值得长期保留的信息
 
 ::default::
 
-<div class="atlas">
+<div class="atlas wide">
 <figure><ProjectionImage src="/figures/google-memory-bank.png" alt="会话事件与可跨会话召回的记忆分别存放" /><figcaption><a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank" target="_blank" rel="noopener">原图来源 · Google Cloud · Memory Bank</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p>会话保存事件，从中提取、归并的信息可以进入长期记忆。</p><p>按需召回时，还要核对事实的有效期、更新责任和删除路径。</p></aside>
+<aside><p>左上会话保存事件。沿箭头向右，提取、归并的信息进入记忆库。</p><p>按需召回时，还要核对事实的有效期、更新责任和删除路径。</p></aside>
 </div>
 
 <!--
@@ -418,7 +418,7 @@ title: "从记忆索引回到原始证据"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/anthropic-agent-memory.webp" alt="底部是可检索的事件记录，向上依次是记忆笔记、整理后的记忆和注入会话的上下文。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">Anthropic · 记忆层次</a></figcaption></figure>
-<aside><p><b>图中从下往上读</b>事件记录可以提炼成笔记，再整理成供后续会话使用的资料。</p><p><b>复核时反向查证</b>沿索引回到原始记录，核对出处、版本和适用范围。</p></aside>
+<aside><p><b>图中从下往上读</b>从事件记录提取笔记，整理成记忆，再选取内容注入下一次会话。</p><p><b>复核时反向查证</b>沿索引回到原始记录，核对出处、版本和适用范围。</p></aside>
 </div>
 
 <!--
@@ -464,7 +464,7 @@ title: "排查 RAG 的回答偏差"
 
 ::default::
 
-<div class="atlas">
+<div class="atlas wide">
 <figure><ProjectionImage :labels="['数据源', '切分文档', '片段向量化', '写入向量库']" src="/figures/references/aws-rag-preprocess.png" alt="从数据源读取文档，切分为片段，通过嵌入模型生成向量，再写入向量库。" /><figcaption>原图 · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html" target="_blank" rel="noopener">Amazon Bedrock · 入库前的文档处理</a> · <a href="./figures/references/AWS-CC-BY-SA-4.0.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
 <aside><p><b>先查入库</b>核对原文版本、切分边界和索引记录，确认目标片段已入库。</p><p><b>再查检索与生成</b>比对召回结果和模型实际输入，再查原文能否支持回答。无记录的环节标为未知。</p></aside>
 </div>
@@ -487,9 +487,9 @@ title: "运行层与扩展"
 
 # 运行层与扩展
 
-<p class="course-lead">运行层将模型、资料、执行环境和工具连接起来。</p>
+<p class="course-lead">运行层将模型和资料<br>接到工具与执行环境。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/langchain-agent-model-harness.svg" alt="模型居中，技能、工具、上下文、子 Agent、系统提示和记忆共同组成外围运行能力。" /><figcaption><span>从中心模型向外看，工具和记忆各在什么位置？</span><a href="https://docs.langchain.com/oss/python/langchain/agents#core-components" target="_blank" rel="noopener">原图 · LangChain · Agents</a> · <a href="./figures/LANGCHAIN-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/langchain-agent-model-harness.svg" alt="模型居中，技能、工具、上下文、子 Agent、系统提示和记忆共同组成外围运行能力。" /><figcaption><span>模型位于中心。外圈提供<br>工具、记忆和上下文等能力。</span><a href="https://docs.langchain.com/oss/python/langchain/agents#core-components" target="_blank" rel="noopener">原图 · LangChain · Agents</a> · <a href="./figures/LANGCHAIN-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
 
 <!--
 先定位会话、调度和执行环境，再把规则、扩展与权限放回各自的生效位置。
@@ -497,7 +497,7 @@ title: "运行层与扩展"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "Harness 协调一次运行"
 ---
 
@@ -505,7 +505,7 @@ title: "Harness 协调一次运行"
 
 <p class="course-topic">第 01 课　/　运行层与扩展</p>
 
-# Harness 协调一次运行
+# Harness <br>协调一次运行
 
 ::default::
 
@@ -610,7 +610,7 @@ title: "Skill 的组成"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/anthropic-skill-levels.webp" alt="技能的发现信息、主说明和附带资源分层加载" /><figcaption><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">原图来源 · Anthropic · The anatomy of a skill</a></figcaption></figure>
-<aside><p>看 File 列。名称与描述标明用途，主说明写步骤与边界，附带资源提供资料或脚本。</p>
+<aside><p>看 File 列。SKILL.md 头部用名称与描述标明用途，正文写步骤与边界。附带文件提供资料或脚本。</p>
 <p>图中 unlimited* 指可捆绑的资源总量，本轮上下文仍有限。具体加载时机由宿主决定。</p></aside>
 </div>
 
@@ -637,7 +637,7 @@ title: "Skill 的按需加载"
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-skill-context.webp" alt="上方是可发现的技能摘要。选中技能后，先读取主说明，再按其中的引用读取附带资源。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills#skills-and-the-context-window" target="_blank" rel="noopener">Anthropic · Skill 与上下文</a> · <a href="https://agentskills.io/home#how-do-agent-skills-work" target="_blank" rel="noopener">Agent Skills · 渐进式披露</a></figcaption></figure>
 <aside><p><b>上方 · 发现与匹配</b>宿主提供名称和描述，供模型匹配当前请求。</p>
-<p><b>右侧 · 按需读取</b>先读主说明，再读所需资源。核对返回内容是否进入本轮输入。</p></aside>
+<p><b>右侧 · 按需读取</b>先读 SKILL.md，再按引用读 forms.md。核对返回内容是否进入本轮输入。</p></aside>
 </div>
 
 <!--
@@ -660,7 +660,7 @@ title: "把固定检查交给脚本"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-skill-code.webp" alt="左侧指令引用右侧的可执行脚本。指令说明调用条件，脚本实现具体逻辑。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills#skills-and-code-execution" target="_blank" rel="noopener">Anthropic · Skill 与脚本</a></figcaption></figure>
-<aside><p><b>沿紫色箭头读</b>左侧说明何时调用，右侧脚本执行固定逻辑。</p>
+<aside><p><b>沿紫色箭头读</b>左侧 forms.md 指定调用条件，右侧脚本 extract_fields.py 提取表单字段。</p><ProjectionDetail source="/figures/lesson-01-sources/anthropic-skill-code.webp" :region="[80, 610, 309, 56]" alt="forms.md 中的脚本调用和输入输出参数" />
 <p><b>用脚本做检查时</b>记录受检版本、依赖和原始输出，区分通过、失败与环境阻塞。</p></aside>
 </div>
 
@@ -769,7 +769,7 @@ title: "为任务配置资料、能力与权限"
 
 ---
 layout: explain
-class: course-section
+class: course-section portrait-art
 title: "启动、暂停与结束"
 ---
 
@@ -781,7 +781,7 @@ title: "启动、暂停与结束"
 
 <p class="course-lead">配置就绪后，明确谁启动、何时暂停、怎样结束。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/langgraph-static-interrupt.png" alt="图中从开始经 call_model 到结束，右侧 Interrupt After 已勾选，在模型步骤后设置暂停点。" /><figcaption><span>右侧选择在模型调用结束后暂停。</span><a href="https://docs.langchain.com/oss/python/langgraph/interrupts#using-langsmith-studio" target="_blank" rel="noopener">原图 · LangGraph · Interrupts</a> · <a href="./figures/LANGCHAIN-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/langgraph-static-interrupt.png" alt="图中从开始经 call_model 到结束，右侧 Interrupt After 已勾选，在模型步骤后设置暂停点。" /><figcaption><span>右侧勾选 Interrupt After，<br>运行会在模型调用后暂停。</span><a href="https://docs.langchain.com/oss/python/langgraph/interrupts#using-langsmith-studio" target="_blank" rel="noopener">原图 · LangGraph · Interrupts</a> · <a href="./figures/LANGCHAIN-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
 
 <!--
 从运行的触发方式进入执行层的约束，最后区分停止原因和验收结论。
@@ -803,7 +803,7 @@ title: "触发、后台执行与自主程度"
 
 <div class="atlas wide paired-charts">
 <figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-auto-approval.png" alt="横轴是先前会话数，纵轴是全自动批准的会话占比，整体上升。" /><figcaption><a href="https://www.anthropic.com/research/measuring-agent-autonomy#experienced-users-in-claude-code-auto-approve-more-frequently-but-interrupt-more-often" target="_blank" rel="noopener">原图 · Anthropic · 图 2　自动批准的会话占比</a></figcaption></figure><figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-interruptions.png" alt="横轴同为先前会话数，纵轴是用户中断的轮次占比，整体上升。" /><figcaption><a href="https://www.anthropic.com/research/measuring-agent-autonomy#experienced-users-in-claude-code-auto-approve-more-frequently-but-interrupt-more-often" target="_blank" rel="noopener">原图 · Anthropic · 图 3　被中断的轮次占比</a></figcaption></figure>
-<aside><p><b>先看横轴</b>过往会话越多，自动批准和主动中断都更常见。左图按会话计，右图按轮次计。</p><p><b>课程补充</b>请求、事件或计划决定何时启动。后台也能等待审批，自主程度取决于授权和限制。</p></aside>
+<aside><p><b>横轴 · 过往会话数</b>从 10 到 1000 次，左图全自动批准的会话占比、右图用户中断的轮次占比总体都上升。</p><p><b>课程补充</b>请求、事件或计划决定何时启动。后台也能等待审批，自主程度取决于授权和限制。</p></aside>
 </div>
 
 <!--
@@ -853,8 +853,8 @@ title: "沙箱限制工具访问"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-01-sources/anthropic-sandbox.webp" alt="右上显示沙箱内获准和被拒的操作。网络请求经套接字交给代理，按目标和权限放行、拒绝或提请确认。" /><figcaption>原图 · <a href="https://www.anthropic.com/engineering/claude-code-sandboxing" target="_blank" rel="noopener">Anthropic · Claude Code 沙箱</a></figcaption></figure>
-<aside><p><b>右上 · 文件访问</b>写入能否成功取决于沙箱允许访问的路径。</p>
-<p><b>下方 · 网络出口</b>沿箭头看请求如何到达代理，再看左侧的放行、拒绝和询问分支。</p></aside>
+<aside><p><b>右上 · 文件访问</b>写入路径受限。图中允许写入 ./README.md，拒绝写入 ~/.bad_file。</p>
+<p><b>下方 · 网络出口</b>请求经代理检查。已知目标按规则放行或拒绝，未知目标请用户确认。</p></aside>
 </div>
 
 <!--
@@ -975,9 +975,9 @@ title: "验收与改进"
 
 # 验收与改进
 
-<p class="course-lead">从停止原因转向交付证据，再用受控复跑检验失败归因。</p>
+<p class="course-lead">从停止原因转向交付证据，<br>再用受控复跑检验失败归因。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-goals-evidence-loop.png" alt="上方一次请求给出结果后等待，下方按目标检查证据，满足条件才完成，否则回到执行。" /><figcaption><span>上排等待新请求，下排按证据决定是否继续。</span><a href="https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex" target="_blank" rel="noopener">原图 · OpenAI Cookbook</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-goals-evidence-loop.png" alt="上方一次请求给出结果后等待，下方按目标检查证据，满足条件才完成，否则回到执行。" /><figcaption><span>上排等待下一个请求。<br>下排检查证据，未达标就继续。</span><a href="https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex" target="_blank" rel="noopener">原图 · OpenAI Cookbook</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
 
 <!--
 先查外部产物，再沿轨迹提出失败假设，最后控制条件复跑。
@@ -1022,8 +1022,8 @@ title: "沿执行轨迹检验故障假设"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-01-sources/mlflow-trace.png" alt="左侧展开模型和工具调用的顺序与耗时，右侧列出所选步骤的输入和输出。" /><figcaption>原图 · <a href="https://mlflow.org/docs/latest/genai/concepts/trace/" target="_blank" rel="noopener">MLflow · 执行轨迹局部</a> · <a href="./figures/APACHE-2.0.txt" target="_blank" rel="noopener">Apache-2.0</a></figcaption></figure>
-<aside><p><b>左侧找步骤</b>沿调用顺序定位最早可见的偏差。</p>
-<p><b>右侧核对参数</b>先对照用户输入和调用参数，再查工具返回和下一轮实收内容。</p></aside>
+<aside><p><b>左侧找步骤</b>沿调用顺序定位最早可见的偏差。图中扳手标出 validate_address 调用。</p>
+<p><b>右侧核对参数</b>对照上方用户输入和下方调用参数。工具返回与下一轮实收内容另查。</p></aside>
 </div>
 
 <!--
@@ -1046,7 +1046,7 @@ title: "把验收变成可重复的评测"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/anthropic-evaluation-reliability.webp" alt="横轴是尝试次数。上方曲线要求至少成功一次，下方曲线要求每次都成功。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents#how-to-think-about-non-determinism-in-evaluations-for-agents" target="_blank" rel="noopener">Anthropic · 多次评测的通过率</a></figcaption></figure>
-<aside><p><b>上行 · 至少一次通过</b>看多次尝试后能否得到可用结果。</p><p><b>下行 · 每次都通过</b>看结果是否稳定。固定起点和评分标准，逐次保留轨迹与结果。</p></aside>
+<aside><p><b>绿线 · 至少一次通过</b>横轴是尝试次数。图中试 3 次，至少成功 1 次的概率为 97%。</p><p><b>橙线 · 每次都通过</b>同样试 3 次，全部成功的概率为 39%。固定起点和评分标准，逐次留证。</p></aside>
 </div>
 
 <!--

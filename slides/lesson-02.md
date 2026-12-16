@@ -24,7 +24,7 @@ title: "Agent 与项目 Harness"
 
 <div class="cover-copy"><p>每次修改都要留下<br>可复验的证据。</p><p>把验收条件接到可运行的检查，再用独立复验判断项目 Harness 的配置是否改善交付。</p></div>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/jain-behavioral-harness.png" alt="编码 Agent 使用插件运行 API 测试。测试调用待测服务并向插件报告结果，服务依赖由 HTTP 和 Kafka 模拟程序提供。" /><figcaption><span>沿左下方的测试请求和报告，找回传路径。</span><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheInnerLoopBehavioralHarness" target="_blank" rel="noopener">原图 · Naresh Jain · Behavioral harness</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/jain-behavioral-harness.png" alt="编码 Agent 使用插件运行 API 测试。测试调用待测服务并向插件报告结果，服务依赖由 HTTP 和 Kafka 模拟程序提供。" /><figcaption><span>左下方的插件运行 API 测试，再接收测试报告。</span><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheInnerLoopBehavioralHarness" target="_blank" rel="noopener">原图 · Naresh Jain · Behavioral harness</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
 第一课给出了单次运行的上下文、工具和权限边界。本课先看团队已有的工程反馈，再把这些能力接到运行路径。图中 BFF 为前端提供后端服务。紫框表示辅助验证的组件，课程关注测试如何把证据送回执行者。
@@ -64,7 +64,7 @@ title: "验收、验证与交付"
 
 <p class="course-lead">从行为预期到带版本的实测结果。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/gitlab-pipeline-stages.png" alt="GitLab 按 Build、Test、Deploy 三列组织流水线，九项作业各自显示运行状态。" /><figcaption><span>绿色对勾标明作业状态。验收仍要核对受检版本。</span><a href="https://docs.gitlab.com/ci/pipelines/#group-jobs-by-stage-or-needs-configuration" target="_blank" rel="noopener">原图 · GitLab · Pipeline stages</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/gitlab-pipeline-stages.png" alt="GitLab 按 Build、Test、Deploy 三列组织流水线，九项作业各自显示运行状态。" /><figcaption><span>从左到右是构建、测试和部署。<br>绿勾标明各项作业的状态。</span><a href="https://docs.gitlab.com/ci/pipelines/#group-jobs-by-stage-or-needs-configuration" target="_blank" rel="noopener">原图 · GitLab · Pipeline stages</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
 
 <!--
 检查层次取决于需要观察的效果。验证完成后，还要核对实际送入目标环境的制品。
@@ -145,7 +145,7 @@ title: "从目标断言失败到修复"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "按验证目标选择测试范围"
 ---
 
@@ -153,7 +153,7 @@ title: "按验证目标选择测试范围"
 
 <p class="course-topic">第 02 课　/　验收、验证与交付</p>
 
-# 按验证目标选择测试范围
+# 按验证目标<br>选择测试范围
 
 ::default::
 
@@ -168,7 +168,7 @@ Ham Vocke 引述 Mike Cohn 的测试金字塔讨论数量与粒度取舍。组�
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "单元测试界定局部规则"
 ---
 
@@ -176,11 +176,11 @@ title: "单元测试界定局部规则"
 
 <p class="course-topic">第 02 课　/　验收、验证与交付</p>
 
-# 单元测试界定局部规则
+# 单元测试<br>界定局部规则
 
 ::default::
 
-<div class="atlas tall">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/clemson-unit.svg" alt="领域逻辑、服务层与网关中的局部单元测试范围" /><figcaption><a href="https://martinfowler.com/articles/microservice-testing/#testing-unit-diagram" target="_blank" rel="noopener">Toby Clemson · 测试范围原图</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 <aside><div><b>看颜色与范围</b><p>黑纹外框标出服务的网络边界。粉纹小块标出隔离协作者的单元测试，红纹小块标出保留真实协作者的单元测试。</p></div><div><b>断言覆盖到哪里</b><p>两类检查都从选定单元的入口观察结果。使用替身的连接仍需另行检查。</p></div></aside>
 </div>
@@ -193,7 +193,7 @@ title: "单元测试界定局部规则"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio report
 title: "组件测试控制外部依赖"
 ---
 
@@ -201,7 +201,7 @@ title: "组件测试控制外部依赖"
 
 <p class="course-topic">第 02 课　/　验收、验证与交付</p>
 
-# 组件测试控制外部依赖
+# 组件测试<br>控制外部依赖
 
 ::default::
 
@@ -218,7 +218,7 @@ title: "组件测试控制外部依赖"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "集成测试检验真实连接"
 ---
 
@@ -226,13 +226,13 @@ title: "集成测试检验真实连接"
 
 <p class="course-topic">第 02 课　/　验收、验证与交付</p>
 
-# 集成测试检验真实连接
+# 集成测试<br>检验真实连接
 
 ::default::
 
-<div class="atlas tall">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/clemson-integration.svg" alt="两个独立的集成范围分别覆盖外部服务连接与数据存储连接" /><figcaption><a href="https://martinfowler.com/articles/microservice-testing/#testing-integration-diagram" target="_blank" rel="noopener">Toby Clemson · 测试范围原图</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><div><b>看跨边界的连接</b><p>两处高亮分别覆盖服务与外部依赖的交互。每次检查可以只选择其中一条连接。</p></div><div><b>保留连接证据</b><p>记录参与双方版本、真实依赖、输入和实测效果，同时标明其余连接的覆盖情况。</p></div></aside>
+<aside><div><b>看跨边界的连接</b><p>右上虚线框检验与外部服务的连接，左下框检验与数据存储的连接。可以分别检查。</p></div><div><b>保留连接证据</b><p>记录参与双方版本、真实依赖、输入和实测效果，同时标明其余连接的覆盖情况。</p></div></aside>
 </div>
 
 <!--
@@ -266,7 +266,7 @@ title: "契约验证连接两侧的证据"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio process
 title: "端到端测试观察完整路径"
 ---
 
@@ -274,11 +274,11 @@ title: "端到端测试观察完整路径"
 
 <p class="course-topic">第 02 课　/　验收、验证与交付</p>
 
-# 端到端测试观察完整路径
+# 端到端测试<br>观察完整路径
 
 ::default::
 
-<div class="atlas tall">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/clemson-end-to-end.svg" alt="端到端检查涵盖多项服务和外部依赖的组合" /><figcaption><a href="https://martinfowler.com/articles/microservice-testing/#testing-end-to-end-diagram" target="_blank" rel="noopener">Toby Clemson · 测试范围原图</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 <aside><div><b>沿系统边界读图</b><p>一次检查从使用者可达的入口驱动关键行为，并在约定终点读取外部效果。</p></div><div><b>控制成本</b><p>固定起始数据，记录真实或接近目标的环境、依赖版本及清理条件。</p></div></aside>
 </div>
@@ -305,7 +305,7 @@ title: "合入前复验实际候选提交"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/github-checks-by-commit.png" alt="在 Checks 页签打开提交列表，可按提交标识切换检查结果。" /><figcaption>原图 · <a href="https://docs.github.com/en/pull-requests/reference/status-checks" target="_blank" rel="noopener">GitHub · 状态检查</a> · <a href="https://docs.github.com/en/actions/tutorials/store-and-share-data#validating-artifacts" target="_blank" rel="noopener">制品摘要核验</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>在 Checks 中定位提交</b>先核对受检提交。合入前还要确认目标分支与变更分支组成的候选是否变化。</p><p><b>从提交追到制品</b>提交标识定位源码，制品摘要核对构建产物。把两者与检查报告关联。</p></aside>
+<aside><p><b>在 Checks 中定位提交</b>当前打勾的提交是 0644420，蓝色高亮的是另一条。合入前还要核对目标分支与变更分支组成的候选。</p><p><b>从提交追到制品</b>提交标识定位源码，制品摘要核对构建产物。把两者与检查报告关联。</p></aside>
 </div>
 
 <!--
@@ -426,9 +426,9 @@ title: "工程文档"
 
 # 工程文档
 
-<p class="course-lead">检查依赖一套可找到、可维护的依据。</p>
+<p class="course-lead">检查需要可靠的依据。<br>团队要能找到它，也能更新它。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-knowledge-limits.webp" alt="下方的外部文档、聊天消息和隐性知识位于 Codex 视野之外，右侧箭头把知识带入代码库。" /><figcaption><span>从下往上看，哪些资料还在代码库之外？</span><a href="https://openai.com/index/harness-engineering/#agent-legibility-is-the-goal" target="_blank" rel="noopener">原图 · OpenAI</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/openai-knowledge-limits.webp" alt="下方的外部文档、聊天消息和隐性知识位于 Codex 视野之外，右侧箭头把知识带入代码库。" /><figcaption><span>下方的文档、聊天和个人经验，<br>写入代码库后才对图中的<br>Codex 可见。</span><a href="https://openai.com/index/harness-engineering/#agent-legibility-is-the-goal" target="_blank" rel="noopener">原图 · OpenAI</a></figcaption></figure>
 
 <!--
 从规则索引进入架构、授权与操作方法，使后续读者能确定每份材料解决什么问题。
@@ -534,7 +534,7 @@ title: "C4 系统上下文图"
 
 ---
 layout: explain
-class: lesson-page folio vertical
+class: lesson-page folio vertical portrait
 title: "RFC 讨论方案，ADR 记录决定"
 ---
 
@@ -573,7 +573,7 @@ title: "开发规范关联检查入口"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/github-reviews-and-checks.png" alt="第一栏等待评审批准。第二栏显示两项失败、三项等待、十三项成功。底部显示与基线没有冲突。" /><figcaption><a href="https://github.blog/changelog/2024-12-03-improved-pull-request-merge-experience-now-in-public-preview/" target="_blank" rel="noopener">原图 · GitHub · 合入前的评审和检查</a></figcaption></figure>
-<aside><p><b>上方 · 人工评审</b>仍需一位有写入权限的评审人批准。</p><p><b>中间 · 自动检查</b>构建和静态检查失败。即使下方显示无合并冲突，也要核对必需检查和评审要求。</p></aside>
+<aside><p><b>上方 · 人工评审</b>仍需一位有写入权限的评审人批准。</p><p><b>中间 · 自动检查</b>构建和静态检查失败，3 项等待，13 项通过。下方虽无合并冲突，仍须核对必需检查和评审要求。</p></aside>
 </div>
 
 <!--
@@ -598,7 +598,7 @@ title: "可核验的操作指南"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/kubernetes-check-service.png" alt="上方查询返回 NotFound。创建 Service 后再次运行同一查询，下方列表出现名为 hostnames 的服务。" /><figcaption><a href="https://kubernetes.io/zh-cn/docs/tasks/debug/debug-application/debug-service/#does-the-service-exist" target="_blank" rel="noopener">原文截图 · Kubernetes · 调试 Service</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://diataxis.fr/how-to-guides/" target="_blank" rel="noopener">Diátaxis · 操作指南</a></figcaption></figure>
-<aside><p><b>先看两次查询</b>上方查不到服务。创建后复查，结果列出名称、地址和端口。</p><p><b>课程补充 · 复跑指南</b>列清权限、依赖和起始状态。指出结果位置，区分操作偏差与环境阻塞，写明恢复条件。</p></aside>
+<aside><p><b>先看两次查询</b>查询 hostnames 返回 NotFound。创建后复查，底部列出服务名、地址和端口 80/TCP。</p><p><b>课程补充 · 复跑指南</b>列清权限、依赖和起始状态。指出结果位置，区分操作偏差与环境阻塞，写明恢复条件。</p></aside>
 </div>
 
 <!--
@@ -642,9 +642,9 @@ title: "敏捷迭代"
 
 # 敏捷迭代
 
-<p class="course-lead">有了依据和检查，就可以按可独立验收的结果划分工作。</p>
+<p class="course-lead">有了依据和检查，就可以按<br>能独立验收的结果划分工作。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/atlassian-sprints.webp" alt="横向时间轴上，彩色条带标出不同工作项的安排，顶端列出迭代和发布节点。" /><figcaption><span>对齐顶部的迭代边界，查每项工作跨了几段。</span><a href="https://www.atlassian.com/agile/scrum/sprints" target="_blank" rel="noopener">原图 · Atlassian · Sprints</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/atlassian-sprints.webp" alt="横向时间轴上，彩色条带标出不同工作项的安排，顶端列出迭代和发布节点。" /><figcaption><span>对照顶部迭代边界，沿彩色条带<br>看每项工作跨了几轮。</span><a href="https://www.atlassian.com/agile/scrum/sprints" target="_blank" rel="noopener">原图 · Atlassian · Sprints</a></figcaption></figure>
 
 <!--
 以可独立验收的小批次组织工作，再明确每项工作都要满足的共同质量要求。
@@ -714,7 +714,7 @@ title: "可观测性与线上反馈"
 
 <p class="course-lead">交付后的行为需要独立观察。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-continuous-feedback.png" alt="上路检查代码库的持续偏移，下路读延迟、错误率和可用性，两路信号都返回编码 Agent。" /><figcaption><span>下方回路把运行信号带回开发环节。</span><a href="https://martinfowler.com/articles/harness-engineering.html#TimingKeepQualityLeft" target="_blank" rel="noopener">原图 · Birgitta Böckeler</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-continuous-feedback.png" alt="上路检查代码库的持续偏移，下路读延迟、错误率和可用性，两路信号都返回编码 Agent。" /><figcaption><span>上路检查代码库的持续偏移。<br>下路把延迟、错误率和可用性<br>反馈给 Agent。</span><a href="https://martinfowler.com/articles/harness-engineering.html#TimingKeepQualityLeft" target="_blank" rel="noopener">原图 · Birgitta Böckeler</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
 先介绍信号和指标口径，再按版本比较，并把观察结果送回下一轮工作。图中反馈路径是作者提出的设计，实际效果还要查运行数据。
@@ -736,7 +736,7 @@ title: "用运行信号定位受阻步骤"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/opentelemetry-waterfall-trace.svg" alt="从 client 和 API 逐层展开调用。横条标出各次操作的起止，下一层可见子调用与重复轮询。" /><figcaption>原图 · <a href="https://opentelemetry.io/docs/concepts/observability-primer/" target="_blank" rel="noopener">OpenTelemetry · 追踪瀑布图</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>先用指标和日志定位</b>用指标找出变化窗口，从日志提取时间、版本和请求标识。</p><p><b>再沿瀑布图追踪</b>从上到下看调用层级，左右看起止时间。重叠区间会同时计时。</p></aside>
+<aside><p><b>先用指标和日志定位</b>用指标找出变化窗口，从日志提取时间、版本和请求标识。</p><p><b>再沿瀑布图追踪</b>纵向看调用层级，横向看起止时间。右下 3 次 /poll 的耗时相互重叠。</p></aside>
 </div>
 
 <!--
@@ -797,7 +797,7 @@ title: "按版本比较同一组信号"
 
 ---
 layout: explain
-class: lesson-page
+class: lesson-page folio
 title: "错误预算的消耗速率"
 ---
 
@@ -805,13 +805,13 @@ title: "错误预算的消耗速率"
 
 <p class="course-topic">第 02 课　/　可观测性与线上反馈</p>
 
-# 错误预算的消耗速率
+# 错误预算的<br>消耗速率
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/references/sre-error-budget-burn.webp" alt="横轴是按固定速率消耗的天数，纵轴是剩余错误预算。消耗率越高，预算线下降越快、触底越早。" /><figcaption><a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 5-4</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></figcaption></figure>
-<aside><p><b>计算消耗率</b>目标允许的未达标比例大于零时，用窗口内实测的未达标比例除以该值。零预算按另行约定处理。</p><p><b>判断告警</b>曲线越陡，预算越早用完。结合长窗的累计消耗和短窗的消耗速度，再核对事件量与处置能力。</p></aside>
+<aside><p><b>计算消耗率</b>目标允许的未达标比例大于零时，用窗口内实测的未达标比例除以该值。零预算按另行约定处理。</p><p><b>读图与告警</b>蓝线 30 天用完，橙线消耗率是蓝线的 10 倍，3 天用完。告警要核对长短窗口、事件量和处置能力。</p></aside>
 </div>
 
 <!--
@@ -857,9 +857,9 @@ title: "为 Agent 接入工程能力"
 
 # 为 Agent<br>接入工程能力
 
-<p class="course-lead">将团队已有的工程依据、检查与反馈接到 Agent 的运行路径。</p>
+<p class="course-lead">将团队已有的工程依据、检查<br>与反馈接到 Agent 的运行路径。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-change-lifecycle.png" alt="从左侧的项目指引进入中间的编码 Agent。右侧自检、人工评审和流水线分别返回信号。" /><figcaption><span>从左侧指引读到右侧自检、评审和流水线。</span><a href="https://martinfowler.com/articles/harness-engineering.html#TimingKeepQualityLeft" target="_blank" rel="noopener">原图 · Birgitta Böckeler · Change lifecycle</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-change-lifecycle.png" alt="从左侧的项目指引进入中间的编码 Agent。右侧自检、人工评审和流水线分别返回信号。" /><figcaption><span>左侧指引先进入 Agent。<br>右侧自检、评审和流水线<br>再返回结果。</span><a href="https://martinfowler.com/articles/harness-engineering.html#TimingKeepQualityLeft" target="_blank" rel="noopener">原图 · Birgitta Böckeler · Change lifecycle</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
 从可授权的委托开始，再看运行前与运行后分别提供哪些信号。
@@ -1004,7 +1004,7 @@ title: "可复跑的失败报告"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/playwright-report-assertion.png" alt="上方指出测试文件和 Chromium。错误明细显示等待 5000 毫秒后第 63 行断言超时，预期剩余 2 项，实测剩余 3 项。" /><figcaption><a href="https://playwright.dev/docs/running-tests#test-reports" target="_blank" rel="noopener">原图 · Playwright · HTML 测试报告</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>先看 Errors</b>第 63 行断言等待 5 秒后超时。预期还剩 2 项，实际显示 3 项。</p><p><b>复跑还需哪些记录</b>关联候选版本、输入、检查入口和原始输出。执行未确认、依赖阻塞与断言失败分开处理。</p></aside>
+<aside><p><b>先看 Errors</b>第 63 行断言等待 5 秒后超时。预期还剩 2 项，实际显示 3 项。</p><ProjectionDetail source="/figures/lesson-02-sources/playwright-report-assertion.png" :region="[625, 1299, 842, 101]" alt="预期还剩 2 项，实际显示 3 项" /><p><b>复跑还需哪些记录</b>关联候选版本、输入、检查入口和原始输出。执行未确认、依赖阻塞与断言失败分开处理。</p></aside>
 </div>
 
 <!--
@@ -1029,7 +1029,7 @@ title: "将检查结果接回运行路径"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/jain-harness-sequence.png" alt="左侧 Agent 经插件发起测试。中间准备依赖、执行请求并核对结果，底部虚线将结果经插件送回 Agent。" /><figcaption>原图 · <a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheInnerLoopBehavioralHarness" target="_blank" rel="noopener">Naresh Jain · 检查结果回传</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><p><b>上方触发，中间执行</b>沿箭头看插件怎样发起测试，测试怎样控制依赖、发出请求并核验结果。</p><p><b>底部虚线回传</b>沿虚线查报告送到哪里。候选仍有效时可在原版本上补证。</p></aside>
+<aside><p><b>上方触发，中间执行</b>插件启动 API 测试。先设置模拟依赖，再发请求，最后核对调用和消息。</p><ProjectionDetail source="/figures/lesson-02-sources/jain-harness-sequence.png" :region="[415, 1034, 308, 64]" alt="测试向插件返回结果和覆盖率" /><p><b>底部虚线回传</b>结果和覆盖率返回插件，插件把结果交给 Agent。候选有效时可原版补证。</p></aside>
 </div>
 
 <!--
@@ -1040,7 +1040,7 @@ title: "将检查结果接回运行路径"
 
 ---
 layout: explain
-class: course-section
+class: course-section long-heading
 title: "团队工作方式的调整"
 ---
 
@@ -1050,9 +1050,9 @@ title: "团队工作方式的调整"
 
 # 团队工作方式的调整
 
-<p class="course-lead">持续维护规则、环境和评价标准，才能让后续工作重复使用这些入口。</p>
+<p class="course-lead">持续维护规则、环境和评价标准，<br>让后续工作能复用这些入口。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-sensors-scope.png" alt="从左至右是编码会话、持续集成流水线和重复检查，右下角标明生产运行反馈未纳入这次实验。" /><figcaption><span>先看三列检查，再看右下方未纳入的线上反馈。</span><a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#OverviewOfAllSensorsUsed" target="_blank" rel="noopener">原图 · Birgitta Böckeler</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-sensors-scope.png" alt="从左至右是编码会话、持续集成流水线和重复检查，右下角标明生产运行反馈未纳入这次实验。" /><figcaption><span>三列分别是编码会话、持续集成<br>和重复检查。右下角的线上反馈<br>未纳入这次实验。</span><a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#OverviewOfAllSensorsUsed" target="_blank" rel="noopener">原图 · Birgitta Böckeler</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
 先明确维护职责，再看实测中的质量、时长和开销。原文的检查范围没有覆盖生产反馈。团队仍需指定线上监测与维护责任。
@@ -1099,7 +1099,7 @@ title: "同看通过数、时长和开销"
 
 <div class="atlas">
 <figure><ProjectionImage :labels="['橙色 Luna · 紫色 Sol', '向右　估算开销增加', '向上　平均用时增加']" src="/figures/lesson-02-sources/jain-study.png" alt="横轴为单次平均估算开销（美元），纵轴为平均用时（分钟）。紫色 Sol 和橙色 Luna 各有两组。" /><figcaption><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#TheEconomicsOfConsistentOutcomes" target="_blank" rel="noopener">Naresh Jain · 图 6　Cost vs Time</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><p><b>每种模型分两组</b>有无 Harness 各跑 10 次。启动成功且通过全部 178 项外部检查才算通过。</p><p><b>接入后看同色两点</b>两种模型的用时和估算开销均增加。Sol 保持 10/10，Luna 从 3/10 升至 10/10。</p></aside>
+<aside><p><b>每种模型分两组</b>有无 Harness 各跑 10 次。启动成功且通过全部 178 项外部检查才算通过。</p><p><b>接入后看同色两点</b>横轴按美元计，纵轴按分钟计。两组都向右上移。Sol 保持 10/10，Luna 从 3/10 升至 10/10。</p></aside>
 </div>
 
 <!--
@@ -1120,9 +1120,9 @@ title: "项目机制配置"
 
 # 项目机制配置
 
-<p class="course-lead">从资料入口到服务器端门禁，核对各项机制在哪里生效。</p>
+<p class="course-lead">从资料入口到服务器端门禁，<br>核对各项机制在哪里生效。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-sidecar.png" alt="右侧代码库的配置列出检查命令，左侧编码 Agent 通过辅助进程启动检查、读取结果。" /><figcaption><span>右侧配置列出工具，左侧辅助进程负责调用。</span><a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#AppendixAboutTooling" target="_blank" rel="noopener">原图 · Birgitta Böckeler · Sensors sidecar</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/boeckeler-sidecar.png" alt="右侧代码库的配置列出检查命令，左侧编码 Agent 通过辅助进程启动检查、读取结果。" /><figcaption><span>右侧配置列出检查命令。<br>左侧辅助进程调用工具，<br>读取检查结果。</span><a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#AppendixAboutTooling" target="_blank" rel="noopener">原图 · Birgitta Böckeler · Sensors sidecar</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
 
 <!--
 按项目说明、能力选择、事件触发、权限和结果接手的顺序逐项定位。
@@ -1163,13 +1163,13 @@ title: "项目 Skill 的适用条件与生效验证"
 
 <p class="course-topic">第 02 课　/　项目机制配置</p>
 
-# 项目 Skill 的适用条件与生效验证
+# 项目 Skill 的<br>适用条件与<br>生效验证
 
 ::default::
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/anthropic-skill-bundle.webp" alt="左侧主说明引用右侧的参考资料和操作文档，操作文档还可指向脚本。" /><figcaption>原图 · <a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills#the-anatomy-of-a-skill" target="_blank" rel="noopener">Anthropic · Skill 中的资源引用</a></figcaption></figure>
-<aside><p><b>沿引用找入口</b>左侧是主说明，右侧是附带资料。先核对适用范围与所需检查。</p><p><b>沿记录查执行</b>再查技能是否选中、检查是否执行、报告对应哪一版候选。</p></aside>
+<aside><p><b>沿引用找入口</b>左侧 SKILL.md 引用右侧两份资料。先查适用范围和检查要求。</p><ProjectionDetail source="/figures/lesson-02-sources/anthropic-skill-bundle.webp" :region="[901, 160, 288, 52]" alt="右上方 pdf/reference.md" /><ProjectionDetail source="/figures/lesson-02-sources/anthropic-skill-bundle.webp" :region="[901, 563, 288, 52]" alt="右下方 pdf/forms.md" /><p><b>沿记录查执行</b>再查技能是否选中、检查是否执行、报告对应哪一版候选。</p></aside>
 </div>
 
 <!--
@@ -1292,7 +1292,7 @@ title: "用原始验收条件组织复核"
 
 <div class="atlas">
 <figure><ProjectionImage :labels="['有开发期 Harness', '无开发期 Harness']" src="/figures/lesson-02-sources/jain-setup.png" alt="相同要求分别进入有无开发期 Harness 的工作区。下方外部评价器向上检查两个候选服务，再汇总各次结果。" /><figcaption><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html#ExperimentSetup" target="_blank" rel="noopener">原图 · Naresh Jain · 图 1</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><p><b>从上方的共同要求出发</b>复核者取得已确认的验收条件、实际候选版本和可重复运行的检查入口。</p><p><b>沿下方绿色区域向上看</b>同一外部评价器独立检查两组服务。复核者记录实测偏差、未覆盖范围和决定依据。</p></aside>
+<aside><p><b>从上方的共同要求出发</b>复核者取得已确认的验收条件、实际候选版本和可重复运行的检查入口。</p><p><b>沿下方绿色区域向上看</b>同一外部评价器用 178 项验收测试分别检查两组服务。复核者记录偏差、未覆盖范围和决定依据。</p></aside>
 </div>
 
 <!--
@@ -1311,11 +1311,11 @@ title: "搭建和改进 Harness"
 
 <p class="course-topic">第 08 节</p>
 
-# 搭建和改进 Harness
+# 搭建和改进<br>Harness
 
-<p class="course-lead">先证明检查能发现偏差，再评价反馈是否改善整项交付。</p>
+<p class="course-lead">先证明检查能发现偏差，<br>再评估反馈能否改善整项交付。</p>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/anthropic-eval-roadmap.webp" alt="从左向右，建设评测集、搭建评测环境，再核对执行轨迹、监视饱和度并长期维护。" /><figcaption><span>从左到右，依次是评测集、评测环境和维护。</span><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents#maintain-and-use-the-eval-long-term" target="_blank" rel="noopener">原图 · Anthropic</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/anthropic-eval-roadmap.webp" alt="从左向右，建设评测集、搭建评测环境，再核对执行轨迹、监视饱和度并长期维护。" /><figcaption><span>从左到右，先建评测集，再搭建<br>运行环境，最后持续维护评测。</span><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents#maintain-and-use-the-eval-long-term" target="_blank" rel="noopener">原图 · Anthropic</a></figcaption></figure>
 
 <!--
 从干净环境建立基线，沿缺失证据定位问题，并由维护者版本化改进。
@@ -1337,7 +1337,7 @@ title: "从干净工作区建立基线"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/swe-bench-table-9.png" alt="表中 base_commit 固定代码起点，FAIL_TO_PASS 和 PASS_TO_PASS 列出两类测试，env_install_commit 指定安装依赖所用的提交。" /><figcaption><a href="https://arxiv.org/pdf/2310.06770v3#page=17" target="_blank" rel="noopener">原表截图 · Jimenez 等 · SWE-bench 表 9</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>首尾两行 · 固定环境</b>首行是代码起点，末行指定安装依赖使用的提交。两者都要记录。</p><p><b>表尾 · 两组测试</b>一组测试从失败转为通过，另一组始终通过。检查受阻时先恢复环境。</p></aside>
+<aside><p><b>首尾两行 · 固定环境</b>base_commit 固定代码起点。末行固定安装依赖用的提交。两者都要记录。</p><p><b>表尾 · 两组测试</b>FAIL_TO_PASS 从失败转为通过，PASS_TO_PASS 始终通过。检查受阻时先恢复环境。</p></aside>
 </div>
 
 <!--
@@ -1410,7 +1410,7 @@ title: "第一层复验断言能否检出缺陷"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/boeckeler-mutation.png" alt="图中绿色区域列出已有断言，右侧红框标出未核对的输出。下方代码标出相应的字段。" /><figcaption>原图 · <a href="https://martinfowler.com/articles/sensors-for-coding-agents.html#MutationTesting" target="_blank" rel="noopener">Birgitta Böckeler · 变异测试</a> · <a href="https://martinfowler.com/faq.html" target="_blank" rel="noopener">转载说明</a></figcaption></figure>
-<aside><p><b>从上方调用看输出</b>绿色框列出已有断言。右侧红框中的输出虽然经过计算，却没有被断言核对。</p><p><b>再复验敏感性</b>同一断言在已知缺陷版失败、在修复候选版通过，再复查正常行为。</p></aside>
+<aside><p><b>从上方调用看输出</b>绿框有断言。右侧红框两项已算出结果，却没有断言。</p><ProjectionDetail source="/figures/lesson-02-sources/boeckeler-mutation.png" :region="[1334, 559, 368, 165]" alt="未设断言的两项输出 postingOverTime 和 joinActivity" /><p><b>再复验敏感性</b>核对断言能否在缺陷版失败、修复版通过，再复查正常行为。</p></aside>
 </div>
 
 <!--
@@ -1483,7 +1483,7 @@ title: "将改进纳入版本与复测"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/lesson-02-sources/langsmith-experiment-regressions.png" alt="上方对比实验得分和延迟，下方按同一条输入逐项显示反馈键的改善和退化。" /><figcaption><a href="https://docs.langchain.com/langsmith/compare-experiment-results#view-regressions-and-improvements" target="_blank" rel="noopener">原图 · LangSmith · 实验对比</a> · <a href="./figures/LANGCHAIN-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><p><b>先看上方，再查明细</b>从得分和延迟回到逐项结果。相对参照实验，红色标出退化，绿色标出改善。</p><p><b>课程补充 · 采用条件</b>目标达成且约束满足，才交负责人批准。触及红线就停止扩用或撤回。</p></aside>
+<aside><p><b>先看上方，再查明细</b>上方汇总得分与延迟。特写左列是基准 B，右列是 A。绿色表示改善，红色表示退化。</p><ProjectionDetail source="/figures/lesson-02-sources/langsmith-experiment-regressions.png" :region="[762, 492, 264, 82]" alt="前两项在基准列与 A 列的比较，A 列依次标为绿色和红色" /><p><b>课程补充 · 采用条件</b>目标达成且约束满足，才交负责人批准。触及红线就停止扩用或撤回。</p></aside>
 </div>
 
 <!--

@@ -23,7 +23,7 @@ title: "Agent 编排与运行"
 
 <div class="cover-copy"><p>会话结束后，工作项仍可继续。</p><p>会话保存交互历史，运行记录一次有起止的执行，工作项跨尝试保存交付责任、候选版本与验收决定。</p></div>
 
-<figure class="chapter-art"><ProjectionImage src="/figures/chapters/temporal-processes.png" alt="同一工作流程跨三个进程执行。第一次在 C 中断，第二次在 D 中断，第三次完成 D 和 E。" /><figcaption><span>顺着三段进程记录，看 C、D 中断后分别从哪一步恢复。</span><a href="https://temporal.io/blog/what-is-durable-execution" target="_blank" rel="noopener">原图 · Tom Wheeler / Temporal</a></figcaption></figure>
+<figure class="chapter-art"><ProjectionImage src="/figures/chapters/temporal-processes.png" alt="同一工作流程跨三个进程执行。第一次在 C 中断，第二次在 D 中断，第三次完成 D 和 E。" /><figcaption><span>进程一在 C 中断。进程二从 C 继续，在 D 中断。进程三从 D 继续，完成 E。</span><a href="https://temporal.io/blog/what-is-durable-execution" target="_blank" rel="noopener">原图 · Tom Wheeler / Temporal</a></figcaption></figure>
 
 <!--
 第三课把规格与候选证据关联起来。会话结束后，推进者还要确定接下来由谁接手、满足什么条件才能继续。原图展示进程接续。工作项、会话和运行属于不同的记录，跨尝试延续责任需要单独登记。
@@ -99,7 +99,7 @@ title: "从工具结果定位执行尝试"
 
 ---
 layout: full-figure
-class: integrated-slide folio process
+class: integrated-slide folio vertical
 title: "开发者逐轮确认产物"
 ---
 
@@ -122,7 +122,7 @@ title: "开发者逐轮确认产物"
 
 ---
 layout: full-figure
-class: integrated-slide folio vertical
+class: integrated-slide folio vertical portrait
 title: "单次运行留下的状态"
 ---
 
@@ -136,7 +136,7 @@ title: "单次运行留下的状态"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/openai-codex-trace.png" alt="同一次工作流追踪中，左列展开不同角色下的模型请求、工具调用与交接，右侧横条显示时间分布。" /><figcaption><a href="https://developers.openai.com/cookbook/examples/codex/codex_mcp_agents_sdk/building_consistent_workflows_codex_cli_agents_sdk" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Multi-Agent Trace</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><p><b>左侧 · 调用层级</b>Project Manager 调用模型和 codex 工具，再通过 Handoff 交给 Designer。</p><p><b>右侧 · 时间分布</b>沿蓝条看角色交接的时间。核对结果还要查请求、返回和退出状态。</p></aside>
+<aside><p><b>左侧 · 调用层级</b>Project Manager 调用模型和 codex 工具，再通过 Handoff 交给 Designer。</p><ProjectionDetail source="/figures/references/openai-codex-trace.png" :region="[60, 513, 394, 166]" alt="模型调用之后，工作交给 Designer" /><p><b>右侧 · 时间分布</b>蓝条标出各角色的运行时段。转交前端时有红色警告，还要查请求、返回和退出状态。</p></aside>
 </div>
 
 <!--
@@ -159,7 +159,7 @@ title: "集成范围与自动推进范围"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/fabro-runs.png" alt="看板从左到右将运行分为执行、等待、验证与合并。待答问题和检查状态分别显示在不同列。" /><figcaption><a href="https://github.com/fabro-sh/fabro" target="_blank" rel="noopener">原图 · Fabro · Runs</a> · <a href="./figures/references/FABRO-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><p><b>执行、等待、验证、合并</b>左起第二列在等人回答，第三列显示检查失败或仍在等待。</p><p><b>课程补充 · 谁能推进</b>系统记录检查结果，审批人登记决定。继续前核对当前版本和批准范围。</p></aside>
+<aside><p><b>执行、等待、验证、合并</b>左起第二列在等人回答，第三列显示检查失败或仍在等待。</p><ProjectionDetail source="/figures/references/fabro-runs.png" :region="[1289, 667, 348, 73]" alt="第三列显示有两项检查失败" /><p><b>课程补充 · 谁能推进</b>系统记录检查结果，审批人登记决定。继续前核对当前版本和批准范围。</p></aside>
 </div>
 
 <!--
@@ -214,7 +214,7 @@ title: "可复查的验收约定"
 
 ---
 layout: full-figure
-class: integrated-slide folio vertical
+class: integrated-slide folio vertical portrait
 title: "检查结果与推进分支"
 ---
 
@@ -283,7 +283,7 @@ title: "何时需要跨会话编排与协作"
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio
 title: "一次委派的输入、权限与回传"
 ---
 
@@ -291,13 +291,13 @@ title: "一次委派的输入、权限与回传"
 
 <p class="course-topic">第 04 课　/　跨会话编排</p>
 
-# 一次委派的输入、权限与回传
+# 一次委派的<br>输入、权限<br>与回传
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/references/openai-codex-handoffs.png" alt="项目经理与不同执行角色之间双向交接，任务文件列在右侧，各执行角色通过下方 Codex MCP 使用工具。" /><figcaption><a href="https://developers.openai.com/cookbook/examples/codex/codex_mcp_agents_sdk/building_consistent_workflows_codex_cli_agents_sdk" target="_blank" rel="noopener">原图 · OpenAI Cookbook · Multi-Agent Codex Workflow</a> · <a href="./figures/OPENAI-MIT.txt" target="_blank" rel="noopener">MIT</a></figcaption></figure>
-<aside><p><b>沿一组双向箭头读</b>上方负责人把工作交给执行角色。右侧是任务资料，下方是共同的工具入口。</p><p><b>课程补充 · 委派约定</b>派发时注明目标、资料版本、授权和暂停条件。回传时交付产物、证据与未决事项。</p></aside>
+<aside><p><b>上下交接</b>负责人把工作交给设计、前端、后端和测试。右侧列出资料，下方共用 Codex MCP。</p><p><b>课程补充 · 委派约定</b>派发时注明目标、资料版本、授权和暂停条件。回传时交付产物、证据与未决事项。</p></aside>
 </div>
 
 <!--
@@ -367,7 +367,7 @@ title: "任务认领与租约"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/references/kleppmann-fencing-tokens.png" alt="同一资源的新租约获得更大的授权序号。存储端接受新序号后，拒绝携带较小序号的迟到写入。" /><figcaption><a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html" target="_blank" rel="noopener">原图 · Martin Kleppmann · Fencing tokens</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></figcaption></figure>
-<aside><p><b>租约限定认领期限</b>租约到期后，旧执行者仍可能运行。新执行者认领同一资源时获得更大的授权序号。</p><p><b>存储端核验写入</b>存储端为每项资源记录已接受的最大授权序号，拒绝携带较小序号的写入。</p></aside>
+<aside><p><b>租约限定认领期限</b>图中执行者 1 暂停时租约到期。执行者 2 认领同一资源，授权序号从 33 升至 34。</p><p><b>存储端核验写入</b>每项资源记录已接受的最大序号。图中先接受 34，再拒绝序号为 33 的迟到写入。</p></aside>
 </div>
 
 <!--
@@ -417,7 +417,7 @@ title: "跨会话接手需要保留的记录"
 
 <div class="atlas wide">
 <figure><ProjectionImage src="/figures/references/gdymind-memory-layers.png" alt="会话内保留近期内容，跨会话整理可检索的事实，跨运行保留经过检验的工具。" /><figcaption><a href="https://gdymind.com/2026/12/09/swarm-agent/" target="_blank" rel="noopener">原图 · gdymind · Swarm Agent</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>接手时先看进度</b>交接已完成步骤、等待条件及证据位置。恢复前重新核对容易变化的状态。</p><p><b>复用前再看依据</b>长期事实标明维护人和适用版本，工具需要重新验证。图中时长取决于实现。</p></aside>
+<aside><p><b>从左向右</b>会话内保留近期原文，跨会话用索引查事实，跨运行复用已测工具。图中时长随实现而异。</p><p><b>接手时</b>核对进度、等待条件和证据位置。复查易变状态、事实的维护人和适用版本，重新验证工具。</p></aside>
 </div>
 
 <!--
@@ -428,7 +428,7 @@ title: "跨会话接手需要保留的记录"
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio
 title: "共享索引连接权威事实"
 ---
 
@@ -436,11 +436,11 @@ title: "共享索引连接权威事实"
 
 <p class="course-topic">第 04 课　/　跨会话编排</p>
 
-# 共享索引连接权威事实
+# 共享索引<br>连接权威事实
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/references/anthropic-index-memory.png" alt="每次运行都加载指令、索引和已向用户报告的内容。笔记与进度按需读取，运行中可以写回。" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">原图 · William Hu / Anthropic · Memory</a></figcaption></figure>
 <aside><p><b>先看右列</b>每次运行加载指令、索引和已报告记录。笔记与任务进度按需读取。</p><p><b>课程补充 · 回查依据</b>共享条目标明来源、版本和维护人。发现冲突时，回到权威记录核对。</p></aside>
 </div>
@@ -488,7 +488,7 @@ title: "局部通过后的集成验收"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/github-merge-queue.png" alt="合并队列按顺序列出待合入的变更。列表显示各项的排队状态，右侧显示队列统计。" /><figcaption><a href="https://github.blog/changelog/2023-02-08-pull-request-merge-queue-public-beta/" target="_blank" rel="noopener">原图 · GitHub · Merge queue</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" target="_blank" rel="noopener">检查条件</a></figcaption></figure>
-<aside><p><b>沿队列从上往下看</b>每项变更要和目标分支、排在它前面的变更一起检查。队列位置会影响受检组合。</p><p><b>课程补充 · 组合验收</b>核对各产物版本和接口依赖。按共同目标复验组合行为，登记结果、缺口与责任人。</p></aside>
+<aside><p><b>沿队列从上往下看</b>图中 8 项变更排队合入 main。每项都要与目标分支、排在它前面的变更一起检查。</p><ProjectionDetail source="/figures/references/github-merge-queue.png" :region="[195, 183, 462, 203]" alt="主分支合入队列有 8 项，当前失败数为 0" /><p><b>课程补充 · 组合验收</b>核对各产物版本和接口依赖。按共同目标复验组合行为，登记结果、缺口与责任人。</p></aside>
 </div>
 
 <!--
@@ -497,7 +497,7 @@ title: "局部通过后的集成验收"
 
 ---
 layout: full-figure
-class: integrated-slide folio process
+class: integrated-slide folio report
 title: "发起方式与执行位置"
 ---
 
@@ -505,7 +505,7 @@ title: "发起方式与执行位置"
 
 <p class="course-topic">第 04 课　/　运行环境线上化</p>
 
-# 发起方式与执行位置
+# 发起方式<br>与执行位置
 
 ::default::
 
@@ -543,7 +543,7 @@ title: "常驻协调者与临时会话"
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio
 title: "定时事件如何触发后续工作"
 ---
 
@@ -551,13 +551,13 @@ title: "定时事件如何触发后续工作"
 
 <p class="course-topic">第 04 课　/　运行环境线上化</p>
 
-# 定时事件如何触发后续工作
+# 定时事件如何<br>触发后续工作
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/references/anthropic-timers.png" alt="运行设置跟进，用户设置计划。调度器查找已到期的定时器，向收件箱写入事件，触发后续运行。" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">原图 · William Hu / Anthropic · Timers</a></figcaption></figure>
-<aside><p><b>沿图读触发顺序</b>调度器检查跟进时间和周期计划。到期后向下方收件箱写入事件。</p><p><b>课程补充 · 匹配工作项</b>唯一匹配就核对唤醒条件，关联不清先待查。无匹配且符合订阅条件才新建。</p></aside>
+<aside><p><b>看两个时钟</b>左侧由 Agent 设置跟进，右侧由用户设置计划。调度器把到期事件写入收件箱，触发下一次运行。</p><p><b>课程补充 · 匹配工作项</b>唯一匹配就核对唤醒条件，关联不清先待查。无匹配且符合订阅条件才新建。</p></aside>
 </div>
 
 <!--
@@ -612,7 +612,7 @@ title: "发件箱与可靠投递"
 
 ---
 layout: full-figure
-class: integrated-slide
+class: integrated-slide folio
 title: "审批答复与挂起动作"
 ---
 
@@ -620,11 +620,11 @@ title: "审批答复与挂起动作"
 
 <p class="course-topic">第 04 课　/　运行环境线上化</p>
 
-# 审批答复与挂起动作
+# 审批答复与<br>挂起动作
 
 ::default::
 
-<div class="atlas wide">
+<div class="atlas">
 <figure><ProjectionImage src="/figures/references/anthropic-outbox.png" alt="运行可保持静默、发送消息或请求用户决定。底部虚线表示请求可以经发件箱投递，也可以直接在应用界面呈现。" /><figcaption><a href="https://claude.com/resources/articles/building-always-on-agents#the-core-primitives" target="_blank" rel="noopener">原图 · William Hu / Anthropic · Outbox</a> · <a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener">恢复规则 · OpenAI</a></figcaption></figure>
 <aside><p><b>图中下方 · 请求决定</b>运行在待审动作前暂停。请求可经发件箱送达，也可直接显示在应用里。</p><p><b>课程补充 · 恢复前核对</b>把答复与请求编号、目标版本和审批人匹配。重读目标状态，重复答复沿用原决定。</p></aside>
 </div>
@@ -635,7 +635,7 @@ title: "审批答复与挂起动作"
 
 ---
 layout: full-figure
-class: integrated-slide folio process
+class: integrated-slide folio report
 title: "根据检查点恢复工作"
 ---
 
@@ -672,7 +672,7 @@ title: "一个工作项的多次执行尝试"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/github-copilot-sessions.png" alt="同一拉取请求下有两次会话。左侧选择会话，右侧显示选中会话的状态、时长和操作记录。" /><figcaption><a href="https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/" target="_blank" rel="noopener">原图 · GitHub · Copilot 会话记录</a></figcaption></figure>
-<aside><p><b>图中 · 同一拉取请求</b>左侧列出两个会话。右侧的完成状态和时长只属于选中的会话。</p><p><b>课程补充 · 识别有效尝试</b>工作项保留目标和责任。按尝试编号关联会话、产物版本和检查，迟到回执归原尝试。</p></aside>
+<aside><p><b>图中 · 同一拉取请求</b>左侧列出两次会话。选中的会话 1 已完成，用时 7 分 18 秒。</p><ProjectionDetail source="/figures/references/github-copilot-sessions.png" :region="[444, 296, 240, 90]" alt="所选会话已完成，时长 7 分 18 秒" /><p><b>课程补充 · 识别有效尝试</b>工作项保留目标和责任。按尝试编号关联会话、产物版本和检查，迟到回执归原尝试。</p></aside>
 </div>
 
 <!--
@@ -681,7 +681,7 @@ title: "一个工作项的多次执行尝试"
 
 ---
 layout: full-figure
-class: integrated-slide folio process
+class: integrated-slide folio report
 title: "从工作项定位可审查变更"
 ---
 
@@ -689,13 +689,13 @@ title: "从工作项定位可审查变更"
 
 <p class="course-topic">第 04 课　/　工单与交付验收</p>
 
-# 从工作项定位可审查变更
+# 从工作项定位<br>可审查变更
 
 ::default::
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/vercel-implementation.png" alt="机器人在工单中附上拉取请求，并分节描述变更、测试、端到端验证和文档。" /><figcaption><a href="https://vercel.com/blog/building-a-software-factory-for-ai-sdk" target="_blank" rel="noopener">原图 · Vercel · Feature implementation</a></figcaption></figure>
-<aside><p><b>图中 · 回到变更</b>从顶部链接进入拉取请求。下方 Testing 和 End-to-end Validation 列出实现方报告的检查。</p><p><b>接手时 · 回到证据</b>核对有效尝试、受检提交和差异。打开原始结果，确认复跑入口、未决问题和待审版本。</p></aside>
+<aside><p><b>图中 · 回到变更</b>顶部蓝色链接指向拉取请求 #18033。下方分列实现方报告的测试与端到端验证。</p><p><b>接手时 · 回到证据</b>核对有效尝试、受检提交和差异。打开原始结果，确认复跑入口、未决问题和待审版本。</p></aside>
 </div>
 
 <!--
@@ -727,7 +727,7 @@ title: "独立行为检查与批准权"
 
 ---
 layout: full-figure
-class: integrated-slide folio process
+class: integrated-slide folio report
 title: "返工后重新核对合并条件"
 ---
 
@@ -741,7 +741,7 @@ title: "返工后重新核对合并条件"
 
 <div class="atlas">
 <figure><ProjectionImage src="/figures/references/github-merge-checks.png" alt="上方评审已批准，下方检查列表仍有一项失败、一项跳过。页面分别呈现批准与检查状态。" /><figcaption><a href="https://github.blog/changelog/2025-03-04-improved-pull-request-merge-experience-is-now-generally-available/" target="_blank" rel="noopener">原图 · GitHub · 合并检查</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" target="_blank" rel="noopener">合并队列</a></figcaption></figure>
-<aside><p><b>先读批准，再读检查</b>上方显示评审已批准。下方仍有失败和跳过的检查，要逐项核对哪些是必需项。</p><p><b>返工后重新核对</b>对新候选复跑必需检查，确认批准仍然有效，再由有权者决定合入。</p></aside>
+<aside><p><b>先读批准，再读检查</b>上方评审已批准。下方检查 1 项失败、1 项跳过、6 项通过。逐项核对哪些是必需项。</p><p><b>返工后重新核对</b>对新候选复跑必需检查，确认批准仍然有效，再由有权者决定合入。</p></aside>
 </div>
 
 <!--
@@ -787,7 +787,7 @@ title: "部署后的观察与结案"
 
 <div class="atlas wide paired-charts">
 <figure><ProjectionImage src="/figures/references/google-sre-rollout.webp" alt="直接发布后，整体 HTTP 500 错误比例上升至约两成。" /><figcaption><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 16-2</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · 直接发布</figcaption></figure><figure><ProjectionImage src="/figures/references/google-sre-canary.webp" alt="同一纵轴尺度下，金丝雀发布的整体错误比例接近底部。" /><figcaption><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">原图 · Google SRE Workbook · 图 16-3</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · 金丝雀发布</figcaption></figure>
-<aside><p><b>同一刻度看总体影响</b>右图只放出少量流量，总体错误率较低。还要按版本检查候选本身。</p><p><b>课程补充 · 结案条件</b>在约定窗口复核恢复证据。仍有影响就登记范围与接手人，证据不足则继续观察。</p></aside>
+<aside><p><b>总体错误率</b>左图直接发布后升至约 20%，右图小流量发布时接近 0。还要按版本检查候选本身。</p><p><b>课程补充 · 结案条件</b>在约定窗口复核恢复证据。仍有影响就登记范围与接手人，证据不足则继续观察。</p></aside>
 </div>
 
 <!--
@@ -857,7 +857,7 @@ title: "开工治理与交付治理"
 <div class="atlas gate-pair">
 <figure><ProjectionImage src="/figures/references/github-run-gate.png" alt="拉取请求中的两项工作流等待批准，另一个状态显示分支没有冲突。" /><figcaption><a href="https://github.blog/open-source/maintainers/github-actions-update-helping-maintainers-combat-bad-actors/" target="_blank" rel="noopener">原图 · GitHub · 首次贡献的运行审批</a></figcaption></figure>
 <figure><ProjectionImage src="/figures/references/github-deploy-gate.png" alt="部署保护规则列出等待的环境及 Start all waiting jobs 旁路操作。" /><figcaption><a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments" target="_blank" rel="noopener">原图 · GitHub Docs · 部署保护规则</a> · <a href="./figures/spec/GITHUB-CC-BY.txt" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
-<aside><p><b>上图 · 允许运行</b>两项工作流等待审批。分支没有冲突，仍须核对运行权限、资源和预算。</p><p><b>下图 · 允许部署</b>橙框是绕过等待的入口。交付时核验候选、必需检查及批准范围，单独记录例外。</p></aside>
+<aside><p><b>上图 · 允许运行</b>两项工作流等待审批。分支没有冲突，仍须核对运行权限、资源和预算。</p><p><b>下图 · 允许部署</b>橙框可启动全部等待中的作业。绕过等待前核验候选、必需检查及批准范围，单独记录例外。</p><ProjectionDetail source="/figures/references/github-deploy-gate.png" :region="[1461, 19, 355, 110]" alt="下图中的 Start all waiting jobs 按钮" /></aside>
 </div>
 
 <!--

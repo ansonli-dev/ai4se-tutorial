@@ -10,7 +10,7 @@ const props = defineProps<{ entries?: Entry[] }>()
 const { slides } = useNav()
 const sections = computed(() => {
   const entries = props.entries ?? slides.value
-    .filter(slide => slide.meta.slide.frontmatter.class === 'course-section')
+    .filter(slide => slide.meta.slide.frontmatter.class?.split(/\s+/).includes('course-section'))
     .map(slide => ({ no: slide.no, title: slide.meta.slide.title }))
   return entries.map((entry, index) => ({
     ...entry,

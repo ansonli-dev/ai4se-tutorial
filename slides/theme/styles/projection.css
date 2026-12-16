@@ -225,17 +225,152 @@
 .course-slide .duty-index small { color:#1d4ed8; font-size:21px; font-weight:500; }
 .course-slide .duty-index a:is(:hover,:focus-visible) small { text-decoration:underline; }
 
-/* Section art keeps the publisher's full aspect ratio, with the reading cue below it. */
-.course-slide .chapter-art { margin:0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:20px; }
-.course-slide .chapter-art a.projection { display:flex; justify-content:center; width:100%; height:auto; }
-.course-slide .chapter-art a.projection img { display:block; width:100%; height:auto; max-height:400px; }
-.course-slide .chapter-art figcaption { font-size:18px; line-height:1.4; text-align:center; color:#475569; text-wrap:balance; }
-.course-slide .chapter-art figcaption span { display:block; color:var(--ink); font-size:23px; margin-bottom:7px; font-weight:500; }
-.course-slide .chapter-art figcaption a { color:inherit; text-decoration:underline; text-underline-offset:4px; }
-.course-slide.course-section .chapter-art { grid-area:1/2/4/3; }
-.course-slide.course-section .course-header:has(.chapter-art) { grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); }
-.course-slide.course-section .chapter-art a.projection img { max-height:520px; width:auto; max-width:100%; }
-.course-slide.course-section .chapter-art figcaption { color:#b9cff4; }
-.course-slide.course-cover.continuous-work .course-body > .full-figure-layout { grid-template-columns:1fr; row-gap:20px; grid-template-rows:auto auto; align-content:center; }
-.continuous-work .cover-copy { max-width:none; }
-.continuous-work .chapter-art a.projection img { max-height:236px; }
+/* Center the source and its credit as a unit. Leave right-hand labels in their grid. */
+.course-slide .atlas.wide figure:not(:has(.key-right)),
+.course-slide.folio .atlas figure {
+  display:flex; flex-direction:column; justify-content:center;
+}
+.course-slide .atlas.wide figure a.projection:not(.key-right),
+.course-slide.folio .atlas figure a.projection {
+  display:flex; flex-direction:column; justify-content:center; height:auto !important;
+}
+.course-slide .atlas.wide figure a.projection:not(.key-right) img,
+.course-slide.folio .atlas figure a.projection img { height:auto; object-position:center; }
+.course-slide .atlas :is(.projection-key, figcaption) { flex:none; }
+.course-slide .atlas.wide figcaption,
+.course-slide.folio .atlas figure figcaption { text-align:center; }
+
+/* Use the full height for tall charts, or trade column width for more detailed screenshots. */
+.slidev-layout.course-slide.folio.report { grid-template-columns:352px minmax(0,1fr); gap:22px 32px; }
+.course-slide.folio.report .atlas aside p { font-size:27px; }
+.slidev-layout.course-slide.folio.vertical.portrait { grid-template-columns:602px minmax(0,1fr); }
+.slidev-layout.course-slide.folio.vertical .atlas aside p { font-size:30px; }
+.course-slide.folio.vertical .atlas aside p+p { margin-top:32px; }
+.course-slide.folio.vertical .atlas aside b { font-size:24px; }
+.course-slide .atlas.wide.compact figure { width:84%; justify-self:center; }
+.course-slide .atlas.wide.compact aside p { font-size:28px; }
+.course-slide .atlas.wide.compact aside b { display:block; }
+.course-slide .atlas.wide.compact aside { padding-top:20px; }
+
+/* Only empty border pixels are removed. Source links retain the original files. */
+.projection img[src$="google-memory-bank.png"] { object-view-box:inset(12% 5%); }
+.projection img[src$="microsoft-language-servers.png"] { object-view-box:inset(8% 2% 18%); }
+.projection img[src$="openai-harness-sandbox.png"] { object-view-box:inset(3% 2% 8%); }
+.projection img[src$="openai-codex-goal-lifecycle.png"] { object-view-box:inset(4% 3% 10%); }
+.projection img[src$="azure-work-item-links.png"] { object-view-box:inset(4% 6% 4% 3%); }
+.projection img[src$="anthropic-index-memory.png"],
+.projection img[src$="anthropic-timers.png"],
+.projection img[src$="anthropic-outbox.png"] { object-view-box:inset(5% 2% 4%); }
+.projection img[src$="github-run-gate.png"] { object-view-box:inset(17% 5% 17% 0); }
+.projection img[src$="anthropic-agent-timeline.gif"] { object-view-box:inset(8% 1% 9%); }
+.projection img[src$="aws-rag-preprocess.png"] + .projection-key { width:71%; }
+.course-slide .atlas.gate-pair { grid-template-columns:minmax(0,2.35fr) minmax(0,1fr); grid-template-rows:2fr 3fr; }
+.course-slide .atlas.gate-pair figure { height:100%; }
+.course-slide .atlas.gate-pair aside p { font-size:27px; }
+
+/* Covers use the space below the title. Keep the original and its cue together. */
+.slidev-layout.course-slide.course-cover {
+  padding: 42px 54px 22px;
+  gap: 18px;
+}
+.course-slide.course-cover .course-topic { margin-bottom: 16px; }
+.course-slide.course-cover .course-header h1 { font-size: 72px; }
+.course-slide.course-cover .explain-content {
+  width: 100%;
+  grid-template-columns: 434px minmax(0, 1fr);
+  column-gap: 38px;
+}
+.course-slide.course-cover .cover-copy p:first-child { font-size: 39px; }
+.course-slide.course-cover .cover-copy p + p { text-wrap: pretty; }
+.course-slide .chapter-art { margin: 0; min-width: 0; min-height: 0; }
+.course-slide .chapter-art figcaption {
+  color: #475569;
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.course-slide .chapter-art figcaption span {
+  display: block;
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.course-slide .chapter-art figcaption a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.course-cover .chapter-art {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.course-slide.course-cover .chapter-art a.projection {
+  display: flex;
+  justify-content: center;
+  height: auto;
+}
+.course-slide.course-cover .chapter-art a.projection img {
+  height: auto;
+  max-height: 460px;
+}
+.course-slide.course-cover.continuous-work .course-body > .full-figure-layout {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: 16px;
+}
+.continuous-work .cover-copy { max-width: none; }
+
+/* A side caption gives portrait figures the same full height as landscape figures. */
+.slidev-layout.course-slide.course-section:has(.chapter-art) {
+  padding: 36px 54px 22px;
+  gap: 20px;
+}
+.course-slide.course-section .course-header:has(.chapter-art) {
+  align-self: stretch;
+  grid-template-columns: 458px minmax(0, 1fr);
+  grid-template-rows: 1fr repeat(4, auto) 1fr;
+  column-gap: 40px;
+  min-height: 0;
+}
+.course-slide.course-section.portrait-art .course-header:has(.chapter-art) {
+  grid-template-columns: 520px minmax(0, 1fr);
+}
+.course-slide.course-section .course-header:has(.chapter-art) .course-topic { grid-row: 2; }
+.slidev-layout.course-slide.course-section .course-header:has(.chapter-art) h1 {
+  grid-row: 3;
+  font-size: 56px;
+}
+.course-slide.course-section .course-header:has(.chapter-art) .course-lead { grid-row: 4; }
+.course-section .chapter-art { display: contents; }
+.course-section .chapter-art a.projection { grid-area: 1 / 2 / -1 / 3; }
+.course-slide.course-section.wide-art .course-header:has(.chapter-art) {
+  grid-template-columns: 410px minmax(0, 1fr);
+}
+.slidev-layout.course-slide.course-section.long-heading .course-header h1 { font-size: 51px; }
+.course-slide.course-section.dark-art .chapter-art a.projection img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  outline: 2px solid #475569;
+}
+.course-slide.course-section .chapter-art figcaption {
+  grid-area: 5 / 1;
+  color: #b9cff4;
+  text-align: left;
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  text-wrap: pretty;
+}
+.course-slide.course-section .chapter-art figcaption span {
+  color: #dbeafe;
+  font-size: 26px;
+  margin-bottom: 14px;
+}
